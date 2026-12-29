@@ -1,0 +1,1080 @@
+{
+  "version": "v2.1",
+  "three": "r186",
+  "sections": [
+    {
+      "id": "1-core",
+      "title": "Core",
+      "count": 6
+    },
+    {
+      "id": "2-saves",
+      "title": "Saves & Papers",
+      "count": 5
+    },
+    {
+      "id": "3-graphics",
+      "title": "Graphics & Effects",
+      "count": 8
+    },
+    {
+      "id": "4-mages",
+      "title": "Mages & Costumes",
+      "count": 45
+    },
+    {
+      "id": "5-world",
+      "title": "World",
+      "count": 26
+    },
+    {
+      "id": "6-spells",
+      "title": "Spell Engine",
+      "count": 52
+    },
+    {
+      "id": "7-elements",
+      "title": "Elements",
+      "count": 35
+    },
+    {
+      "id": "8-bots",
+      "title": "Bots & Monsters",
+      "count": 9
+    },
+    {
+      "id": "9-ui",
+      "title": "UI, Screens & Sound",
+      "count": 19
+    }
+  ],
+  "prelude": "prelude.js",
+  "start": "start.js",
+  "modules": [
+    {
+      "name": "0010_start.js",
+      "section": "1-core",
+      "path": "1-core/0010_start.js"
+    },
+    {
+      "name": "0020_v72_three-js-draws-the-game.js",
+      "section": "3-graphics",
+      "path": "3-graphics/0020_v72_three-js-draws-the-game.js"
+    },
+    {
+      "name": "0030_spellstorm-battle-royale-a-single.js",
+      "section": "1-core",
+      "path": "1-core/0030_spellstorm-battle-royale-a-single.js"
+    },
+    {
+      "name": "0040_v83_the-game-as-one-system.js",
+      "section": "1-core",
+      "path": "1-core/0040_v83_the-game-as-one-system.js"
+    },
+    {
+      "name": "0045_v83_3_one-detail-system.js",
+      "section": "3-graphics",
+      "path": "3-graphics/0045_v83_3_one-detail-system.js"
+    },
+    {
+      "name": "0050_v80_the-ui-kit-every-button.js",
+      "section": "9-ui",
+      "path": "9-ui/0050_v80_the-ui-kit-every-button.js"
+    },
+    {
+      "name": "0060_world-terrain-biomes-collision-decals.js",
+      "section": "5-world",
+      "path": "5-world/0060_world-terrain-biomes-collision-decals.js"
+    },
+    {
+      "name": "0070_props-landmarks-sky-isles-mana.js",
+      "section": "5-world",
+      "path": "5-world/0070_props-landmarks-sky-isles-mana.js"
+    },
+    {
+      "name": "0080_sites-watchtowers-you-can-enter.js",
+      "section": "5-world",
+      "path": "5-world/0080_sites-watchtowers-you-can-enter.js"
+    },
+    {
+      "name": "0090_mages-model-animation-cape-cloth.js",
+      "section": "4-mages",
+      "path": "4-mages/0090_mages-model-animation-cape-cloth.js"
+    },
+    {
+      "name": "0100_fx-billboards-beams-particles.js",
+      "section": "3-graphics",
+      "path": "3-graphics/0100_fx-billboards-beams-particles.js"
+    },
+    {
+      "name": "0110_spells-basics-and-combos-v32.js",
+      "section": "6-spells",
+      "path": "6-spells/0110_spells-basics-and-combos-v32.js"
+    },
+    {
+      "name": "0130_traps-spikes-and-strikes-fire.js",
+      "section": "7-elements",
+      "path": "7-elements/0130_traps-spikes-and-strikes-fire.js"
+    },
+    {
+      "name": "0150_blink-a-short-teleport-then.js",
+      "section": "6-spells",
+      "path": "6-spells/0150_blink-a-short-teleport-then.js"
+    },
+    {
+      "name": "0160_nature-spells.js",
+      "section": "7-elements",
+      "path": "7-elements/0160_nature-spells.js"
+    },
+    {
+      "name": "0170_damage-the-mana-shield-health.js",
+      "section": "6-spells",
+      "path": "6-spells/0170_damage-the-mana-shield-health.js"
+    },
+    {
+      "name": "0180_loot-gear-lying-about.js",
+      "section": "5-world",
+      "path": "5-world/0180_loot-gear-lying-about.js"
+    },
+    {
+      "name": "0190_the-spellstorm.js",
+      "section": "5-world",
+      "path": "5-world/0190_the-spellstorm.js"
+    },
+    {
+      "name": "0200_v7_spell-kinds-and-statuses.js",
+      "section": "6-spells",
+      "path": "6-spells/0200_v7_spell-kinds-and-statuses.js"
+    },
+    {
+      "name": "0210_v8_spell-mods-v76-arcing-echoes.js",
+      "section": "6-spells",
+      "path": "6-spells/0210_v8_spell-mods-v76-arcing-echoes.js"
+    },
+    {
+      "name": "0220_v9_timers-falling-fire-a-bolt.js",
+      "section": "6-spells",
+      "path": "6-spells/0220_v9_timers-falling-fire-a-bolt.js"
+    },
+    {
+      "name": "0230_v10_monsters-bosses.js",
+      "section": "8-bots",
+      "path": "8-bots/0230_v10_monsters-bosses.js"
+    },
+    {
+      "name": "0240_v11_hold-to-charge.js",
+      "section": "6-spells",
+      "path": "6-spells/0240_v11_hold-to-charge.js"
+    },
+    {
+      "name": "0250_v12_shadow-the-element-its-colours.js",
+      "section": "7-elements",
+      "path": "7-elements/0250_v12_shadow-the-element-its-colours.js"
+    },
+    {
+      "name": "0260_v12_ultimates-aim-assist.js",
+      "section": "6-spells",
+      "path": "6-spells/0260_v12_ultimates-aim-assist.js"
+    },
+    {
+      "name": "0270_v13_light-wind-the-elements-their.js",
+      "section": "7-elements",
+      "path": "7-elements/0270_v13_light-wind-the-elements-their.js"
+    },
+    {
+      "name": "0280_v14_water-earth-the-elements-their.js",
+      "section": "7-elements",
+      "path": "7-elements/0280_v14_water-earth-the-elements-their.js"
+    },
+    {
+      "name": "0290_v14_what-a-mage-holds.js",
+      "section": "6-spells",
+      "path": "6-spells/0290_v14_what-a-mage-holds.js"
+    },
+    {
+      "name": "0300_v15_performance.js",
+      "section": "3-graphics",
+      "path": "3-graphics/0300_v15_performance.js"
+    },
+    {
+      "name": "0310_v15_solid-effects.js",
+      "section": "3-graphics",
+      "path": "3-graphics/0310_v15_solid-effects.js"
+    },
+    {
+      "name": "0320_v15_casting-poses.js",
+      "section": "4-mages",
+      "path": "4-mages/0320_v15_casting-poses.js"
+    },
+    {
+      "name": "0330_v15_where-a-spell-leaves-from.js",
+      "section": "6-spells",
+      "path": "6-spells/0330_v15_where-a-spell-leaves-from.js"
+    },
+    {
+      "name": "0340_v15_a-bigger-world-you-can.js",
+      "section": "5-world",
+      "path": "5-world/0340_v15_a-bigger-world-you-can.js"
+    },
+    {
+      "name": "0350_v16_a-bigger-island-with-more.js",
+      "section": "5-world",
+      "path": "5-world/0350_v16_a-bigger-island-with-more.js"
+    },
+    {
+      "name": "0360_v15_effect-budgets-and-see-through.js",
+      "section": "3-graphics",
+      "path": "3-graphics/0360_v15_effect-budgets-and-see-through.js"
+    },
+    {
+      "name": "0370_v16_part.js",
+      "section": "6-spells",
+      "path": "6-spells/0370_v16_part.js"
+    },
+    {
+      "name": "0390_v16_tiered-gear-and-chests-v34.js",
+      "section": "6-spells",
+      "path": "6-spells/0390_v16_tiered-gear-and-chests-v34.js"
+    },
+    {
+      "name": "0395_belt-items.js",
+      "section": "6-spells",
+      "path": "6-spells/0395_belt-items.js"
+    },
+    {
+      "name": "0400_v17_charging.js",
+      "section": "6-spells",
+      "path": "6-spells/0400_v17_charging.js"
+    },
+    {
+      "name": "0450_v18_spell-effects-shape-element-and.js",
+      "section": "6-spells",
+      "path": "6-spells/0450_v18_spell-effects-shape-element-and.js"
+    },
+    {
+      "name": "0460_v38_magic-learning-v68-the-academy.js",
+      "section": "9-ui",
+      "path": "9-ui/0460_v38_magic-learning-v68-the-academy.js"
+    },
+    {
+      "name": "0470_rival-mage-ai.js",
+      "section": "8-bots",
+      "path": "8-bots/0470_rival-mage-ai.js"
+    },
+    {
+      "name": "0480_shared-by-the-royale-and.js",
+      "section": "8-bots",
+      "path": "8-bots/0480_shared-by-the-royale-and.js"
+    },
+    {
+      "name": "0490_v20_calmer-more-physical-effects.js",
+      "section": "6-spells",
+      "path": "6-spells/0490_v20_calmer-more-physical-effects.js"
+    },
+    {
+      "name": "0500_v21_the-wand-its-guard-and.js",
+      "section": "6-spells",
+      "path": "6-spells/0500_v21_the-wand-its-guard-and.js"
+    },
+    {
+      "name": "0510_v34_the-left-click-s-hold.js",
+      "section": "6-spells",
+      "path": "6-spells/0510_v34_the-left-click-s-hold.js"
+    },
+    {
+      "name": "0520_charms.js",
+      "section": "6-spells",
+      "path": "6-spells/0520_charms.js"
+    },
+    {
+      "name": "0530_v23_balance-pass-tap-charge-level.js",
+      "section": "6-spells",
+      "path": "6-spells/0530_v23_balance-pass-tap-charge-level.js"
+    },
+    {
+      "name": "0540_v35_spell-costs-and-damage-right.js",
+      "section": "6-spells",
+      "path": "6-spells/0540_v35_spell-costs-and-damage-right.js"
+    },
+    {
+      "name": "0550_v38_spell-scrolls-and-found-weapons.js",
+      "section": "6-spells",
+      "path": "6-spells/0550_v38_spell-scrolls-and-found-weapons.js"
+    },
+    {
+      "name": "0560_v39_a-kingdom-to-explore-bare.js",
+      "section": "5-world",
+      "path": "5-world/0560_v39_a-kingdom-to-explore-bare.js"
+    },
+    {
+      "name": "0570_v30_auto-block-like-aim-assist.js",
+      "section": "6-spells",
+      "path": "6-spells/0570_v30_auto-block-like-aim-assist.js"
+    },
+    {
+      "name": "0590_v45_levels-rarity-tricks-the-ray.js",
+      "section": "6-spells",
+      "path": "6-spells/0590_v45_levels-rarity-tricks-the-ray.js"
+    },
+    {
+      "name": "0600_v46_the-kits-earth-s-right.js",
+      "section": "6-spells",
+      "path": "6-spells/0600_v46_the-kits-earth-s-right.js"
+    },
+    {
+      "name": "0610_v46_hit-feel-the-final-duel.js",
+      "section": "9-ui",
+      "path": "9-ui/0610_v46_hit-feel-the-final-duel.js"
+    },
+    {
+      "name": "0630_the-island-caves-farmland-a.js",
+      "section": "5-world",
+      "path": "5-world/0630_the-island-caves-farmland-a.js"
+    },
+    {
+      "name": "0640_v48_the-world-keeps-its-scars.js",
+      "section": "5-world",
+      "path": "5-world/0640_v48_the-world-keeps-its-scars.js"
+    },
+    {
+      "name": "0650_v51_fire-rmb-flame-ward.js",
+      "section": "7-elements",
+      "path": "7-elements/0650_v51_fire-rmb-flame-ward.js"
+    },
+    {
+      "name": "0660_v51_spell-damage-pass.js",
+      "section": "6-spells",
+      "path": "6-spells/0660_v51_spell-damage-pass.js"
+    },
+    {
+      "name": "0670_v52_the-game-s-flow-in.js",
+      "section": "1-core",
+      "path": "1-core/0670_v52_the-game-s-flow-in.js"
+    },
+    {
+      "name": "0680_v53_the-last-chains.js",
+      "section": "6-spells",
+      "path": "6-spells/0680_v53_the-last-chains.js"
+    },
+    {
+      "name": "0690_v52_damage-in-one-place.js",
+      "section": "6-spells",
+      "path": "6-spells/0690_v52_damage-in-one-place.js"
+    },
+    {
+      "name": "0700_v53_controls-you-can-change.js",
+      "section": "9-ui",
+      "path": "9-ui/0700_v53_controls-you-can-change.js"
+    },
+    {
+      "name": "0710_v53_the-main-menu-settings-how.js",
+      "section": "9-ui",
+      "path": "9-ui/0710_v53_the-main-menu-settings-how.js"
+    },
+    {
+      "name": "0720_v57_game-modes.js",
+      "section": "9-ui",
+      "path": "9-ui/0720_v57_game-modes.js"
+    },
+    {
+      "name": "0730_v54_the-equipment-page.js",
+      "section": "9-ui",
+      "path": "9-ui/0730_v54_the-equipment-page.js"
+    },
+    {
+      "name": "0740_v56_the-wardrobe-500-looks-each.js",
+      "section": "4-mages",
+      "path": "4-mages/0740_v56_the-wardrobe-500-looks-each.js"
+    },
+    {
+      "name": "0750_v56_items-on-the-ground-and.js",
+      "section": "9-ui",
+      "path": "9-ui/0750_v56_items-on-the-ground-and.js"
+    },
+    {
+      "name": "0760_v58_a-new-mage-and-outfits.js",
+      "section": "4-mages",
+      "path": "4-mages/0760_v58_a-new-mage-and-outfits.js"
+    },
+    {
+      "name": "0770_v59_pieces-that-fit-together.js",
+      "section": "4-mages",
+      "path": "4-mages/0770_v59_pieces-that-fit-together.js"
+    },
+    {
+      "name": "0780_v60_movement-animation-and-physics.js",
+      "section": "4-mages",
+      "path": "4-mages/0780_v60_movement-animation-and-physics.js"
+    },
+    {
+      "name": "0790_v62_world-bosses-portals-in-the.js",
+      "section": "8-bots",
+      "path": "8-bots/0790_v62_world-bosses-portals-in-the.js"
+    },
+    {
+      "name": "0795_yule-thief-holiday-event.js",
+      "section": "8-bots",
+      "path": "8-bots/0795_yule-thief-holiday-event.js"
+    },
+    {
+      "name": "0800_v65_cloth-that-moves-the-skirt.js",
+      "section": "4-mages",
+      "path": "4-mages/0800_v65_cloth-that-moves-the-skirt.js"
+    },
+    {
+      "name": "0810_v66_paths-v67-the-frame-the.js",
+      "section": "6-spells",
+      "path": "6-spells/0810_v66_paths-v67-the-frame-the.js"
+    },
+    {
+      "name": "0820_v66_the-arcane-and-fire-spells.js",
+      "section": "7-elements",
+      "path": "7-elements/0820_v66_the-arcane-and-fire-spells.js"
+    },
+    {
+      "name": "0830_v67_the-upgrade-tree-v76-two.js",
+      "section": "6-spells",
+      "path": "6-spells/0830_v67_the-upgrade-tree-v76-two.js"
+    },
+    {
+      "name": "0840_v67_the-tree-s-modes-arcane.js",
+      "section": "7-elements",
+      "path": "7-elements/0840_v67_the-tree-s-modes-arcane.js"
+    },
+    {
+      "name": "0850_v68_spells-made-from-templates.js",
+      "section": "6-spells",
+      "path": "6-spells/0850_v68_spells-made-from-templates.js"
+    },
+    {
+      "name": "0870_casting.js",
+      "section": "6-spells",
+      "path": "6-spells/0870_casting.js"
+    },
+    {
+      "name": "0890_the-new-spells.js",
+      "section": "6-spells",
+      "path": "6-spells/0890_the-new-spells.js"
+    },
+    {
+      "name": "0900_the-trees.js",
+      "section": "6-spells",
+      "path": "6-spells/0900_the-trees.js"
+    },
+    {
+      "name": "0910_v68_the-ultimate-unlocked-by-a.js",
+      "section": "6-spells",
+      "path": "6-spells/0910_v68_the-ultimate-unlocked-by-a.js"
+    },
+    {
+      "name": "0920_v70_gold-and-red-scrolls-the.js",
+      "section": "6-spells",
+      "path": "6-spells/0920_v70_gold-and-red-scrolls-the.js"
+    },
+    {
+      "name": "0930_v69_verlet-everywhere-it-fits.js",
+      "section": "4-mages",
+      "path": "4-mages/0930_v69_verlet-everywhere-it-fits.js"
+    },
+    {
+      "name": "0940_strands-ponytail-side-locks-beard.js",
+      "section": "4-mages",
+      "path": "4-mages/0940_strands-ponytail-side-locks-beard.js"
+    },
+    {
+      "name": "0950_ragdolls.js",
+      "section": "4-mages",
+      "path": "4-mages/0950_ragdolls.js"
+    },
+    {
+      "name": "0960_flags-and-bunting.js",
+      "section": "5-world",
+      "path": "5-world/0960_flags-and-bunting.js"
+    },
+    {
+      "name": "0970_the-per-frame-step.js",
+      "section": "4-mages",
+      "path": "4-mages/0970_the-per-frame-step.js"
+    },
+    {
+      "name": "0980_blasts-an-explosion-kicks-everything.js",
+      "section": "4-mages",
+      "path": "4-mages/0980_blasts-an-explosion-kicks-everything.js"
+    },
+    {
+      "name": "0990_v72_buildings-modelled-with-three-js.js",
+      "section": "5-world",
+      "path": "5-world/0990_v72_buildings-modelled-with-three-js.js"
+    },
+    {
+      "name": "1000_v74_buildings-see-through-them-from.js",
+      "section": "5-world",
+      "path": "5-world/1000_v74_buildings-see-through-them-from.js"
+    },
+    {
+      "name": "1010_v74_cloaks-of-five-kinds-an.js",
+      "section": "4-mages",
+      "path": "4-mages/1010_v74_cloaks-of-five-kinds-an.js"
+    },
+    {
+      "name": "1020_v76_mastery-upgrades-come-from-fighting.js",
+      "section": "6-spells",
+      "path": "6-spells/1020_v76_mastery-upgrades-come-from-fighting.js"
+    },
+    {
+      "name": "1030_v76_the-mana-shield-as-a.js",
+      "section": "6-spells",
+      "path": "6-spells/1030_v76_the-mana-shield-as-a.js"
+    },
+    {
+      "name": "1040_v76_2_breaches-spells-knock-holes-in.js",
+      "section": "5-world",
+      "path": "5-world/1040_v76_2_breaches-spells-knock-holes-in.js"
+    },
+    {
+      "name": "1050_v76_4_the-other-elements-lines.js",
+      "section": "7-elements",
+      "path": "7-elements/1050_v76_4_the-other-elements-lines.js"
+    },
+    {
+      "name": "1060_v76_7_fire-rodzell-s-line.js",
+      "section": "7-elements",
+      "path": "7-elements/1060_v76_7_fire-rodzell-s-line.js"
+    },
+    {
+      "name": "1070_v76_9_frost-rodzell-s-line.js",
+      "section": "7-elements",
+      "path": "7-elements/1070_v76_9_frost-rodzell-s-line.js"
+    },
+    {
+      "name": "1080_v76_10_storm-rodzell-s-line.js",
+      "section": "7-elements",
+      "path": "7-elements/1080_v76_10_storm-rodzell-s-line.js"
+    },
+    {
+      "name": "1090_v76_11_nature-rodzell-s-line.js",
+      "section": "7-elements",
+      "path": "7-elements/1090_v76_11_nature-rodzell-s-line.js"
+    },
+    {
+      "name": "1100_v76_12_shadow-rodzell-s-line.js",
+      "section": "7-elements",
+      "path": "7-elements/1100_v76_12_shadow-rodzell-s-line.js"
+    },
+    {
+      "name": "1110_v77_light-rodzell-s-pick.js",
+      "section": "7-elements",
+      "path": "7-elements/1110_v77_light-rodzell-s-pick.js"
+    },
+    {
+      "name": "1120_v78_wind-rodzell-s-design.js",
+      "section": "7-elements",
+      "path": "7-elements/1120_v78_wind-rodzell-s-design.js"
+    },
+    {
+      "name": "1130_v78_2_water-rodzell-s-pick.js",
+      "section": "7-elements",
+      "path": "7-elements/1130_v78_2_water-rodzell-s-pick.js"
+    },
+    {
+      "name": "1140_v78_3_earth-rodzell-s-picks.js",
+      "section": "7-elements",
+      "path": "7-elements/1140_v78_3_earth-rodzell-s-picks.js"
+    },
+    {
+      "name": "1150_v78_4_the-feel-pass.js",
+      "section": "6-spells",
+      "path": "6-spells/1150_v78_4_the-feel-pass.js"
+    },
+    {
+      "name": "1160_loading-screen.js",
+      "section": "9-ui",
+      "path": "9-ui/1160_loading-screen.js"
+    },
+    {
+      "name": "1170_v79_2_balance-by-measurement.js",
+      "section": "6-spells",
+      "path": "6-spells/1170_v79_2_balance-by-measurement.js"
+    },
+    {
+      "name": "1180_v79_new-looks-for-the-ten.js",
+      "section": "7-elements",
+      "path": "7-elements/1180_v79_new-looks-for-the-ten.js"
+    },
+    {
+      "name": "1210_v82_section-7-the-island.js",
+      "section": "5-world",
+      "path": "5-world/1210_v82_section-7-the-island.js"
+    },
+    {
+      "name": "1220_hud-2d-overlay.js",
+      "section": "9-ui",
+      "path": "9-ui/1220_hud-2d-overlay.js"
+    },
+    {
+      "name": "1225_spell-icons.js",
+      "section": "9-ui",
+      "path": "9-ui/1225_spell-icons.js"
+    },
+    {
+      "name": "1230_procedural-audio.js",
+      "section": "9-ui",
+      "path": "9-ui/1230_procedural-audio.js"
+    },
+    {
+      "name": "1240_game-state-input-loop-rendering.js",
+      "section": "1-core",
+      "path": "1-core/1240_game-state-input-loop-rendering.js"
+    },
+    {
+      "name": "1250_graphics-glow-colour-grade-sun.js",
+      "section": "3-graphics",
+      "path": "3-graphics/1250_graphics-glow-colour-grade-sun.js"
+    },
+    {
+      "name": "1300_v83_4_wardrobe-sets.js",
+      "section": "4-mages",
+      "path": "4-mages/1300_v83_4_wardrobe-sets.js"
+    },
+    {
+      "name": "1310_v83_4_set-druid.js",
+      "section": "4-mages",
+      "path": "4-mages/1310_v83_4_set-druid.js"
+    },
+    {
+      "name": "1320_v83_4_set-warlock.js",
+      "section": "4-mages",
+      "path": "4-mages/1320_v83_4_set-warlock.js"
+    },
+    {
+      "name": "1330_v83_4_set-darkmage.js",
+      "section": "4-mages",
+      "path": "4-mages/1330_v83_4_set-darkmage.js"
+    },
+    {
+      "name": "1340_v83_4_set-necromancer.js",
+      "section": "4-mages",
+      "path": "4-mages/1340_v83_4_set-necromancer.js"
+    },
+    {
+      "name": "1350_v83_4_set-shaman.js",
+      "section": "4-mages",
+      "path": "4-mages/1350_v83_4_set-shaman.js"
+    },
+    {
+      "name": "1360_v83_4_set-witch.js",
+      "section": "4-mages",
+      "path": "4-mages/1360_v83_4_set-witch.js"
+    },
+    {
+      "name": "1370_v83_4_set-battlemage.js",
+      "section": "4-mages",
+      "path": "4-mages/1370_v83_4_set-battlemage.js"
+    },
+    {
+      "name": "1380_v83_4_set-sage.js",
+      "section": "4-mages",
+      "path": "4-mages/1380_v83_4_set-sage.js"
+    },
+    {
+      "name": "1390_v83_4_set-alchemist.js",
+      "section": "4-mages",
+      "path": "4-mages/1390_v83_4_set-alchemist.js"
+    },
+    {
+      "name": "1400_v83_4_set-plague.js",
+      "section": "4-mages",
+      "path": "4-mages/1400_v83_4_set-plague.js"
+    },
+    {
+      "name": "1410_v83_4_set-onmyoji.js",
+      "section": "4-mages",
+      "path": "4-mages/1410_v83_4_set-onmyoji.js"
+    },
+    {
+      "name": "1420_v83_4_set-seeress.js",
+      "section": "4-mages",
+      "path": "4-mages/1420_v83_4_set-seeress.js"
+    },
+    {
+      "name": "1430_v83_4_set-oracle.js",
+      "section": "4-mages",
+      "path": "4-mages/1430_v83_4_set-oracle.js"
+    },
+    {
+      "name": "1440_v83_4_set-astrologer.js",
+      "section": "4-mages",
+      "path": "4-mages/1440_v83_4_set-astrologer.js"
+    },
+    {
+      "name": "1450_v83_4_set-ranger.js",
+      "section": "4-mages",
+      "path": "4-mages/1450_v83_4_set-ranger.js"
+    },
+    {
+      "name": "1460_v83_4_set-nomad.js",
+      "section": "4-mages",
+      "path": "4-mages/1460_v83_4_set-nomad.js"
+    },
+    {
+      "name": "1470_v83_4_set-bard.js",
+      "section": "4-mages",
+      "path": "4-mages/1470_v83_4_set-bard.js"
+    },
+    {
+      "name": "1480_v83_4_set-corsair.js",
+      "section": "4-mages",
+      "path": "4-mages/1480_v83_4_set-corsair.js"
+    },
+    {
+      "name": "1490_v83_4_set-sunpriest.js",
+      "section": "4-mages",
+      "path": "4-mages/1490_v83_4_set-sunpriest.js"
+    },
+    {
+      "name": "1500_v83_7_arcane-rodzell-s-looks.js",
+      "section": "7-elements",
+      "path": "7-elements/1500_v83_7_arcane-rodzell-s-looks.js"
+    },
+    {
+      "name": "1510_v84_2_the-arcane-laser.js",
+      "section": "7-elements",
+      "path": "7-elements/1510_v84_2_the-arcane-laser.js"
+    },
+    {
+      "name": "1520_v84_3_the-laser-stance.js",
+      "section": "7-elements",
+      "path": "7-elements/1520_v84_3_the-laser-stance.js"
+    },
+    {
+      "name": "1530_v84_4_the-right-click-s-turn.js",
+      "section": "6-spells",
+      "path": "6-spells/1530_v84_4_the-right-click-s-turn.js"
+    },
+    {
+      "name": "1550_v85_3_far-detail.js",
+      "section": "3-graphics",
+      "path": "3-graphics/1550_v85_3_far-detail.js"
+    },
+    {
+      "name": "1560_v85_4_materials.js",
+      "section": "5-world",
+      "path": "5-world/1560_v85_4_materials.js"
+    },
+    {
+      "name": "1570_v85_4_components.js",
+      "section": "5-world",
+      "path": "5-world/1570_v85_4_components.js"
+    },
+    {
+      "name": "1580_v85_4_blueprints.js",
+      "section": "5-world",
+      "path": "5-world/1580_v85_4_blueprints.js"
+    },
+    {
+      "name": "1590_v85_4_placement.js",
+      "section": "5-world",
+      "path": "5-world/1590_v85_4_placement.js"
+    },
+    {
+      "name": "1600_v85_4_validation.js",
+      "section": "5-world",
+      "path": "5-world/1600_v85_4_validation.js"
+    },
+    {
+      "name": "1620_v85_5_body.js",
+      "section": "4-mages",
+      "path": "4-mages/1620_v85_5_body.js"
+    },
+    {
+      "name": "1630_v85_5_weapons.js",
+      "section": "4-mages",
+      "path": "4-mages/1630_v85_5_weapons.js"
+    },
+    {
+      "name": "1640_v85_5_garments.js",
+      "section": "4-mages",
+      "path": "4-mages/1640_v85_5_garments.js"
+    },
+    {
+      "name": "1650_v85_5_debug.js",
+      "section": "9-ui",
+      "path": "9-ui/1650_v85_5_debug.js"
+    },
+    {
+      "name": "1660_v86_2_record.js",
+      "section": "2-saves",
+      "path": "2-saves/1660_v86_2_record.js"
+    },
+    {
+      "name": "1670_v86_2_data.js",
+      "section": "2-saves",
+      "path": "2-saves/1670_v86_2_data.js"
+    },
+    {
+      "name": "1680_v86_2_rivals.js",
+      "section": "8-bots",
+      "path": "8-bots/1680_v86_2_rivals.js"
+    },
+    {
+      "name": "1690_v86_2_data-ui.js",
+      "section": "2-saves",
+      "path": "2-saves/1690_v86_2_data-ui.js"
+    },
+    {
+      "name": "1700_v86_3_export.js",
+      "section": "2-saves",
+      "path": "2-saves/1700_v86_3_export.js"
+    },
+    {
+      "name": "1730_v87_fire.js",
+      "section": "7-elements",
+      "path": "7-elements/1730_v87_fire.js"
+    },
+    {
+      "name": "1750_v87_ice.js",
+      "section": "7-elements",
+      "path": "7-elements/1750_v87_ice.js"
+    },
+    {
+      "name": "1760_v87_3_electric.js",
+      "section": "7-elements",
+      "path": "7-elements/1760_v87_3_electric.js"
+    },
+    {
+      "name": "1770_v87_3_wind.js",
+      "section": "7-elements",
+      "path": "7-elements/1770_v87_3_wind.js"
+    },
+    {
+      "name": "1780_v88_lich.js",
+      "section": "7-elements",
+      "path": "7-elements/1780_v88_lich.js"
+    },
+    {
+      "name": "1790_v88_light.js",
+      "section": "7-elements",
+      "path": "7-elements/1790_v88_light.js"
+    },
+    {
+      "name": "1800_v88_nature.js",
+      "section": "7-elements",
+      "path": "7-elements/1800_v88_nature.js"
+    },
+    {
+      "name": "1810_v88_water.js",
+      "section": "7-elements",
+      "path": "7-elements/1810_v88_water.js"
+    },
+    {
+      "name": "1820_v88_earth.js",
+      "section": "7-elements",
+      "path": "7-elements/1820_v88_earth.js"
+    },
+    {
+      "name": "1830_v88_stats.js",
+      "section": "7-elements",
+      "path": "7-elements/1830_v88_stats.js"
+    },
+    {
+      "name": "1840_v88_balance.js",
+      "section": "6-spells",
+      "path": "6-spells/1840_v88_balance.js"
+    },
+    {
+      "name": "1850_v88_rails.js",
+      "section": "5-world",
+      "path": "5-world/1850_v88_rails.js"
+    },
+    {
+      "name": "1860_v88_world.js",
+      "section": "5-world",
+      "path": "5-world/1860_v88_world.js"
+    },
+    {
+      "name": "1870_v88_lair.js",
+      "section": "5-world",
+      "path": "5-world/1870_v88_lair.js"
+    },
+    {
+      "name": "1880_v88_frostfang.js",
+      "section": "5-world",
+      "path": "5-world/1880_v88_frostfang.js"
+    },
+    {
+      "name": "1890_v88_2_sky-storms.js",
+      "section": "5-world",
+      "path": "5-world/1890_v88_2_sky-storms.js"
+    },
+    {
+      "name": "1900_v88_3_char.js",
+      "section": "4-mages",
+      "path": "4-mages/1900_v88_3_char.js"
+    },
+    {
+      "name": "1920_v88_3_weapons.js",
+      "section": "4-mages",
+      "path": "4-mages/1920_v88_3_weapons.js"
+    },
+    {
+      "name": "1930_v88_3_motion.js",
+      "section": "4-mages",
+      "path": "4-mages/1930_v88_3_motion.js"
+    },
+    {
+      "name": "1940_v88_3_summons.js",
+      "section": "4-mages",
+      "path": "4-mages/1940_v88_3_summons.js"
+    },
+    {
+      "name": "1950_v88_3_ults.js",
+      "section": "7-elements",
+      "path": "7-elements/1950_v88_3_ults.js"
+    },
+    {
+      "name": "1960_v88_3_bots.js",
+      "section": "8-bots",
+      "path": "8-bots/1960_v88_3_bots.js"
+    },
+    {
+      "name": "1970_v89_recipes.js",
+      "section": "6-spells",
+      "path": "6-spells/1970_v89_recipes.js"
+    },
+    {
+      "name": "1975_v89_papers.js",
+      "section": "2-saves",
+      "path": "2-saves/1975_v89_papers.js"
+    },
+    {
+      "name": "1980_v89_evolution.js",
+      "section": "8-bots",
+      "path": "8-bots/1980_v89_evolution.js"
+    },
+    {
+      "name": "1990_v89_worldfx.js",
+      "section": "5-world",
+      "path": "5-world/1990_v89_worldfx.js"
+    },
+    {
+      "name": "2000_v89_2_robe.js",
+      "section": "4-mages",
+      "path": "4-mages/2000_v89_2_robe.js"
+    },
+    {
+      "name": "2010_v89_3_tailor.js",
+      "section": "4-mages",
+      "path": "4-mages/2010_v89_3_tailor.js"
+    },
+    {
+      "name": "2020_v90_head.js",
+      "section": "4-mages",
+      "path": "4-mages/2020_v90_head.js"
+    },
+    {
+      "name": "2030_v90_designs.js",
+      "section": "4-mages",
+      "path": "4-mages/2030_v90_designs.js"
+    },
+    {
+      "name": "2040_v90_cloth.js",
+      "section": "4-mages",
+      "path": "4-mages/2040_v90_cloth.js"
+    },
+    {
+      "name": "2060_v94_10_frames.js",
+      "section": "9-ui",
+      "path": "9-ui/2060_v94_10_frames.js"
+    },
+    {
+      "name": "2070_v94_10_beam-mind.js",
+      "section": "8-bots",
+      "path": "8-bots/2070_v94_10_beam-mind.js"
+    },
+    {
+      "name": "2080_v94_11_wards.js",
+      "section": "6-spells",
+      "path": "6-spells/2080_v94_11_wards.js"
+    },
+    {
+      "name": "2090_v94_11_ult-turn.js",
+      "section": "6-spells",
+      "path": "6-spells/2090_v94_11_ult-turn.js"
+    },
+    {
+      "name": "2100_v94_12_spell-words.js",
+      "section": "9-ui",
+      "path": "9-ui/2100_v94_12_spell-words.js"
+    },
+    {
+      "name": "2110_v94_14_spell-looks.js",
+      "section": "6-spells",
+      "path": "6-spells/2110_v94_14_spell-looks.js"
+    },
+    {
+      "name": "2120_v94_14_arcane-numbers.js",
+      "section": "7-elements",
+      "path": "7-elements/2120_v94_14_arcane-numbers.js"
+    },
+    {
+      "name": "2130_v94_14_spell-buttons.js",
+      "section": "9-ui",
+      "path": "9-ui/2130_v94_14_spell-buttons.js"
+    },
+    {
+      "name": "2160_v95_2_smite-scrolls-balance.js",
+      "section": "7-elements",
+      "path": "7-elements/2160_v95_2_smite-scrolls-balance.js"
+    },
+    {
+      "name": "2170_v95_3_gear-and-scrolls.js",
+      "section": "6-spells",
+      "path": "6-spells/2170_v95_3_gear-and-scrolls.js"
+    },
+    {
+      "name": "2175_v96_spell-numbers.js",
+      "section": "6-spells",
+      "path": "6-spells/2175_v96_spell-numbers.js"
+    },
+    {
+      "name": "2180_v96_spell-sheet.js",
+      "section": "6-spells",
+      "path": "6-spells/2180_v96_spell-sheet.js"
+    },
+    {
+      "name": "2210_v99_bubble-absorb.js",
+      "section": "6-spells",
+      "path": "6-spells/2210_v99_bubble-absorb.js"
+    },
+    {
+      "name": "2220_v99_scroll-strength.js",
+      "section": "6-spells",
+      "path": "6-spells/2220_v99_scroll-strength.js"
+    },
+    {
+      "name": "2225_v991_balance.js",
+      "section": "6-spells",
+      "path": "6-spells/2225_v991_balance.js"
+    },
+    {
+      "name": "2230_v99_admin.js",
+      "section": "9-ui",
+      "path": "9-ui/2230_v99_admin.js"
+    },
+    {
+      "name": "2240_v99_short-cards.js",
+      "section": "9-ui",
+      "path": "9-ui/2240_v99_short-cards.js"
+    },
+    {
+      "name": "2280_v992_error-note.js",
+      "section": "1-core",
+      "path": "1-core/2280_v992_error-note.js"
+    },
+    {
+      "name": "2302_v991_live-numbers.js",
+      "section": "9-ui",
+      "path": "9-ui/2302_v991_live-numbers.js"
+    }
+  ]
+}

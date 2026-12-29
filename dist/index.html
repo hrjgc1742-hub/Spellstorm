@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070f">
+<meta name="description" content="Spellstorm Battle Royale — a 100-mage 3D desktop-web elemental battle royale with ten reworked spell kits, destructible terrain, and procedural Web Audio.">
+<meta property="og:title" content="Spellstorm Battle Royale">
+<meta property="og:description" content="100 mages, ten elements, one island, a closing storm. Last mage standing wins.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306070f'/%3E%3Cpath d='M16 4l4 10 8 2-8 2-4 10-4-10-8-2 8-2z' fill='%23f0c86e'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+<title>Spellstorm Battle Royale</title>
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<div id="banner" aria-live="polite"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="nav" class="load">
+ <svg class="ldcircle99" viewBox="0 0 360 360" aria-hidden="true">
+  <g class="ldspin99">
+   <circle cx="180" cy="180" r="168" fill="none" stroke="rgba(240,200,110,.22)" stroke-width="1.2" stroke-dasharray="3 8"/>
+   <circle cx="180" cy="180" r="154" fill="none" stroke="rgba(180,156,255,.32)" stroke-width="1.4"/>
+   <circle cx="180" cy="180" r="128" fill="none" stroke="rgba(240,200,110,.2)" stroke-width="1" stroke-dasharray="10 6 2 6"/>
+   <polygon points="180,26 313.4,257 46.6,257" fill="none" stroke="rgba(240,200,110,.22)" stroke-width="1.1"/>
+   <polygon points="180,334 46.6,103 313.4,103" fill="none" stroke="rgba(180,156,255,.22)" stroke-width="1.1"/>
+   <g fill="rgba(255,227,163,.62)">
+    <polygon points="180,18 184,26 180,34 176,26"/><polygon points="180,326 184,334 180,342 176,334"/>
+    <polygon points="18,180 26,176 34,180 26,184"/><polygon points="326,180 334,176 342,180 334,184"/>
+   </g>
+  </g>
+ </svg>
+ <div class="ntitle" id="logo"><div class="l1">SPELLSTORM</div><div class="l2">BATTLE ROYALE</div></div>
+ <div class="bar99" role="progressbar" aria-label="Loading"><i id="ldBar99"></i></div>
+ <div class="ldtxt99" id="ldTxt99">Weaving the realm…</div>
+ <nav class="nlist" aria-label="Menu"><button class="nb" data-p="play">Play</button><button class="nb" data-p="set">Settings</button></nav>
+ <button class="nver" id="verBtn" data-p="notes" aria-label="Patch notes"></button>
+ <button class="nback" id="navBack" aria-label="Back">‹</button>
+</div>
+<section id="pane" aria-label="Patch notes">
+ <div class="pb pnb" data-p="notes" id="pnBody"></div>
+</section>
+<div id="prep" class="hidden">
+ <div class="els" id="els" role="group" aria-label="Your element"></div>
+ <div class="eln" id="elName"></div>
+ <div class="styles99" id="styles99" role="group" aria-label="Character design"></div>
+ <button class="go" id="goHint" type="button">Play</button>
+ <div class="spells"><div class="card hidden" id="card" role="status"></div><div class="slots" id="slots" role="group" aria-label="Your spells"></div></div>
+</div>
+<div id="pause" class="ov ui-veil hidden">
+ <svg class="pclock99" viewBox="-90 -90 780 780" aria-hidden="true">
+  <circle class="pc-pulse" cx="300" cy="300" r="286" fill="none" stroke="rgba(255,227,163,.65)" stroke-width="2.2"/>
+  <g class="pc-circle">
+   <circle cx="300" cy="300" r="286" fill="none" stroke="rgba(240,200,110,.3)" stroke-width="1.3" stroke-dasharray="2 8"/>
+   <circle cx="300" cy="300" r="274" fill="none" stroke="rgba(196,172,255,.4)" stroke-width="1.5"/>
+   <circle cx="300" cy="300" r="266" fill="none" stroke="rgba(240,200,110,.22)" stroke-width=".9"/>
+   <circle cx="300" cy="300" r="228" fill="none" stroke="rgba(196,172,255,.3)" stroke-width="1.2" stroke-dasharray="10 6 2 6"/>
+   <circle cx="300" cy="300" r="218" fill="none" stroke="rgba(240,200,110,.34)" stroke-width="1.4"/>
+   <polygon points="300,82 488.8,409 111.2,409" fill="none" stroke="rgba(196,172,255,.26)" stroke-width="1.2"/>
+   <polygon points="300,518 111.2,191 488.8,191" fill="none" stroke="rgba(196,172,255,.26)" stroke-width="1.2"/>
+   <rect x="146" y="146" width="308" height="308" fill="none" stroke="rgba(240,200,110,.16)" stroke-width="1"/>
+   <rect x="146" y="146" width="308" height="308" fill="none" stroke="rgba(240,200,110,.16)" stroke-width="1" transform="rotate(45 300 300)"/>
+   <g stroke="rgba(240,200,110,.36)" stroke-width="1.2" fill="none">
+    <path d="M276 34 A266 266 0 0 1 324 34" stroke-dasharray="3 4"/>
+    <path d="M566 276 A266 266 0 0 1 566 324" stroke-dasharray="3 4"/>
+    <path d="M324 566 A266 266 0 0 1 276 566" stroke-dasharray="3 4"/>
+    <path d="M34 324 A266 266 0 0 1 34 276" stroke-dasharray="3 4"/>
+   </g>
+   <g class="pc-num" text-anchor="middle" dominant-baseline="central" fill="#ffe3a3">
+    <text x="300" y="52" font-size="17" transform="rotate(0 300 300)">XII</text>
+    <text x="300" y="52" font-size="14" transform="rotate(30 300 300)">I</text>
+    <text x="300" y="52" font-size="14" transform="rotate(60 300 300)">II</text>
+    <text x="300" y="52" font-size="17" transform="rotate(90 300 300)">III</text>
+    <text x="300" y="52" font-size="14" transform="rotate(120 300 300)">IV</text>
+    <text x="300" y="52" font-size="14" transform="rotate(150 300 300)">V</text>
+    <text x="300" y="52" font-size="17" transform="rotate(180 300 300)">VI</text>
+    <text x="300" y="52" font-size="14" transform="rotate(210 300 300)">VII</text>
+    <text x="300" y="52" font-size="14" transform="rotate(240 300 300)">VIII</text>
+    <text x="300" y="52" font-size="17" transform="rotate(270 300 300)">IX</text>
+    <text x="300" y="52" font-size="14" transform="rotate(300 300 300)">X</text>
+    <text x="300" y="52" font-size="14" transform="rotate(330 300 300)">XI</text>
+   </g>
+   <g stroke="rgba(196,172,255,.32)" stroke-width="1">
+    <line x1="300" y1="68" x2="300" y2="112"/><line x1="300" y1="488" x2="300" y2="532"/>
+    <line x1="68" y1="300" x2="112" y2="300"/><line x1="488" y1="300" x2="532" y2="300"/>
+   </g>
+  </g>
+  <g class="pc-halo">
+   <g transform="translate(100 100)">
+   <circle cx="200" cy="200" r="186" fill="none" stroke="rgba(240,200,110,.28)" stroke-width="1.2" stroke-dasharray="3 7"/>
+   <circle cx="200" cy="200" r="172" fill="rgba(0,0,0,.18)" stroke="rgba(240,200,110,.48)" stroke-width="1.6"/>
+   <circle cx="200" cy="200" r="142" fill="none" stroke="rgba(240,200,110,.24)" stroke-width="1"/>
+   <circle cx="200" cy="200" r="102" fill="none" stroke="rgba(180,156,255,.22)" stroke-width="1" stroke-dasharray="8 6"/>
+   <g stroke="rgba(255,227,163,.66)" stroke-linecap="round">
+    <line x1="200" y1="30" x2="200" y2="52" stroke-width="2.6"/><line x1="200" y1="348" x2="200" y2="370" stroke-width="2.6"/>
+    <line x1="30" y1="200" x2="52" y2="200" stroke-width="2.6"/><line x1="348" y1="200" x2="370" y2="200" stroke-width="2.6"/>
+    <line x1="285" y1="53" x2="276" y2="68" stroke-width="1.6"/><line x1="347" y1="115" x2="332" y2="124" stroke-width="1.6"/>
+    <line x1="347" y1="285" x2="332" y2="276" stroke-width="1.6"/><line x1="285" y1="347" x2="276" y2="332" stroke-width="1.6"/>
+    <line x1="115" y1="347" x2="124" y2="332" stroke-width="1.6"/><line x1="53" y1="285" x2="68" y2="276" stroke-width="1.6"/>
+    <line x1="53" y1="115" x2="68" y2="124" stroke-width="1.6"/><line x1="115" y1="53" x2="124" y2="68" stroke-width="1.6"/>
+   </g>
+   <g fill="rgba(255,227,163,.7)">
+    <polygon points="200,10 205,18 200,26 195,18"/><polygon points="200,374 205,382 200,390 195,382"/>
+    <polygon points="10,200 18,195 26,200 18,205"/><polygon points="374,200 382,195 390,200 382,205"/>
+   </g>
+   <polygon points="200,62 338,200 200,338 62,200" fill="none" stroke="rgba(240,200,110,.16)" stroke-width="1"/>
+   </g>
+  </g>
+  <g class="pc-hands">
+   <g class="pc-hand" id="pcHandH">
+    <path d="M300 366 L293 324 L291 258 L300 48 L309 258 L307 324 Z" fill="rgba(255,227,163,.56)" stroke="rgba(255,244,210,.76)" stroke-width="1.1"/>
+    <line x1="300" y1="350" x2="300" y2="76" stroke="rgba(16,12,24,.45)" stroke-width="1.2"/>
+    <polygon points="300,374 307,360 300,346 293,360" fill="rgba(240,200,110,.65)" stroke="rgba(255,244,210,.7)" stroke-width=".9"/>
+   </g>
+   <g class="pc-hand" id="pcHandM">
+    <path d="M300 384 L294.5 322 L292.5 232 L297 -4 L300 -42 L303 -4 L307.5 232 L305.5 322 Z" fill="rgba(240,200,110,.62)" stroke="rgba(255,244,210,.86)" stroke-width="1.1"/>
+    <path d="M300 218 L296 276 L300 294 L304 276 Z" fill="rgba(0,0,0,.62)" stroke="rgba(255,227,163,.65)" stroke-width=".8"/>
+    <line x1="300" y1="208" x2="300" y2="-22" stroke="rgba(255,249,224,.72)" stroke-width="1"/>
+    <polygon points="300,394 306.5,380 300,366 293.5,380" fill="rgba(240,200,110,.72)" stroke="rgba(255,244,210,.78)" stroke-width=".9"/>
+   </g>
+   <g class="pc-hand sec" id="pcHandS">
+    <line x1="300" y1="406" x2="300" y2="-74" stroke="rgba(206,186,255,.92)" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="300,418 306,404 300,390 294,404" fill="rgba(196,176,255,.9)"/>
+    <polygon points="300,-84 304.5,-74 300,-64 295.5,-74" fill="#fff6d6" stroke="rgba(196,176,255,.85)" stroke-width=".8"/>
+    <circle cx="300" cy="-74" r="3" fill="#fffdf0"/>
+   </g>
+   <circle cx="300" cy="300" r="11" fill="rgba(0,0,0,.92)" stroke="rgba(255,227,163,.9)" stroke-width="2"/>
+   <polygon points="300,293 307,300 300,307 293,300" fill="#ffe3a3"/>
+  </g>
+ </svg>
+ <div class="ui-panel mpanel ppanel" role="dialog" aria-label="Time stopped" aria-modal="true">
+  <div class="ui-head"><h2>TIME STOPPED!</h2><div class="psub99">Chronomancy holds the battlefield still</div></div>
+  <div class="pbody">
+   <button class="ui-btn gold" id="resumeBtn">RESUME</button>
+   <div class="pgrid"><button class="ui-btn" id="setBtn2">Settings</button><button class="ui-btn" id="quitBtn">Quit to menu</button></div>
+  </div>
+ </div>
+</div>
+<div id="equip" class="hidden" role="dialog" aria-label="Grimoire and gear" aria-modal="true"><div class="ui-panel eqp">
+ <div class="ui-head eqh99"><h2>GRIMOIRE &amp; GEAR</h2><button class="ui-btn icon" id="eqX" aria-label="Close">✕</button></div>
+ <div class="eqb" id="eqBody"></div>
+</div></div>
+<div id="end" class="ov ui-veil hidden">
+ <svg class="endsigil99 win" viewBox="0 0 520 520" aria-hidden="true">
+  <g class="es-halo">
+   <circle cx="260" cy="260" r="240" fill="none" stroke="rgba(255,222,140,.28)" stroke-width="1.4" stroke-dasharray="4 9"/>
+   <circle cx="260" cy="260" r="206" fill="rgba(255,204,92,.05)" stroke="rgba(255,222,140,.46)" stroke-width="1.6"/>
+   <g stroke="rgba(255,226,145,.34)" stroke-width="1.4" stroke-linecap="round">
+    <line x1="260" y1="16" x2="260" y2="62"/><line x1="260" y1="458" x2="260" y2="504"/>
+    <line x1="16" y1="260" x2="62" y2="260"/><line x1="458" y1="260" x2="504" y2="260"/>
+    <line x1="87" y1="87" x2="120" y2="120"/><line x1="433" y1="87" x2="400" y2="120"/>
+    <line x1="87" y1="433" x2="120" y2="400"/><line x1="433" y1="433" x2="400" y2="400"/>
+   </g>
+   <polygon points="260,46 474,260 260,474 46,260" fill="none" stroke="rgba(255,222,140,.24)" stroke-width="1.2"/>
+   <rect x="108" y="108" width="304" height="304" fill="none" stroke="rgba(255,222,140,.18)" stroke-width="1.1"/>
+  </g>
+ </svg>
+ <svg class="endsigil99 loss" viewBox="0 0 520 520" aria-hidden="true">
+  <g class="es-crack">
+   <circle cx="260" cy="260" r="228" fill="none" stroke="rgba(180,156,255,.22)" stroke-width="1.2" stroke-dasharray="14 8 3 9"/>
+   <path d="M92 142 A204 204 0 0 1 398 112" fill="none" stroke="rgba(255,120,140,.34)" stroke-width="1.8"/>
+   <path d="M442 198 A204 204 0 0 1 312 456" fill="none" stroke="rgba(196,172,255,.28)" stroke-width="1.5"/>
+   <path d="M198 454 A204 204 0 0 1 68 232" fill="none" stroke="rgba(255,120,140,.28)" stroke-width="1.6"/>
+   <g stroke="rgba(255,136,154,.38)" stroke-width="1.3" fill="none" stroke-linecap="round">
+    <path d="M220 72 L244 128 L228 164"/><path d="M412 184 L362 212 L344 252"/>
+    <path d="M118 358 L174 336 L192 296"/><path d="M294 446 L278 394 L306 364"/>
+   </g>
+  </g>
+ </svg>
+ <div class="ui-panel mpanel endp" role="dialog" aria-label="Match over" aria-modal="true">
+  <div class="ehead"><h1 id="endTitle"></h1><div class="sub" id="endSub"></div></div>
+  <div class="ui-body"><div class="stats" id="endStats"></div><div class="pap89c hidden" id="papChip89" role="group" aria-label="Unsaved papers"><span class="pap89t" id="papChipT89"></span><button class="ui-btn icon sm" id="papSave89" aria-label="Save the papers as a file"></button><button class="ui-btn icon sm" id="papCopy89" aria-label="Copy the papers as text"></button></div></div>
+  <div class="ui-foot efoot"><button class="ui-btn" id="specBtn">Keep watching</button><button class="ui-btn gold" id="againBtn">PLAY AGAIN</button><button class="ui-btn" id="menuBtn">Main menu</button></div>
+ </div>
+</div>
+<div id="settings" class="ov ui-veil hidden"><div class="ui-panel mpanel spanel" role="dialog" aria-label="Settings" aria-modal="true">
+ <div class="ui-head"><h2>SETTINGS</h2><div class="ui-tabs" id="setTabs"><button class="ui-btn sm on" data-tab="game">Game</button><button class="ui-btn sm" data-tab="ctrl">Controls</button><button class="ui-btn sm" data-tab="how">How to play</button></div><button class="ui-btn icon" data-close aria-label="Close">✕</button></div>
+ <div class="ui-body spane" id="setGame"><div class="sgrid">
+  <div class="sgrp"><h3 class="ui-h">Play</h3>
+   <div class="ui-row"><div class="ui-row-l"><b>Aim assist</b></div><div id="selAim"></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Mouse sensitivity</b></div><div class="ui-range"><input type="range" id="optSens" min="0.3" max="2.5" step="0.05" aria-label="Mouse sensitivity"><output id="sensVal"></output></div></div>
+   <h3 class="ui-h">Sound</h3>
+   <div class="ui-row"><div class="ui-row-l"><b>Sound</b></div><div id="selSnd"></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Effects volume</b></div><div class="ui-range"><input type="range" id="optSfx" min="0" max="1" step="0.05" aria-label="Effects volume"><output id="sfxVal"></output></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Ambience volume</b></div><div class="ui-range"><input type="range" id="optAmb" min="0" max="1" step="0.05" aria-label="Ambience volume"><output id="ambVal"></output></div></div>
+   <h3 class="ui-h">Screen</h3>
+   <div class="ui-row"><div class="ui-row-l"><b>Graphics tier</b><small id="tierSpec99">Auto-detects your PC</small></div><div id="selTier"></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Equipment page</b></div><div id="selBag"></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>HUD scale</b></div><div class="ui-range"><input type="range" id="optHudSc" min="0.75" max="1.35" step="0.05" aria-label="HUD scale"><output id="hudScVal"></output></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Fullscreen</b></div><button class="ui-btn sm" id="btnFs" type="button">Toggle</button></div>
+  </div>
+  <div class="sgrp"><h3 class="ui-h">Accessibility</h3>
+   <div class="ui-row"><div class="ui-row-l"><b>Reduced motion</b></div><div id="selRm"></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Screen shake</b></div><div class="ui-range"><input type="range" id="optShake" min="0" max="1" step="0.05" aria-label="Screen shake"><output id="shakeVal"></output></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Flash intensity</b></div><div class="ui-range"><input type="range" id="optFlash" min="0" max="1" step="0.05" aria-label="Flash intensity"><output id="flashVal"></output></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Colorblind filter</b></div><div id="selCvd"></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Filter strength</b></div><div class="ui-range"><input type="range" id="optCvdStr" min="0" max="1" step="0.05" aria-label="Colorblind filter strength"><output id="cvdStrVal"></output></div></div>
+   <h3 class="ui-h">You</h3>
+   <div class="ui-row"><div class="ui-row-l"><b>Your name</b></div><input class="ui-in862" id="dataName" maxlength="18" spellcheck="false" autocomplete="off" aria-label="Your name"></div>
+   <div class="ui-row r862"><div class="ui-row-l"><b>Papers</b><small id="dataInfo"></small></div><div class="drow862"><button class="ui-btn icon sm" id="dataIn" aria-label="Import papers" title="Import file"></button><button class="ui-btn icon sm" id="dataOut" aria-label="Export gameplay data" title="Export file"></button><button class="ui-btn icon sm" id="papTextOut89" aria-label="Copy the papers as text" title="Copy text"></button><button class="ui-btn icon sm" id="papTextIn89" aria-label="Bring papers back from text" title="Paste text"></button></div></div>
+   <div class="ui-row"><div class="ui-row-l"><b>Unsaved warning</b></div><div id="selPapWarn"></div></div>
+  </div>
+ </div></div>
+ <div class="ui-body spane hidden" id="setCtrl"><div class="cgrid" id="ctrlBody"></div></div>
+ <div class="ui-foot hidden" id="ctrlFoot"><span id="ctrlHint"></span><button class="ui-btn sp" id="ctrlReset">Reset to defaults</button></div>
+ <div class="ui-body spane hidden" id="setHow"><div class="ui-tabs htabs" id="howTabs"><button class="ui-btn sm on" data-tab="basics">The basics</button><button class="ui-btn sm" data-tab="items">Field guide</button></div><div id="howBody"></div></div>
+</div></div>
+<div id="papText89" class="ov ui-veil hidden"><div class="ui-panel mpanel ppanel89" role="dialog" aria-label="Papers as text" aria-modal="true">
+ <div class="ui-head"><h2>PAPERS</h2><div class="ui-tabs" id="papTabs89"><button class="ui-btn sm on" data-tab="copy" id="papTabC89">Copy</button><button class="ui-btn sm" data-tab="paste" id="papTabP89">Paste</button></div><button class="ui-btn icon" id="papX89" aria-label="Close">✕</button></div>
+ <div class="ui-body pbody89">
+  <textarea class="parea89" id="papArea89" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Papers as text"></textarea>
+  <div class="prow89"><span class="pinfo89" id="papInfo89" role="status"></span><button class="ui-btn icon sm hidden" id="papPaste89" aria-label="Paste from the clipboard"></button><button class="ui-btn gold sm" id="papGo89">Copy</button></div>
+ </div>
+</div></div>
+<div id="err" class="ov hidden" role="alert" aria-live="assertive"><div class="ui-panel errp99"><div class="ui-head"><h2>THE SPELL UNRAVELED</h2></div><div class="ui-body"><pre id="errMsg"></pre></div><div class="ui-foot efoot"><button class="ui-btn gold sm" id="errRetry" type="button">Recast Realm</button></div></div></div>
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><filter id="cvdFilter" color-interpolation-filters="sRGB"><feColorMatrix id="cvdMatrix" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script defer src="vendor/three.r186.js"></script>
+<script defer src="game/prelude.js"></script>
+<script defer src="game/1-core/0010_start.js"></script>
+<script defer src="game/3-graphics/0020_v72_three-js-draws-the-game.js"></script>
+<script defer src="game/1-core/0030_spellstorm-battle-royale-a-single.js"></script>
+<script defer src="game/1-core/0040_v83_the-game-as-one-system.js"></script>
+<script defer src="game/3-graphics/0045_v83_3_one-detail-system.js"></script>
+<script defer src="game/9-ui/0050_v80_the-ui-kit-every-button.js"></script>
+<script defer src="game/5-world/0060_world-terrain-biomes-collision-decals.js"></script>
+<script defer src="game/5-world/0070_props-landmarks-sky-isles-mana.js"></script>
+<script defer src="game/5-world/0080_sites-watchtowers-you-can-enter.js"></script>
+<script defer src="game/4-mages/0090_mages-model-animation-cape-cloth.js"></script>
+<script defer src="game/3-graphics/0100_fx-billboards-beams-particles.js"></script>
+<script defer src="game/6-spells/0110_spells-basics-and-combos-v32.js"></script>
+<script defer src="game/7-elements/0130_traps-spikes-and-strikes-fire.js"></script>
+<script defer src="game/6-spells/0150_blink-a-short-teleport-then.js"></script>
+<script defer src="game/7-elements/0160_nature-spells.js"></script>
+<script defer src="game/6-spells/0170_damage-the-mana-shield-health.js"></script>
+<script defer src="game/5-world/0180_loot-gear-lying-about.js"></script>
+<script defer src="game/5-world/0190_the-spellstorm.js"></script>
+<script defer src="game/6-spells/0200_v7_spell-kinds-and-statuses.js"></script>
+<script defer src="game/6-spells/0210_v8_spell-mods-v76-arcing-echoes.js"></script>
+<script defer src="game/6-spells/0220_v9_timers-falling-fire-a-bolt.js"></script>
+<script defer src="game/8-bots/0230_v10_monsters-bosses.js"></script>
+<script defer src="game/6-spells/0240_v11_hold-to-charge.js"></script>
+<script defer src="game/7-elements/0250_v12_shadow-the-element-its-colours.js"></script>
+<script defer src="game/6-spells/0260_v12_ultimates-aim-assist.js"></script>
+<script defer src="game/7-elements/0270_v13_light-wind-the-elements-their.js"></script>
+<script defer src="game/7-elements/0280_v14_water-earth-the-elements-their.js"></script>
+<script defer src="game/6-spells/0290_v14_what-a-mage-holds.js"></script>
+<script defer src="game/3-graphics/0300_v15_performance.js"></script>
+<script defer src="game/3-graphics/0310_v15_solid-effects.js"></script>
+<script defer src="game/4-mages/0320_v15_casting-poses.js"></script>
+<script defer src="game/6-spells/0330_v15_where-a-spell-leaves-from.js"></script>
+<script defer src="game/5-world/0340_v15_a-bigger-world-you-can.js"></script>
+<script defer src="game/5-world/0350_v16_a-bigger-island-with-more.js"></script>
+<script defer src="game/3-graphics/0360_v15_effect-budgets-and-see-through.js"></script>
+<script defer src="game/6-spells/0370_v16_part.js"></script>
+<script defer src="game/6-spells/0390_v16_tiered-gear-and-chests-v34.js"></script>
+<script defer src="game/6-spells/0395_belt-items.js"></script>
+<script defer src="game/6-spells/0400_v17_charging.js"></script>
+<script defer src="game/6-spells/0450_v18_spell-effects-shape-element-and.js"></script>
+<script defer src="game/9-ui/0460_v38_magic-learning-v68-the-academy.js"></script>
+<script defer src="game/8-bots/0470_rival-mage-ai.js"></script>
+<script defer src="game/8-bots/0480_shared-by-the-royale-and.js"></script>
+<script defer src="game/6-spells/0490_v20_calmer-more-physical-effects.js"></script>
+<script defer src="game/6-spells/0500_v21_the-wand-its-guard-and.js"></script>
+<script defer src="game/6-spells/0510_v34_the-left-click-s-hold.js"></script>
+<script defer src="game/6-spells/0520_charms.js"></script>
+<script defer src="game/6-spells/0530_v23_balance-pass-tap-charge-level.js"></script>
+<script defer src="game/6-spells/0540_v35_spell-costs-and-damage-right.js"></script>
+<script defer src="game/6-spells/0550_v38_spell-scrolls-and-found-weapons.js"></script>
+<script defer src="game/5-world/0560_v39_a-kingdom-to-explore-bare.js"></script>
+<script defer src="game/6-spells/0570_v30_auto-block-like-aim-assist.js"></script>
+<script defer src="game/6-spells/0590_v45_levels-rarity-tricks-the-ray.js"></script>
+<script defer src="game/6-spells/0600_v46_the-kits-earth-s-right.js"></script>
+<script defer src="game/9-ui/0610_v46_hit-feel-the-final-duel.js"></script>
+<script defer src="game/5-world/0630_the-island-caves-farmland-a.js"></script>
+<script defer src="game/5-world/0640_v48_the-world-keeps-its-scars.js"></script>
+<script defer src="game/7-elements/0650_v51_fire-rmb-flame-ward.js"></script>
+<script defer src="game/6-spells/0660_v51_spell-damage-pass.js"></script>
+<script defer src="game/1-core/0670_v52_the-game-s-flow-in.js"></script>
+<script defer src="game/6-spells/0680_v53_the-last-chains.js"></script>
+<script defer src="game/6-spells/0690_v52_damage-in-one-place.js"></script>
+<script defer src="game/9-ui/0700_v53_controls-you-can-change.js"></script>
+<script defer src="game/9-ui/0710_v53_the-main-menu-settings-how.js"></script>
+<script defer src="game/9-ui/0720_v57_game-modes.js"></script>
+<script defer src="game/9-ui/0730_v54_the-equipment-page.js"></script>
+<script defer src="game/4-mages/0740_v56_the-wardrobe-500-looks-each.js"></script>
+<script defer src="game/9-ui/0750_v56_items-on-the-ground-and.js"></script>
+<script defer src="game/4-mages/0760_v58_a-new-mage-and-outfits.js"></script>
+<script defer src="game/4-mages/0770_v59_pieces-that-fit-together.js"></script>
+<script defer src="game/4-mages/0780_v60_movement-animation-and-physics.js"></script>
+<script defer src="game/8-bots/0790_v62_world-bosses-portals-in-the.js"></script>
+<script defer src="game/8-bots/0795_yule-thief-holiday-event.js"></script>
+<script defer src="game/4-mages/0800_v65_cloth-that-moves-the-skirt.js"></script>
+<script defer src="game/6-spells/0810_v66_paths-v67-the-frame-the.js"></script>
+<script defer src="game/7-elements/0820_v66_the-arcane-and-fire-spells.js"></script>
+<script defer src="game/6-spells/0830_v67_the-upgrade-tree-v76-two.js"></script>
+<script defer src="game/7-elements/0840_v67_the-tree-s-modes-arcane.js"></script>
+<script defer src="game/6-spells/0850_v68_spells-made-from-templates.js"></script>
+<script defer src="game/6-spells/0870_casting.js"></script>
+<script defer src="game/6-spells/0890_the-new-spells.js"></script>
+<script defer src="game/6-spells/0900_the-trees.js"></script>
+<script defer src="game/6-spells/0910_v68_the-ultimate-unlocked-by-a.js"></script>
+<script defer src="game/6-spells/0920_v70_gold-and-red-scrolls-the.js"></script>
+<script defer src="game/4-mages/0930_v69_verlet-everywhere-it-fits.js"></script>
+<script defer src="game/4-mages/0940_strands-ponytail-side-locks-beard.js"></script>
+<script defer src="game/4-mages/0950_ragdolls.js"></script>
+<script defer src="game/5-world/0960_flags-and-bunting.js"></script>
+<script defer src="game/4-mages/0970_the-per-frame-step.js"></script>
+<script defer src="game/4-mages/0980_blasts-an-explosion-kicks-everything.js"></script>
+<script defer src="game/5-world/0990_v72_buildings-modelled-with-three-js.js"></script>
+<script defer src="game/5-world/1000_v74_buildings-see-through-them-from.js"></script>
+<script defer src="game/4-mages/1010_v74_cloaks-of-five-kinds-an.js"></script>
+<script defer src="game/6-spells/1020_v76_mastery-upgrades-come-from-fighting.js"></script>
+<script defer src="game/6-spells/1030_v76_the-mana-shield-as-a.js"></script>
+<script defer src="game/5-world/1040_v76_2_breaches-spells-knock-holes-in.js"></script>
+<script defer src="game/7-elements/1050_v76_4_the-other-elements-lines.js"></script>
+<script defer src="game/7-elements/1060_v76_7_fire-rodzell-s-line.js"></script>
+<script defer src="game/7-elements/1070_v76_9_frost-rodzell-s-line.js"></script>
+<script defer src="game/7-elements/1080_v76_10_storm-rodzell-s-line.js"></script>
+<script defer src="game/7-elements/1090_v76_11_nature-rodzell-s-line.js"></script>
+<script defer src="game/7-elements/1100_v76_12_shadow-rodzell-s-line.js"></script>
+<script defer src="game/7-elements/1110_v77_light-rodzell-s-pick.js"></script>
+<script defer src="game/7-elements/1120_v78_wind-rodzell-s-design.js"></script>
+<script defer src="game/7-elements/1130_v78_2_water-rodzell-s-pick.js"></script>
+<script defer src="game/7-elements/1140_v78_3_earth-rodzell-s-picks.js"></script>
+<script defer src="game/6-spells/1150_v78_4_the-feel-pass.js"></script>
+<script defer src="game/9-ui/1160_loading-screen.js"></script>
+<script defer src="game/6-spells/1170_v79_2_balance-by-measurement.js"></script>
+<script defer src="game/7-elements/1180_v79_new-looks-for-the-ten.js"></script>
+<script defer src="game/5-world/1210_v82_section-7-the-island.js"></script>
+<script defer src="game/9-ui/1220_hud-2d-overlay.js"></script>
+<script defer src="game/9-ui/1225_spell-icons.js"></script>
+<script defer src="game/9-ui/1230_procedural-audio.js"></script>
+<script defer src="game/1-core/1240_game-state-input-loop-rendering.js"></script>
+<script defer src="game/3-graphics/1250_graphics-glow-colour-grade-sun.js"></script>
+<script defer src="game/4-mages/1300_v83_4_wardrobe-sets.js"></script>
+<script defer src="game/4-mages/1310_v83_4_set-druid.js"></script>
+<script defer src="game/4-mages/1320_v83_4_set-warlock.js"></script>
+<script defer src="game/4-mages/1330_v83_4_set-darkmage.js"></script>
+<script defer src="game/4-mages/1340_v83_4_set-necromancer.js"></script>
+<script defer src="game/4-mages/1350_v83_4_set-shaman.js"></script>
+<script defer src="game/4-mages/1360_v83_4_set-witch.js"></script>
+<script defer src="game/4-mages/1370_v83_4_set-battlemage.js"></script>
+<script defer src="game/4-mages/1380_v83_4_set-sage.js"></script>
+<script defer src="game/4-mages/1390_v83_4_set-alchemist.js"></script>
+<script defer src="game/4-mages/1400_v83_4_set-plague.js"></script>
+<script defer src="game/4-mages/1410_v83_4_set-onmyoji.js"></script>
+<script defer src="game/4-mages/1420_v83_4_set-seeress.js"></script>
+<script defer src="game/4-mages/1430_v83_4_set-oracle.js"></script>
+<script defer src="game/4-mages/1440_v83_4_set-astrologer.js"></script>
+<script defer src="game/4-mages/1450_v83_4_set-ranger.js"></script>
+<script defer src="game/4-mages/1460_v83_4_set-nomad.js"></script>
+<script defer src="game/4-mages/1470_v83_4_set-bard.js"></script>
+<script defer src="game/4-mages/1480_v83_4_set-corsair.js"></script>
+<script defer src="game/4-mages/1490_v83_4_set-sunpriest.js"></script>
+<script defer src="game/7-elements/1500_v83_7_arcane-rodzell-s-looks.js"></script>
+<script defer src="game/7-elements/1510_v84_2_the-arcane-laser.js"></script>
+<script defer src="game/7-elements/1520_v84_3_the-laser-stance.js"></script>
+<script defer src="game/6-spells/1530_v84_4_the-right-click-s-turn.js"></script>
+<script defer src="game/3-graphics/1550_v85_3_far-detail.js"></script>
+<script defer src="game/5-world/1560_v85_4_materials.js"></script>
+<script defer src="game/5-world/1570_v85_4_components.js"></script>
+<script defer src="game/5-world/1580_v85_4_blueprints.js"></script>
+<script defer src="game/5-world/1590_v85_4_placement.js"></script>
+<script defer src="game/5-world/1600_v85_4_validation.js"></script>
+<script defer src="game/4-mages/1620_v85_5_body.js"></script>
+<script defer src="game/4-mages/1630_v85_5_weapons.js"></script>
+<script defer src="game/4-mages/1640_v85_5_garments.js"></script>
+<script defer src="game/9-ui/1650_v85_5_debug.js"></script>
+<script defer src="game/2-saves/1660_v86_2_record.js"></script>
+<script defer src="game/2-saves/1670_v86_2_data.js"></script>
+<script defer src="game/8-bots/1680_v86_2_rivals.js"></script>
+<script defer src="game/2-saves/1690_v86_2_data-ui.js"></script>
+<script defer src="game/2-saves/1700_v86_3_export.js"></script>
+<script defer src="game/7-elements/1730_v87_fire.js"></script>
+<script defer src="game/7-elements/1750_v87_ice.js"></script>
+<script defer src="game/7-elements/1760_v87_3_electric.js"></script>
+<script defer src="game/7-elements/1770_v87_3_wind.js"></script>
+<script defer src="game/7-elements/1780_v88_lich.js"></script>
+<script defer src="game/7-elements/1790_v88_light.js"></script>
+<script defer src="game/7-elements/1800_v88_nature.js"></script>
+<script defer src="game/7-elements/1810_v88_water.js"></script>
+<script defer src="game/7-elements/1820_v88_earth.js"></script>
+<script defer src="game/7-elements/1830_v88_stats.js"></script>
+<script defer src="game/6-spells/1840_v88_balance.js"></script>
+<script defer src="game/5-world/1850_v88_rails.js"></script>
+<script defer src="game/5-world/1860_v88_world.js"></script>
+<script defer src="game/5-world/1870_v88_lair.js"></script>
+<script defer src="game/5-world/1880_v88_frostfang.js"></script>
+<script defer src="game/5-world/1890_v88_2_sky-storms.js"></script>
+<script defer src="game/4-mages/1900_v88_3_char.js"></script>
+<script defer src="game/4-mages/1920_v88_3_weapons.js"></script>
+<script defer src="game/4-mages/1930_v88_3_motion.js"></script>
+<script defer src="game/4-mages/1940_v88_3_summons.js"></script>
+<script defer src="game/7-elements/1950_v88_3_ults.js"></script>
+<script defer src="game/8-bots/1960_v88_3_bots.js"></script>
+<script defer src="game/6-spells/1970_v89_recipes.js"></script>
+<script defer src="game/2-saves/1975_v89_papers.js"></script>
+<script defer src="game/8-bots/1980_v89_evolution.js"></script>
+<script defer src="game/5-world/1990_v89_worldfx.js"></script>
+<script defer src="game/4-mages/2000_v89_2_robe.js"></script>
+<script defer src="game/4-mages/2010_v89_3_tailor.js"></script>
+<script defer src="game/4-mages/2020_v90_head.js"></script>
+<script defer src="game/4-mages/2030_v90_designs.js"></script>
+<script defer src="game/4-mages/2040_v90_cloth.js"></script>
+<script defer src="game/9-ui/2060_v94_10_frames.js"></script>
+<script defer src="game/8-bots/2070_v94_10_beam-mind.js"></script>
+<script defer src="game/6-spells/2080_v94_11_wards.js"></script>
+<script defer src="game/6-spells/2090_v94_11_ult-turn.js"></script>
+<script defer src="game/9-ui/2100_v94_12_spell-words.js"></script>
+<script defer src="game/6-spells/2110_v94_14_spell-looks.js"></script>
+<script defer src="game/7-elements/2120_v94_14_arcane-numbers.js"></script>
+<script defer src="game/9-ui/2130_v94_14_spell-buttons.js"></script>
+<script defer src="game/7-elements/2160_v95_2_smite-scrolls-balance.js"></script>
+<script defer src="game/6-spells/2170_v95_3_gear-and-scrolls.js"></script>
+<script defer src="game/6-spells/2175_v96_spell-numbers.js"></script>
+<script defer src="game/6-spells/2180_v96_spell-sheet.js"></script>
+<script defer src="game/6-spells/2210_v99_bubble-absorb.js"></script>
+<script defer src="game/6-spells/2220_v99_scroll-strength.js"></script>
+<script defer src="game/6-spells/2225_v991_balance.js"></script>
+<script defer src="game/9-ui/2230_v99_admin.js"></script>
+<script defer src="game/9-ui/2240_v99_short-cards.js"></script>
+<script defer src="game/1-core/2280_v992_error-note.js"></script>
+<script defer src="game/9-ui/2302_v991_live-numbers.js"></script>
+<script defer src="game/start.js"></script>
+</body>
+</html>

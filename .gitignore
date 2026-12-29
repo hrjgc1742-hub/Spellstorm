@@ -1,0 +1,14 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# Generated balance sim outputs
+scratch/br_meta_*.json
+scratch/br_matches_*.csv

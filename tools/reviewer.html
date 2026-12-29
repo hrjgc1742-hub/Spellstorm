@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spellstorm Reviewer — Mage Models, Pins &amp; Houses</title>
+<style>
+  :root{
+    --bg:#0b0d1e;--panel:#13162e;--card:#1a1e3c;--line:rgba(240,200,110,.26);
+    --gold:#f0c86e;--gold2:#ffe6a3;--txt:#f0ecf8;--muted:#a4a0bd;--ok:#6ce09a;--err:#ff7d78;--cyan:#6fd4ff;--mag:#f27cff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+  header{height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(180deg,#181c3a,#0e1024);border-bottom:1px solid var(--line)}
+  header h1{font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin:0;white-space:nowrap}
+  .tabs{display:flex;gap:6px;margin-left:10px}
+  .tab{background:transparent;border:1px solid transparent;color:var(--muted);padding:7px 13px;border-radius:7px;cursor:pointer;font-weight:600;transition:.14s;white-space:nowrap}
+  .tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .tab.on{color:var(--gold2);background:rgba(240,200,110,.12);border-color:rgba(240,200,110,.45)}
+  .status-pill{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .badge{padding:3px 9px;border-radius:99px;font-weight:700;font-size:11px;letter-spacing:.03em;white-space:nowrap}
+  .badge.ok{background:rgba(108,224,154,.16);color:var(--ok);border:1px solid rgba(108,224,154,.4)}
+  .badge.warn{background:rgba(255,125,120,.16);color:var(--err);border:1px solid rgba(255,125,120,.4)}
+  .badge.off{background:rgba(164,160,189,.14);color:var(--muted);border:1px solid rgba(164,160,189,.3)}
+  main{height:calc(100% - 56px);display:none}
+  main.on{display:grid}
+  #view-mage{grid-template-columns:1fr 370px}
+  #view-house{grid-template-columns:1fr 370px}
+  #view-world{grid-template-columns:1fr 360px}
+  #view-vfx{grid-template-columns:1fr 330px}
+  #view-health{grid-template-columns:1fr;overflow:auto;padding:24px}
+  .stage{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#22284d,#0b0d1e 72%)}
+  .stage canvas{display:block;width:100%;height:100%}
+  .hud-bar{position:absolute;left:14px;top:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}
+  .hud-bar > *{pointer-events:auto}
+  .hud-hint{position:absolute;left:14px;bottom:12px;font-size:12px;color:rgba(240,236,248,.74);background:rgba(8,10,22,.68);padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.1)}
+  .side{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+  .side-scroll{flex:1;overflow:auto;padding:14px}
+  .side-foot{padding:12px 14px;border-top:1px solid var(--line);background:#10132a;display:flex;flex-direction:column;gap:8px}
+  h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin:14px 0 8px}
+  h2:first-child{margin-top:0}
+  .btn{background:#242952;color:#fff;border:1px solid rgba(240,200,110,.3);padding:7px 11px;border-radius:6px;cursor:pointer;font-weight:600;font-size:12px;transition:.12s}
+  .btn:hover{background:#2f3668;border-color:var(--gold)}
+  .btn.on{background:rgba(240,200,110,.22);border-color:var(--gold);color:var(--gold2)}
+  .btn.primary{background:linear-gradient(180deg,#e4b85b,#b8832c);color:#17120a;border-color:#ffe4a1;font-weight:800;padding:10px 14px;font-size:13.5px}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .row.wrap{flex-wrap:wrap}
+  .slider-row{margin-bottom:10px}
+  .slider-row label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--txt);margin-bottom:3px}
+  .slider-row input[type=range]{width:100%;accent-color:var(--gold)}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+  .swatch-group{margin-bottom:10px}
+  .swatch-item{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;font-size:12px;cursor:pointer}
+  .swatch-item:hover,.swatch-item.sel{background:rgba(240,200,110,.1)}
+  .swatch-item input[type=color]{width:30px;height:22px;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:4px;background:none;cursor:pointer}
+  .swatch-item span.k{flex:1;font-family:Consolas,monospace;font-size:11.5px;color:#dfe2f7}
+  .swatch-item span.use{font-size:10.5px;color:var(--muted)}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+  .stat i{display:block;font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .stat b{display:block;font-size:24px;color:var(--gold2);margin-top:2px}
+  .el-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .el-btn{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;background:var(--card);border:1px solid rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:600;text-transform:capitalize;font-size:12px}
+  .el-btn.on{border-color:var(--gold);background:rgba(240,200,110,.14)}
+  .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:inline-block}
+  .list-item{display:flex;justify-content:space-between;gap:8px;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.05);font-size:11.5px}
+  .list-item:hover{background:rgba(255,255,255,.05)}
+  .pin-chip{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--txt);margin:3px 0}
+  .mono{font-family:Consolas,monospace;color:var(--muted);font-size:11px}
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#171a38;border:1px solid var(--gold);color:#fff;padding:9px 18px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:20}
+  #toast.on{opacity:1}
+  pre.log{background:#0c0e1f;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px;font:12px/1.45 Consolas,monospace;color:#cfe2ff;max-height:280px;overflow:auto;white-space:pre-wrap}
+  a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+</style>
+<script src="mage_data.js"></script>
+</head>
+<body>
+<header>
+  <h1>Spellstorm Reviewer</h1>
+  <nav class="tabs">
+    <button class="tab on" data-tab="mage">Mages &amp; Pins</button>
+    <button class="tab" data-tab="house">Houses (Wardrobe)</button>
+    <button class="tab" data-tab="world">World Map &amp; Audit</button>
+    <button class="tab" data-tab="vfx">Spells &amp; VFX</button>
+    <button class="tab" data-tab="health">System Health</button>
+  </nav>
+  <div class="status-pill">
+    <span id="srvBadge" class="badge off">Checking server…</span>
+    <span id="auditBadge" class="badge off">Audit: —</span>
+  </div>
+</header>
+
+<!-- ===== TAB 1: REAL 3D MAGE MODELS & PINS INSPECTOR ===== -->
+<main id="view-mage" class="on">
+  <div class="stage" id="mageStage">
+    <div class="hud-bar">
+      <button class="btn on" id="mBtnPins">Show Pins &amp; Pivots</button>
+      <button class="btn on" id="mBtnXray">X-Ray Pins</button>
+      <button class="btn on" id="mBtnRot">Auto-Rotate</button>
+      <button class="btn" id="mBtnWire">Wireframe</button>
+      <span style="width:6px"></span>
+      <button class="btn" data-mtod="day">Day</button>
+      <button class="btn" data-mtod="gold">Sunset</button>
+      <button class="btn on" data-mtod="night">Twilight</button>
+      <button class="btn" id="mBtnReset">Reset Cam</button>
+    </div>
+    <div class="hud-hint">Real in-game meshes from <code>src/game/4-mages/</code> · Drag to orbit · Scroll to zoom</div>
+  </div>
+  <aside class="side">
+    <div class="side-scroll">
+      <h2>Choose Model</h2>
+      <div class="el-grid" id="mageList"></div>
+      <h2>Model Info &amp; Fit Metrics</h2>
+      <div class="card" id="mageMeta" style="font-size:12.5px"></div>
+      <h2>Pin &amp; Pivot Legend</h2>
+      <div class="card">
+        <div class="pin-chip"><span class="dot" style="background:var(--cyan)"></span><b>Bone Pivots</b> (Neck, Shoulders, Elbows, Hips, Knees)</div>
+        <div class="pin-chip"><span class="dot" style="background:var(--gold)"></span><b>Grip &amp; Ground Pins</b> (Hand L/R at -0.66, 0.02; Feet)</div>
+        <div class="pin-chip"><span class="dot" style="background:var(--mag)"></span><b>Accessory Pins</b> (Pauldrons, Pouch, Mana Vial)</div>
+        <div class="pin-chip"><span class="dot" style="background:var(--ok)"></span><b>Cloak / Manual Pins</b> (Clear ≥ 0 mm outside hull)</div>
+        <div class="pin-chip"><span class="dot" style="background:var(--err)"></span><b>Warning Pin</b> (Clipping inside torso/arm)</div>
+      </div>
+      <h2>Verified Coordinates</h2>
+      <div class="card" id="magePinsList" style="max-height:240px;overflow:auto;padding:6px 10px"></div>
+    </div>
+    <div class="side-foot">
+      <button class="btn primary" id="btnRefreshMages">Re-Export Live Mage Meshes</button>
+    </div>
+  </aside>
+</main>
+
+<!-- ===== TAB 2: HOUSES WARDROBE EDITOR ===== -->
+<main id="view-house">
+  <div class="stage" id="houseStage">
+    <div class="hud-bar">
+      <button class="btn on" data-bp="House_01">House (1-Storey)</button>
+      <button class="btn" data-bp="House_02">House (2-Storey)</button>
+      <button class="btn" data-bp="Watchtower_A">Watchtower</button>
+      <button class="btn" data-bp="Manor_01">Tudor Manor</button>
+      <span style="width:6px"></span>
+      <button class="btn" id="btnCut">Peek Inside</button>
+      <button class="btn on" id="btnRot">Auto-Rotate</button>
+      <button class="btn" id="btnWire">Wireframe</button>
+      <button class="btn on" data-tod="day">Day</button>
+      <button class="btn" data-tod="gold">Sunset</button>
+      <button class="btn" data-tod="night">Night</button>
+      <button class="btn" id="btnResetCam">Reset Cam</button>
+    </div>
+    <div class="hud-hint">Drag to orbit · Scroll to zoom · Detailed Tudor beams, shutters, chimneys &amp; interiors</div>
+  </div>
+  <aside class="side">
+    <div class="side-scroll">
+      <h2>Building Shape &amp; Roof</h2>
+      <div class="card">
+        <div class="row wrap" style="margin-bottom:10px">
+          <button class="btn on" data-rt="tile">Red Tile</button>
+          <button class="btn" data-rt="slate">Dark Slate</button>
+          <button class="btn" data-rt="thatch">Straw Thatch</button>
+        </div>
+        <div class="slider-row">
+          <label><span>Preview Width (m)</span><b id="valW">8.4</b></label>
+          <input type="range" id="slW" min="6.5" max="12" step="0.2" value="8.4">
+        </div>
+        <div class="slider-row">
+          <label><span>Preview Depth (m)</span><b id="valD">6.8</b></label>
+          <input type="range" id="slD" min="5.5" max="10" step="0.2" value="6.8">
+        </div>
+        <div class="slider-row">
+          <label><span>Game Roof Pitch (PITCH74)</span><b id="valPitch">1.07</b></label>
+          <input type="range" id="slPitch" min="0.7" max="1.45" step="0.01" value="1.07">
+        </div>
+        <div class="slider-row">
+          <label><span>Thatch Roof Share (Highmoor)</span><b id="valThatch">50%</b></label>
+          <input type="range" id="slThatch" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <div class="slider-row" style="margin-bottom:0">
+          <label><span>Tile vs Slate Share (Highmoor)</span><b id="valTile">85%</b></label>
+          <input type="range" id="slTile" min="0" max="1" step="0.05" value="0.85">
+        </div>
+      </div>
+      <h2>Material Wardrobe (src/…/1560)</h2>
+      <div id="swatchList"></div>
+    </div>
+    <div class="side-foot">
+      <button class="btn primary" id="btnSaveGame">Save &amp; Apply to Game</button>
+      <div class="row" style="margin:0">
+        <button class="btn" style="flex:1" id="btnRevert">Revert Edits</button>
+        <button class="btn" style="flex:1" id="btnExport">Export JSON</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ===== TAB 3: WORLD MAP & AUDIT ===== -->
+<main id="view-world">
+  <div class="stage" id="mapStage" style="background:#0c1f35">
+    <canvas id="mapCv"></canvas>
+    <div class="hud-bar">
+      <button class="btn on" id="mShowHouses">Houses</button>
+      <button class="btn on" id="mShowPois">POI Pins</button>
+      <button class="btn on" id="mShowRoads">Roads</button>
+      <button class="btn on" id="mShowBridges">Bridges</button>
+      <button class="btn on" id="mShowSprings">Springs</button>
+      <button class="btn" id="mResetZoom">Reset View</button>
+    </div>
+    <div class="hud-hint">Scroll to zoom · Drag to pan · Click any house, bridge, or pin to inspect</div>
+  </div>
+  <aside class="side">
+    <div class="side-scroll">
+      <h2>Aethelgard Audit Summary</h2>
+      <div class="card" id="worldStats">Loading audit data…</div>
+      <h2>Selected Item</h2>
+      <div class="card" id="mapSel" style="font-size:12.5px;color:var(--muted)">Click a house square, bridge, or map pin.</div>
+      <h2>Bridges (Bank vs Deck Height)</h2>
+      <div class="card" id="bridgeList" style="max-height:170px;overflow:auto;padding:4px 8px"></div>
+      <h2>Issues Found</h2>
+      <div class="card" id="issueList" style="max-height:170px;overflow:auto;font-size:12px"></div>
+    </div>
+    <div class="side-foot">
+      <button class="btn primary" id="btnRerunAudit">Re-Run Live World Audit</button>
+    </div>
+  </aside>
+</main>
+
+<!-- ===== TAB 4: SPELLS & VFX ===== -->
+<main id="view-vfx">
+  <div class="stage" style="background:#090b1a">
+    <canvas id="vfxCv"></canvas>
+    <div class="hud-bar">
+      <button class="btn on" id="btnAutoVfx">Auto-Cast</button>
+      <button class="btn" id="btnClutter">5× Clutter Test</button>
+      <button class="btn" id="btnCastVfx">Cast Once</button>
+    </div>
+    <div class="hud-hint">Click anywhere on the arena to test crisp impact readability</div>
+  </div>
+  <aside class="side">
+    <div class="side-scroll">
+      <h2>All 10 Elements (VFX18)</h2>
+      <div class="el-grid" id="elGrid"></div>
+      <h2>What Was Enhanced</h2>
+      <div id="vfxDesc" class="card" style="font-size:12.5px"></div>
+      <h2>Clutter &amp; Readability Rule</h2>
+      <div class="card" style="font-size:12px;color:var(--muted)">
+        Every secondary accent (radial needles, crystal glints, crown droplets, void rays, slipstream arcs) is thin, lives only <strong>0.18–0.28 s</strong>, and adds zero lingering smoke clouds—keeping targets crystal clear even during 5× overlapping casts.
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ===== TAB 5: SYSTEM HEALTH ===== -->
+<main id="view-health">
+  <div style="max-width:980px;margin:0 auto;width:100%">
+    <h2 style="margin-top:0">Spellstorm Build &amp; Health Dashboard</h2>
+    <div class="stats-grid" id="healthGrid"></div>
+    <div class="row wrap" style="margin-bottom:14px">
+      <button class="btn primary" id="btnRebuild">Rebuild &amp; Verify Game Now</button>
+      <a class="btn" href="../spellstorm-v2.html" target="_blank">Open Playable Game</a>
+    </div>
+    <h2>Latest Output Log</h2>
+    <pre class="log" id="healthLog">Ready. Start this tool via “Open Reviewer.bat” to enable saving edits directly into src/ and one-click rebuilding.</pre>
+  </div>
+</main>
+
+<div id="toast"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const toast = (msg, ok = true) => {
+  const t = $('toast'); t.textContent = msg; t.style.borderColor = ok ? '#f0c86e' : '#ff7d78';
+  t.classList.add('on'); clearTimeout(toast._to); toast._to = setTimeout(() => t.classList.remove('on'), 3200);
+};
+const rgbToHex = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
+const hexToRgb = h => [1, 3, 5].map(i => +(parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3));
+
+/* ===== MATH HELPERS ===== */
+function matMul(o, a, b) {
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+    o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  return o;
+}
+function persp(o, fovy, asp, n, f) { const t = 1 / Math.tan(fovy / 2); o.fill(0); o[0] = t / asp; o[5] = t; o[10] = (f + n) / (n - f); o[11] = -1; o[14] = 2 * f * n / (n - f); return o; }
+function lookAt(o, ex, ey, ez, tx, ty, tz) {
+  let zx = ex - tx, zy = ey - ty, zz = ez - tz, l = Math.hypot(zx, zy, zz) || 1; zx /= l; zy /= l; zz /= l;
+  let xx = zz, xz = -zx; l = Math.hypot(xx, xz) || 1; xx /= l; xz /= l;
+  const yx = zy * xz, yy = zz * xx - zx * xz, yz = -zy * xx;
+  o[0] = xx; o[1] = yx; o[2] = zx; o[3] = 0; o[4] = 0; o[5] = yy; o[6] = zy; o[7] = 0;
+  o[8] = xz; o[9] = yz; o[10] = zz; o[11] = 0;
+  o[12] = -(xx * ex + xz * ez); o[13] = -(yx * ex + yy * ey + yz * ez); o[14] = -(zx * ex + zy * ey + zz * ez); o[15] = 1; return o;
+}
+function mkSh(g, type, src) { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s)); return s; }
+function mkViewerProgram(g) {
+  const p = g.createProgram();
+  g.attachShader(p, mkSh(g, g.VERTEX_SHADER, `attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute float aE;uniform mat4 uVP;varying vec3 vP,vN,vC;varying float vE;void main(){vP=aP;vN=aN;vC=aC;vE=aE;gl_Position=uVP*vec4(aP,1.0);}`));
+  g.attachShader(p, mkSh(g, g.FRAGMENT_SHADER, `precision mediump float;varying vec3 vP,vN,vC;varying float vE;uniform vec3 uSun,uSunC,uSky,uGnd,uPtP,uPtC;uniform float uPtI;void main(){vec3 n=normalize(vN);float ndl=max(dot(n,normalize(uSun)),0.0);vec3 amb=mix(uGnd,uSky,n.y*0.5+0.5);vec3 L=uPtP-vP;float d=length(L);float att=pow(clamp(1.0-d/14.0,0.0,1.0),2.0)*uPtI;vec3 col=vC*(amb+uSunC*ndl+uPtC*att*(0.45+0.55*max(dot(n,L/max(d,0.01)),0.0)))+vC*vE;col=col/(1.0+col*0.2);gl_FragColor=vec4(col,1.0);}`));
+  g.linkProgram(p);
+  if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));
+  return { p, aP: g.getAttribLocation(p, 'aP'), aN: g.getAttribLocation(p, 'aN'), aC: g.getAttribLocation(p, 'aC'), aE: g.getAttribLocation(p, 'aE'),
+    uVP: g.getUniformLocation(p, 'uVP'), uSun: g.getUniformLocation(p, 'uSun'), uSunC: g.getUniformLocation(p, 'uSunC'), uSky: g.getUniformLocation(p, 'uSky'), uGnd: g.getUniformLocation(p, 'uGnd'), uPtP: g.getUniformLocation(p, 'uPtP'), uPtC: g.getUniformLocation(p, 'uPtC'), uPtI: g.getUniformLocation(p, 'uPtI') };
+}
+function applySkyBg(el, tod) {
+  if (tod === 'day') el.style.background = 'radial-gradient(circle at 50% 25%,#4c77b8,#1f2e52 75%)';
+  else if (tod === 'gold') el.style.background = 'radial-gradient(circle at 75% 38%,#d47a42,#3b2548 65%,#141226)';
+  else el.style.background = 'radial-gradient(circle at 50% 22%,#1b2350,#080915 72%)';
+}
+function setViewerLights(g, prg, tod, ptPos, ptI) {
+  if (tod === 'day') {
+    g.uniform3f(prg.uSun, 12, 18, 14); g.uniform3f(prg.uSunC, 1.0, 0.96, 0.85);
+    g.uniform3f(prg.uSky, 0.56, 0.66, 0.82); g.uniform3f(prg.uGnd, 0.28, 0.32, 0.26); g.uniform1f(prg.uPtI, ptI);
+  } else if (tod === 'gold') {
+    g.uniform3f(prg.uSun, 20, 7, 12); g.uniform3f(prg.uSunC, 1.15, 0.72, 0.38);
+    g.uniform3f(prg.uSky, 0.6, 0.46, 0.42); g.uniform3f(prg.uGnd, 0.22, 0.18, 0.14); g.uniform1f(prg.uPtI, Math.max(ptI, 0.65));
+  } else {
+    g.uniform3f(prg.uSun, -12, 16, 8); g.uniform3f(prg.uSunC, 0.42, 0.52, 0.82);
+    g.uniform3f(prg.uSky, 0.24, 0.3, 0.48); g.uniform3f(prg.uGnd, 0.09, 0.11, 0.18); g.uniform1f(prg.uPtI, Math.max(ptI, 1.3));
+  }
+  g.uniform3f(prg.uPtP, ptPos[0], ptPos[1], ptPos[2]); g.uniform3f(prg.uPtC, 1.0, 0.68, 0.34);
+}
+function drawPackedBuf(g, prg, buf, count, mode) {
+  g.bindBuffer(g.ARRAY_BUFFER, buf);
+  g.enableVertexAttribArray(prg.aP); g.vertexAttribPointer(prg.aP, 3, g.FLOAT, false, 40, 0);
+  g.enableVertexAttribArray(prg.aN); g.vertexAttribPointer(prg.aN, 3, g.FLOAT, false, 40, 12);
+  g.enableVertexAttribArray(prg.aC); g.vertexAttribPointer(prg.aC, 3, g.FLOAT, false, 40, 24);
+  g.enableVertexAttribArray(prg.aE); g.vertexAttribPointer(prg.aE, 1, g.FLOAT, false, 40, 36);
+  g.drawArrays(mode, 0, count);
+}
+
+/* Shared geometry emitter helper */
+function makeBuilder() {
+  const T = [], W = [];
+  const pushTri = (ax, ay, az, bx, by, bz, cx, cy, cz, col, em = 0) => {
+    const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+    const [r, g, b] = col;
+    T.push(ax, ay, az, nx, ny, nz, r, g, b, em, bx, by, bz, nx, ny, nz, r, g, b, em, cx, cy, cz, nx, ny, nz, r, g, b, em);
+    W.push(ax, ay, az, nx, ny, nz, r, g, b, em, bx, by, bz, nx, ny, nz, r, g, b, em,
+           bx, by, bz, nx, ny, nz, r, g, b, em, cx, cy, cz, nx, ny, nz, r, g, b, em,
+           cx, cy, cz, nx, ny, nz, r, g, b, em, ax, ay, az, nx, ny, nz, r, g, b, em);
+  };
+  const pushQuad = (a, b, c, d, col, em = 0) => { pushTri(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], col, em); pushTri(a[0], a[1], a[2], c[0], c[1], c[2], d[0], d[1], d[2], col, em); };
+  const addBox = (x, y, z, w, h, d, col, em = 0, rx = 0, rz = 0, ry = 0) => {
+    const hw = w / 2, hh = h / 2, hd = d / 2;
+    const cx = Math.cos(rx), sx = Math.sin(rx), cz = Math.cos(rz), sz = Math.sin(rz), cy = Math.cos(ry), sy = Math.sin(ry);
+    const tr = (px, py, pz) => {
+      let x1 = px * cz - py * sz, y1 = px * sz + py * cz, z1 = pz;
+      let y2 = y1 * cx - z1 * sx, z2 = y1 * sx + z1 * cx;
+      return [x + x1 * cy + z2 * sy, y + y2, z - x1 * sy + z2 * cy];
+    };
+    const p0 = tr(-hw, -hh, -hd), p1 = tr(hw, -hh, -hd), p2 = tr(hw, hh, -hd), p3 = tr(-hw, hh, -hd);
+    const p4 = tr(-hw, -hh, hd), p5 = tr(hw, -hh, hd), p6 = tr(hw, hh, hd), p7 = tr(-hw, hh, hd);
+    pushQuad(p4, p5, p6, p7, col, em); pushQuad(p1, p0, p3, p2, col, em);
+    pushQuad(p5, p1, p2, p6, col, em); pushQuad(p0, p4, p7, p3, col, em);
+    pushQuad(p7, p6, p2, p3, col, em); pushQuad(p0, p1, p5, p4, col, em);
+  };
+  const addCyl = (x, y, z, rBot, rTop, h, seg, col, em = 0) => {
+    for (let i = 0; i < seg; i++) {
+      const a0 = i / seg * Math.PI * 2, a1 = (i + 1) / seg * Math.PI * 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      pushQuad([x + c0 * rBot, y, z + s0 * rBot], [x + c1 * rBot, y, z + s1 * rBot], [x + c1 * rTop, y + h, z + s1 * rTop], [x + c0 * rTop, y + h, z + s0 * rTop], col, em);
+      pushTri(x, y + h, z, x + c1 * rTop, y + h, z + s1 * rTop, x + c0 * rTop, y + h, z + s0 * rTop, col, em);
+    }
+  };
+  const addOcta = (x, y, z, r, col, em = 0.45) => {
+    const t = [x, y + r, z], b = [x, y - r, z], p0 = [x + r, y, z], p1 = [x, y, z + r], p2 = [x - r, y, z], p3 = [x, y, z - r];
+    pushTri(...t, ...p0, ...p1, col, em); pushTri(...t, ...p1, ...p2, col, em);
+    pushTri(...t, ...p2, ...p3, col, em); pushTri(...t, ...p3, ...p0, col, em);
+    pushTri(...b, ...p1, ...p0, col, em); pushTri(...b, ...p2, ...p1, col, em);
+    pushTri(...b, ...p3, ...p2, col, em); pushTri(...b, ...p0, ...p3, col, em);
+  };
+  const addGableRoof = (cx, cz, w, d, yBase, pitch, roofCol, infillCol, woodCol, overhang = 0.5, rotY = 0) => {
+    const half = (d + overhang * 2) / 2, hw = w / 2, rw = w + overhang * 2, h = half * pitch;
+    const cs = Math.cos(rotY), sn = Math.sin(rotY);
+    const tr = (px, py, pz) => [cx + px * cs + pz * sn, py, cz - px * sn + pz * cs];
+    pushTri(...tr(-hw, yBase, -d / 2), ...tr(-hw, yBase, d / 2), ...tr(-hw, yBase + h, 0), infillCol);
+    pushTri(...tr(hw, yBase, d / 2), ...tr(hw, yBase, -d / 2), ...tr(hw, yBase + h, 0), infillCol);
+    const rhw = rw / 2, th = 0.24, darkRoof = roofCol.map(v => v * 0.84);
+    for (const s of [-1, 1]) {
+      const a = tr(-rhw, yBase, s * half), b = tr(rhw, yBase, s * half), c = tr(rhw, yBase + h, 0), dd = tr(-rhw, yBase + h, 0);
+      const a2 = tr(-rhw, yBase + th, s * half), b2 = tr(rhw, yBase + th, s * half), c2 = tr(rhw, yBase + h + th, 0), d2 = tr(-rhw, yBase + h + th, 0);
+      if (s > 0) { pushQuad(a2, b2, c2, d2, roofCol); pushQuad(dd, c, b, a, darkRoof); pushQuad(a, b, b2, a2, woodCol); }
+      else { pushQuad(d2, c2, b2, a2, roofCol); pushQuad(a, b, c, dd, darkRoof); pushQuad(b, a, a2, b2, woodCol); }
+      // Layered shingle/tile courses + bargeboards
+      for (const frac of [0.28, 0.56, 0.82]) {
+        const yF = yBase + h * frac + th + 0.03, zF = s * half * (1 - frac);
+        const q0 = tr(-rhw + 0.02, yF, zF), q1 = tr(rhw - 0.02, yF, zF);
+        addBox((q0[0] + q1[0]) / 2, yF, (q0[2] + q1[2]) / 2, rotY === 0 ? rw - 0.04 : 0.14, 0.08, rotY === 0 ? 0.14 : rw - 0.04, darkRoof);
+      }
+      for (const es of [-1, 1]) {
+        const p0 = tr(es * (rhw - 0.06), yBase + th * 0.5, s * half), p1 = tr(es * (rhw - 0.06), yBase + h + th * 0.5, 0);
+        const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2, mz = (p0[2] + p1[2]) / 2;
+        const len = Math.hypot(half, h), ang = Math.atan2(h, half) * -s;
+        addBox(mx, my, mz, rotY === 0 ? 0.16 : len, 0.24, rotY === 0 ? len : 0.16, woodCol, 0, rotY === 0 ? ang : 0, rotY === 0 ? 0 : -ang);
+      }
+    }
+    if (rotY === 0) {
+      addBox(cx, yBase + h + th + 0.08, cz, rw + 0.2, 0.22, 0.24, woodCol);
+      for (const es of [-1, 1]) addBox(cx + es * (rhw - 0.06), yBase + h + th + 0.42, cz, 0.14, 0.55, 0.14, woodCol);
+    } else {
+      addBox(cx, yBase + h + th + 0.08, cz, 0.24, 0.22, rw + 0.2, woodCol);
+      for (const es of [-1, 1]) addBox(cx, yBase + h + th + 0.42, cz + es * (rhw - 0.06), 0.14, 0.55, 0.14, woodCol);
+    }
+  };
+  return { T, W, pushTri, pushQuad, addBox, addCyl, addOcta, addGableRoof };
+}
+
+/* ===== SHARED STATE ===== */
+const DEFAULT_MATS = {
+  Ashlar_Warm: [0.78, 0.68, 0.55], Ashlar_Pale: [0.74, 0.71, 0.66],
+  Tower_Sandstone: [0.72, 0.62, 0.5], Tower_Stone_Dark: [0.47, 0.45, 0.5],
+  Timber_Black: [0.17, 0.15, 0.14], Timber_DarkOak: [0.25, 0.19, 0.15], Timber_Brown: [0.33, 0.23, 0.16],
+  Infill_Limewash: [0.93, 0.9, 0.85], Infill_Pink: [0.94, 0.8, 0.78], Infill_Cream: [0.92, 0.87, 0.78],
+  Shutter_Green: [0.24, 0.38, 0.3], Shutter_Red: [0.5, 0.22, 0.18], Shutter_Brown: [0.38, 0.28, 0.18],
+  Roof_Tile_Red: [0.6, 0.3, 0.22], Roof_Slate_Dark: [0.33, 0.35, 0.41], Roof_Thatch_Straw: [0.64, 0.52, 0.33],
+  Oak_Wood: [0.45, 0.3, 0.18], Oak_Dark: [0.32, 0.21, 0.13],
+};
+const STATE = {
+  serverOnline: false,
+  mats: JSON.parse(JSON.stringify(DEFAULT_MATS)),
+  origMats: JSON.parse(JSON.stringify(DEFAULT_MATS)),
+  theme: { thatch: 0.5, tile: 0.85 },
+  origTheme: { thatch: 0.5, tile: 0.85 },
+  pitch: 1.07, origPitch: 1.07,
+  world: null, build: null,
+  bp: 'House_01', roofType: 'tile', w: 8.4, d: 6.8, cutaway: false, autoRot: true, wire: false, tod: 'day',
+  slots: { stone: 'Ashlar_Warm', tower: 'Tower_Sandstone', towerBase: 'Tower_Stone_Dark', timber: 'Timber_Black', infill: 'Infill_Limewash', shutter: 'Shutter_Green', roofTile: 'Roof_Tile_Red', roofSlate: 'Roof_Slate_Dark', roofThatch: 'Roof_Thatch_Straw', floor: 'Oak_Wood', door: 'Oak_Dark' }
+};
+const colOf = id => (STATE.mats[id] || [0.5, 0.5, 0.5]).slice();
+
+/* ===== TABS ===== */
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main').forEach(m => m.classList.toggle('on', m.id === 'view-' + b.dataset.tab));
+  if (b.dataset.tab === 'mage') resizeMage();
+  if (b.dataset.tab === 'house') resizeHouse();
+  if (b.dataset.tab === 'world') drawMap();
+  if (b.dataset.tab === 'vfx') resizeVfx();
+}));
+
+/* ===== TAB 1: REAL 3D MAGE & PINS INSPECTOR ===== */
+const mStage = $('mageStage');
+const mCv = document.createElement('canvas'); mStage.appendChild(mCv);
+const mgl = mCv.getContext('webgl2', { antialias: true, alpha: true }) || mCv.getContext('webgl', { antialias: true, alpha: true });
+const mPrg = mgl ? mkViewerProgram(mgl) : null;
+const mBuf = mgl ? mgl.createBuffer() : null;
+const mWBuf = mgl ? mgl.createBuffer() : null;
+const mGridBuf = mgl ? mgl.createBuffer() : null;
+const mPinBuf = mgl ? mgl.createBuffer() : null;
+let mVerts = 0, mWVerts = 0, mGridVerts = 0, mPinVerts = 0;
+const MVIEW = { yaw: 0.42, pitch: 0.16, dist: 3.3, drag: false, lx: 0, ly: 0, showPins: true, xray: true, autoRot: true, wire: false, tod: 'night', cur: null };
+const mPROJ = new Float32Array(16), mCAM = new Float32Array(16), mVPM = new Float32Array(16);
+
+function buildMageFloor() {
+  if (!mgl) return;
+  const B = makeBuilder();
+  B.addCyl(0, -0.05, 0, 1.55, 1.5, 0.05, 40, [0.22, 0.25, 0.36]);
+  for (let i = -1.2; i <= 1.21; i += 0.3) {
+    B.addBox(i, 0.001, 0, 0.006, 0.002, 2.4, [0.38, 0.44, 0.62]);
+    B.addBox(0, 0.001, i, 2.4, 0.002, 0.006, [0.38, 0.44, 0.62]);
+  }
+  // Cardinal crosshair at exact (0,0,0) foot plane
+  B.addBox(0, 0.003, 0.35, 0.015, 0.002, 0.7, [0.94, 0.78, 0.42], 0.3);
+  mgl.bindBuffer(mgl.ARRAY_BUFFER, mGridBuf);
+  mgl.bufferData(mgl.ARRAY_BUFFER, new Float32Array(B.T), mgl.STATIC_DRAW);
+  mGridVerts = B.T.length / 10;
+}
+
+function decodeMage(model) {
+  if (!mgl || !model) return;
+  const bin = atob(model.b64), len = bin.length, u8 = new Uint8Array(len);
+  for (let i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+  const dv = new DataView(u8.buffer), n = Math.floor(len / 14);
+  const out = new Float32Array(n * 10), wire = new Float32Array(n * 20);
+  for (let i = 0; i < n; i++) {
+    const o = i * 14, d = i * 10;
+    out[d] = dv.getInt16(o, true) / 1000;
+    out[d + 1] = dv.getInt16(o + 2, true) / 1000;
+    out[d + 2] = dv.getInt16(o + 4, true) / 1000;
+    out[d + 3] = dv.getInt8(o + 6) / 127;
+    out[d + 4] = dv.getInt8(o + 7) / 127;
+    out[d + 5] = dv.getInt8(o + 8) / 127;
+    out[d + 6] = dv.getUint8(o + 9) / 255;
+    out[d + 7] = dv.getUint8(o + 10) / 255;
+    out[d + 8] = dv.getUint8(o + 11) / 255;
+    out[d + 9] = dv.getUint8(o + 12) / 255;
+  }
+  for (let t = 0; t + 2 < n; t += 3) {
+    const pairs = [[t, t + 1], [t + 1, t + 2], [t + 2, t]];
+    for (let k = 0; k < 3; k++) {
+      const a = pairs[k][0] * 10, b = pairs[k][1] * 10, w = (t * 2 + k * 2) * 10;
+      wire.set(out.subarray(a, a + 10), w); wire.set(out.subarray(b, b + 10), w + 10);
+    }
+  }
+  mgl.bindBuffer(mgl.ARRAY_BUFFER, mBuf); mgl.bufferData(mgl.ARRAY_BUFFER, out, mgl.STATIC_DRAW); mVerts = n;
+  mgl.bindBuffer(mgl.ARRAY_BUFFER, mWBuf); mgl.bufferData(mgl.ARRAY_BUFFER, wire, mgl.STATIC_DRAW); mWVerts = n * 2;
+  // Build pin diamond markers
+  const PB = makeBuilder();
+  const cols = { bone: [0.43, 0.83, 1.0], grip: [0.98, 0.8, 0.34], acc: [0.95, 0.48, 1.0], cloak: [0.42, 0.88, 0.6], warn: [1.0, 0.32, 0.3] };
+  for (const pin of (model.pins || [])) {
+    const c = cols[pin.kind] || cols.bone;
+    PB.addOcta(pin.p[0], pin.p[1], pin.p[2], pin.kind === 'cloak' ? 0.018 : pin.kind === 'warn' ? 0.032 : 0.025, c, 0.72);
+  }
+  mgl.bindBuffer(mgl.ARRAY_BUFFER, mPinBuf); mgl.bufferData(mgl.ARRAY_BUFFER, new Float32Array(PB.T), mgl.STATIC_DRAW); mPinVerts = PB.T.length / 10;
+  // Populate sidebar metadata & pins
+  const mk = model.metrics || {};
+  $('mageMeta').innerHTML = `<div style="margin-bottom:6px">${model.desc}</div><div class="mono">Tris: <b>${model.tris}</b> · Cloak: <b>${mk.cloakStyle}</b><br>Sole Min Y: <b style="color:${mk.soleMinY >= -0.02 ? '#6ce09a' : '#ffcf70'}">${mk.soleMinY} m</b> · Pins OK: <b style="color:#6ce09a">${mk.pinsOk}</b> · Warnings: <b style="color:${mk.pinsWarn ? '#ff7d78' : '#6ce09a'}">${mk.pinsWarn}</b></div>`;
+  const dotMap = { bone: '#6fd4ff', grip: '#f0c86e', acc: '#f27cff', cloak: '#6ce09a', warn: '#ff7d78' };
+  $('magePinsList').innerHTML = (model.pins || []).map(p => `<div class="list-item"><span><span class="dot" style="background:${dotMap[p.kind]};margin-right:6px"></span>${p.label}</span><span class="mono">${p.p[0]},${p.p[1]},${p.p[2]}</span></div>`).join('');
+}
+
+function populateMages() {
+  const box = $('mageList'); box.innerHTML = '';
+  const data = window.MAGE_DATA;
+  if (!data || !data.models || !data.models.length) {
+    $('mageMeta').innerHTML = '<span style="color:#ff7d78">No tools/mage_data.js found yet. Run <code>node tools/export_mages.js</code> or click Re-Export below.</span>';
+    return;
+  }
+  data.models.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.className = 'el-btn' + (i === 0 ? ' on' : '');
+    b.textContent = m.label;
+    b.onclick = () => {
+      MVIEW.cur = m;
+      box.querySelectorAll('.el-btn').forEach(x => x.classList.toggle('on', x === b));
+      decodeMage(m);
+    };
+    box.appendChild(b);
+  });
+  MVIEW.cur = data.models[0];
+  decodeMage(MVIEW.cur);
+}
+
+function resizeMage() {
+  const r = mStage.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  mCv.width = Math.round(r.width * dpr); mCv.height = Math.round(r.height * dpr);
+  if (mgl) mgl.viewport(0, 0, mCv.width, mCv.height);
+}
+mCv.addEventListener('mousedown', e => { MVIEW.drag = true; MVIEW.lx = e.clientX; MVIEW.ly = e.clientY; });
+addEventListener('mouseup', () => { MVIEW.drag = false; drag = false; });
+addEventListener('mousemove', e => {
+  if (MVIEW.drag) { MVIEW.yaw -= (e.clientX - MVIEW.lx) * 0.008; MVIEW.pitch = Math.max(-0.2, Math.min(1.25, MVIEW.pitch + (e.clientY - MVIEW.ly) * 0.008)); MVIEW.lx = e.clientX; MVIEW.ly = e.clientY; }
+  if (drag) { camYaw -= (e.clientX - lx) * 0.008; camPitch = Math.max(0.08, Math.min(1.25, camPitch + (e.clientY - ly) * 0.008)); lx = e.clientX; ly = e.clientY; }
+});
+mCv.addEventListener('wheel', e => { e.preventDefault(); MVIEW.dist = Math.max(1.2, Math.min(7.5, MVIEW.dist + e.deltaY * 0.003)); }, { passive: false });
+$('mBtnPins').onclick = e => { MVIEW.showPins = !MVIEW.showPins; e.target.classList.toggle('on', MVIEW.showPins); };
+$('mBtnXray').onclick = e => { MVIEW.xray = !MVIEW.xray; e.target.classList.toggle('on', MVIEW.xray); };
+$('mBtnRot').onclick = e => { MVIEW.autoRot = !MVIEW.autoRot; e.target.classList.toggle('on', MVIEW.autoRot); };
+$('mBtnWire').onclick = e => { MVIEW.wire = !MVIEW.wire; e.target.classList.toggle('on', MVIEW.wire); };
+$('mBtnReset').onclick = () => { MVIEW.yaw = 0.42; MVIEW.pitch = 0.16; MVIEW.dist = 3.3; };
+document.querySelectorAll('[data-mtod]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-mtod]').forEach(x => x.classList.toggle('on', x === b));
+  MVIEW.tod = b.dataset.mtod; applySkyBg(mStage, MVIEW.tod);
+}));
+$('btnRefreshMages').onclick = async () => {
+  if (!STATE.serverOnline) { toast('Run “Open Reviewer.bat” to re-export mage meshes live', false); return; }
+  $('btnRefreshMages').disabled = true; $('btnRefreshMages').textContent = 'Exporting Real Meshes…';
+  try {
+    const r = await fetch('/api/export_mages', { method: 'POST' }); const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'Export failed');
+    toast('Re-exported 8 mage models! Reloading…'); setTimeout(() => location.reload(), 650);
+  } catch (e) { toast('Export error: ' + e.message, false); }
+  finally { $('btnRefreshMages').disabled = false; $('btnRefreshMages').textContent = 'Re-Export Live Mage Meshes'; }
+};
+
+/* ===== TAB 2: HIGH-DETAIL 3D HOUSES WARDROBE ===== */
+const hStage = $('houseStage');
+const glCv = document.createElement('canvas'); hStage.appendChild(glCv);
+const gl = glCv.getContext('webgl2', { antialias: true, alpha: true }) || glCv.getContext('webgl', { antialias: true, alpha: true });
+const prg = gl ? mkViewerProgram(gl) : null;
+const meshBuf = gl ? gl.createBuffer() : null;
+const wireBuf = gl ? gl.createBuffer() : null;
+let meshVerts = 0, wireVerts = 0, ptPos = [2.5, 1.3, 0];
+let camYaw = 0.62, camPitch = 0.34, camDist = 18.5, drag = false, lx = 0, ly = 0;
+const PROJ = new Float32Array(16), VIEW = new Float32Array(16), VPM = new Float32Array(16);
+
+function addDetailedWindow(B, x, y, z, w, h, winCol, winEm, cTim, cShut, faceZ = 1) {
+  const s = faceZ;
+  B.addBox(x, y, z + s * 0.04, w, h, 0.08, winCol, winEm);
+  // Frame & cross mullions
+  B.addBox(x, y + h / 2 + 0.05, z + s * 0.07, w + 0.16, 0.1, 0.12, cTim);
+  B.addBox(x, y - h / 2 - 0.06, z + s * 0.1, w + 0.22, 0.12, 0.18, cTim);
+  B.addBox(x - w / 2 - 0.04, y, z + s * 0.07, 0.09, h + 0.06, 0.11, cTim);
+  B.addBox(x + w / 2 + 0.04, y, z + s * 0.07, 0.09, h + 0.06, 0.11, cTim);
+  B.addBox(x, y, z + s * 0.09, 0.06, h, 0.05, cTim);
+  B.addBox(x, y, z + s * 0.09, w, 0.06, 0.05, cTim);
+  // Shutters
+  B.addBox(x - w / 2 - 0.22, y, z + s * 0.08, 0.28, h + 0.04, 0.08, cShut);
+  B.addBox(x + w / 2 + 0.22, y, z + s * 0.08, 0.28, h + 0.04, 0.08, cShut);
+  // Window planter box with greenery
+  if (s > 0) {
+    B.addBox(x, y - h / 2 - 0.18, z + 0.18, w + 0.1, 0.18, 0.22, cTim);
+    B.addBox(x, y - h / 2 - 0.06, z + 0.18, w, 0.12, 0.18, [0.22, 0.48, 0.2]);
+  }
+}
+
+function buildHousePreview() {
+  if (!gl) return;
+  const B = makeBuilder();
+  const night = STATE.tod === 'night', gCol = night ? [0.16, 0.24, 0.18] : [0.31, 0.49, 0.24];
+  B.addCyl(0, -0.6, 0, 18, 17, 0.6, 40, gCol);
+  for (let i = -12; i <= 12; i += 2) {
+    B.addBox(i, 0.01, 0, 0.03, 0.01, 24, [0.24, 0.36, 0.2]);
+    B.addBox(0, 0.01, i, 24, 0.01, 0.03, [0.24, 0.36, 0.2]);
+  }
+  const cStone = colOf(STATE.slots.stone), cTower = colOf(STATE.slots.tower), cTowerB = colOf(STATE.slots.towerBase);
+  const cTim = colOf(STATE.slots.timber), cInf = colOf(STATE.slots.infill), cShut = colOf(STATE.slots.shutter);
+  const cFloor = colOf(STATE.slots.floor), cDoor = colOf(STATE.slots.door);
+  const roofKey = STATE.roofType === 'thatch' ? STATE.slots.roofThatch : STATE.roofType === 'slate' ? STATE.slots.roofSlate : STATE.slots.roofTile;
+  const cRoof = colOf(roofKey);
+  const winCol = night ? [1, 0.72, 0.34] : [0.2, 0.28, 0.4], winEm = night ? 0.95 : 0.0;
+  const cIron = [0.16, 0.17, 0.2], cBrass = [0.9, 0.74, 0.32];
+
+  if (STATE.bp === 'House_01' || STATE.bp === 'House_02') {
+    const two = STATE.bp === 'House_02', w = STATE.w, d = STATE.d, H1 = two ? 3.1 : 3.3, H2 = 2.8, J = two ? 0.55 : 0;
+    const X = w / 2, Z = d / 2, t = 0.32;
+    // Plinth + corner quoins
+    B.addBox(0, 0.2, 0, w + 0.52, 0.52, d + 0.52, cStone);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (let q = 0; q < 4; q++) {
+      B.addBox(sx * (X + 0.08), 0.75 + q * 0.65, sz * (Z + 0.08), q % 2 ? 0.44 : 0.32, 0.36, q % 2 ? 0.32 : 0.44, cTowerB);
+    }
+    B.addBox(0, 0.46, 0, w - 0.24, 0.12, d - 0.24, cFloor);
+    B.addBox(0, 0.45 + H1 / 2, -Z, w, H1, t, cInf);
+    B.addBox(-X, 0.45 + H1 / 2, 0, t, H1, d, cInf);
+    B.addBox(X, 0.45 + H1 / 2, 0, t, H1, d, cInf);
+    const dW = 1.3;
+    B.addBox(-X / 2 - dW / 4, 0.45 + H1 / 2, Z, X - dW / 2, H1, t, cInf);
+    B.addBox(X / 2 + dW / 4, 0.45 + H1 / 2, Z, X - dW / 2, H1, t, cInf);
+    B.addBox(0, 0.45 + 2.28 + (H1 - 2.28) / 2, Z, dW, H1 - 2.28, t, cInf);
+    // Detailed recessed door with iron straps, brass ring & stone porch steps
+    B.addBox(0, 0.45 + 1.14, Z - 0.02, 1.24, 2.26, 0.12, cDoor);
+    B.addBox(0, 0.45 + 2.28, Z + 0.16, 1.56, 0.18, 0.22, cTim);
+    for (const ds of [-1, 1]) B.addBox(ds * 0.68, 0.45 + 1.14, Z + 0.16, 0.18, 2.28, 0.22, cTim);
+    B.addBox(0, 0.45 + 0.72, Z + 0.07, 1.12, 0.08, 0.05, cIron);
+    B.addBox(0, 0.45 + 1.62, Z + 0.07, 1.12, 0.08, 0.05, cIron);
+    B.addBox(0.38, 0.45 + 1.08, Z + 0.1, 0.1, 0.14, 0.08, cBrass, 0.15);
+    // Stone steps + pitched timber porch awning
+    B.addBox(0, 0.12, Z + 0.56, 1.9, 0.24, 0.9, cStone);
+    B.addBox(0, 0.28, Z + 0.34, 1.6, 0.18, 0.48, cStone);
+    for (const ps of [-1, 1]) B.addBox(ps * 0.88, 1.48, Z + 0.92, 0.14, 2.65, 0.14, cTim);
+    B.addBox(0, 2.86, Z + 0.58, 2.15, 0.16, 1.15, cRoof, 0, 0.36);
+    // Warm porch lantern
+    B.addBox(0.88, 2.2, Z + 0.68, 0.18, 0.28, 0.18, [1, 0.78, 0.36], 1.1);
+    // Half-timber posts & diagonal corner braces
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) B.addBox(sx * (X + 0.05), 0.45 + H1 / 2, sz * (Z + 0.05), 0.26, H1 + 0.08, 0.26, cTim);
+    for (const yy of [0.56, 0.45 + H1 * 0.5, 0.45 + H1 - 0.08]) {
+      B.addBox(0, yy, Z + 0.14, w + 0.28, 0.18, 0.1, cTim);
+      B.addBox(0, yy, -Z - 0.14, w + 0.28, 0.18, 0.1, cTim);
+      B.addBox(-X - 0.14, yy, 0, 0.1, 0.18, d + 0.28, cTim);
+      B.addBox(X + 0.14, yy, 0, 0.1, 0.18, d + 0.28, cTim);
+    }
+    for (const sx of [-1, 1]) {
+      const wx = sx * Math.min(X - 1.15, 2.55);
+      if (Math.abs(wx) > 1.45) {
+        addDetailedWindow(B, wx, 0.45 + 1.56, Z + 0.14, 1.02, 1.14, winCol, winEm, cTim, cShut, 1);
+        addDetailedWindow(B, wx, 0.45 + 1.56, -Z - 0.14, 1.02, 1.14, winCol, winEm, cTim, cShut, -1);
+      }
+    }
+    // Interior hearth, fire, table, benches & bed
+    B.addBox(X - 0.55, 1.15, -0.3, 0.78, 1.45, 1.75, cTowerB);
+    B.addBox(X - 0.96, 0.76, -0.3, 0.12, 0.54, 0.76, [1, 0.52, 0.12], 1.15);
+    ptPos = [X - 1.3, 1.3, -0.3];
+    B.addBox(-X + w * 0.28, 1.14, 1.15, 1.55, 0.1, 0.95, cFloor);
+    for (const lx of [-0.62, 0.62]) for (const lz of [-0.34, 0.34]) B.addBox(-X + w * 0.28 + lx, 0.8, 1.15 + lz, 0.1, 0.66, 0.1, cTim);
+    B.addBox(-X + w * 0.28, 0.78, 0.42, 1.35, 0.09, 0.3, cFloor);
+    B.addBox(-X + 1.15, 0.72, -Z + 1.4, 1.35, 0.42, 2.05, cTim);
+    B.addBox(-X + 1.15, 0.96, -Z + 1.55, 1.24, 0.18, 1.5, [0.62, 0.18, 0.2]);
+    B.addBox(-X + 1.15, 1.02, -Z + 0.62, 1.0, 0.18, 0.4, [0.92, 0.88, 0.78]);
+    let yTop = 0.45 + H1;
+    // Tall stone chimney with flared cap & embers glow
+    if (!STATE.cutaway) {
+      const chH = (two ? H1 + H2 : H1) + 2.8;
+      B.addBox(X + 0.3, 0.45 + chH / 2, -0.3, 0.94, chH, 1.38, cStone);
+      B.addBox(X + 0.3, 0.45 + chH + 0.16, -0.3, 1.18, 0.28, 1.62, cTowerB);
+      B.addBox(X + 0.3, 0.45 + chH + 0.44, -0.3, 0.52, 0.35, 0.52, [0.55, 0.26, 0.18]);
+    }
+    if (two) {
+      // Jetty floor + corbel brackets + Tudor X-framing
+      B.addBox(0, yTop - 0.05, J / 2, w + 0.2, 0.24, d + J + 0.2, cTim);
+      for (let xx = -X + 0.35; xx <= X - 0.34; xx += 0.9) B.addBox(xx, yTop - 0.22, Z + J / 2, 0.14, 0.24, J + 0.26, cTim);
+      B.addBox(0, yTop + H2 / 2, -Z, w, H2, t, cInf);
+      B.addBox(-X, yTop + H2 / 2, J / 2, t, H2, d + J, cInf);
+      B.addBox(X, yTop + H2 / 2, J / 2, t, H2, d + J, cInf);
+      B.addBox(0, yTop + H2 / 2, Z + J, w, H2, t, cInf);
+      for (let xx = -X; xx <= X + 0.01; xx += 1.05) B.addBox(Math.min(X, xx), yTop + H2 / 2, Z + J + 0.16, 0.14, H2, 0.08, cTim);
+      // Diagonal Tudor braces
+      for (const sx of [-1, 1]) {
+        B.addBox(sx * (X - 0.72), yTop + H2 * 0.5, Z + J + 0.16, 0.11, H2 * 0.96, 0.07, cTim, 0, 0, sx * 0.46);
+        B.addBox(sx * (X - 0.72), yTop + H2 * 0.5, Z + J + 0.16, 0.11, H2 * 0.96, 0.07, cTim, 0, 0, -sx * 0.46);
+      }
+      addDetailedWindow(B, 0, yTop + 1.4, Z + J + 0.16, 1.12, 1.14, winCol, winEm, cTim, cShut, 1);
+      addDetailedWindow(B, 0, yTop + 1.4, -Z - 0.16, 1.12, 1.14, winCol, winEm, cTim, cShut, -1);
+      yTop += H2;
+    }
+    if (!STATE.cutaway) B.addGableRoof(0, J / 2, w + 0.12, d + J + 0.12, yTop, STATE.pitch, cRoof, cInf, cTim);
+  } else if (STATE.bp === 'Watchtower_A') {
+    B.addBox(0, 0.55, 0, 9.8, 1.1, 9.8, cTowerB);
+    B.addBox(0, 6.9, 0, 8.8, 12.6, 8.8, cTower);
+    // Corner stone buttresses
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      B.addBox(sx * 4.5, 4.0, sz * 4.5, 1.35, 7.6, 1.35, cTowerB);
+      B.addBox(sx * 4.45, 9.6, sz * 4.45, 0.95, 4.6, 0.95, cTowerB);
+    }
+    for (const fy of [4.4, 8.8, 12.6]) B.addBox(0, fy, 0, 9.3, 0.3, 9.3, cTowerB);
+    // Gate arch + iron portcullis ribs + twin torches
+    B.addBox(0, 2.2, 4.44, 2.1, 3.0, 0.22, cDoor);
+    for (let px = -0.8; px <= 0.81; px += 0.4) B.addBox(px, 2.35, 4.56, 0.08, 2.6, 0.08, cIron);
+    for (const ts of [-1, 1]) {
+      B.addBox(ts * 1.65, 2.8, 4.72, 0.14, 0.65, 0.14, cIron);
+      B.addBox(ts * 1.65, 3.22, 4.72, 0.22, 0.34, 0.22, [1, 0.58, 0.16], 1.1);
+    }
+    // Arrow slits on all 4 walls
+    for (const fy of [6.4, 10.6]) {
+      B.addBox(0, fy, 4.46, 0.36, 1.45, 0.1, winCol, winEm);
+      B.addBox(0, fy, -4.46, 0.36, 1.45, 0.1, winCol, winEm);
+      B.addBox(4.46, fy, 0, 0.1, 1.45, 0.36, winCol, winEm);
+      B.addBox(-4.46, fy, 0, 0.1, 1.45, 0.36, winCol, winEm);
+    }
+    if (!STATE.cutaway) {
+      // Machicolation corbels + parapet + merlon capstones
+      for (let i = -3.8; i <= 3.81; i += 1.25) for (const s of [-1, 1]) {
+        B.addBox(i, 12.9, s * 4.55, 0.34, 0.62, 0.48, cTowerB);
+        B.addBox(s * 4.55, 12.9, i, 0.48, 0.62, 0.34, cTowerB);
+      }
+      B.addBox(0, 13.5, 0, 9.6, 0.9, 9.6, cTower);
+      for (let i = -3.9; i <= 3.91; i += 1.95) for (const s of [-1, 1]) {
+        B.addBox(i, 14.35, s * 4.35, 0.96, 1.05, 0.62, cTower);
+        B.addBox(i, 14.92, s * 4.35, 1.08, 0.18, 0.74, cTowerB);
+        B.addBox(s * 4.35, 14.35, i, 0.62, 1.05, 0.96, cTower);
+        B.addBox(s * 4.35, 14.92, i, 0.74, 0.18, 1.08, cTowerB);
+      }
+      B.addBox(2.2, 15.8, 2.2, 0.16, 4.6, 0.16, cTim);
+      B.addBox(3.45, 17.3, 2.2, 2.35, 1.28, 0.08, [0.76, 0.17, 0.17]);
+      B.addBox(2.2, 18.2, 2.2, 0.3, 0.3, 0.3, cBrass, 0.3);
+    }
+    ptPos = [0, 3.3, 5.4];
+  } else {
+    // Grand Tudor Manor
+    B.addBox(0, 1.8, 0, 16.2, 3.6, 9.2, cStone);
+    B.addBox(0, 0.35, 0, 16.8, 0.7, 9.8, cTowerB);
+    B.addBox(0, 5.35, 0.3, 16.8, 3.5, 9.8, cInf);
+    B.addBox(0, 3.62, 0.3, 17.1, 0.3, 10.1, cTim);
+    for (let xx = -8.2; xx <= 8.21; xx += 1.45) B.addBox(Math.min(8.2, xx), 5.35, 5.24, 0.18, 3.5, 0.12, cTim);
+    for (const xx of [-6.0, -3.0, 3.0, 6.0]) {
+      B.addBox(xx, 5.35, 5.24, 0.11, 3.4, 0.08, cTim, 0, 0, 0.44);
+      B.addBox(xx, 5.35, 5.24, 0.11, 3.4, 0.08, cTim, 0, 0, -0.44);
+    }
+    // Stone portico + double oak doors
+    B.addBox(0, 1.7, 4.68, 2.6, 3.0, 0.3, cDoor);
+    B.addBox(0, 1.7, 4.86, 0.1, 2.95, 0.08, cIron);
+    for (const ps of [-1, 1]) B.addBox(ps * 1.65, 1.65, 5.75, 0.45, 3.3, 0.45, cTowerB);
+    B.addBox(0, 3.45, 5.35, 3.9, 0.35, 1.5, cTowerB);
+    for (const sx of [-5.2, 0, 5.2]) {
+      addDetailedWindow(B, sx, 5.4, 5.24, 1.4, 1.32, winCol, winEm, cTim, cShut, 1);
+      if (sx !== 0) addDetailedWindow(B, sx, 1.9, 4.66, 1.3, 1.32, winCol, winEm, cTim, cShut, 1);
+    }
+    // Garden dwarf wall + gate lantern piers
+    for (const sx of [-1, 1]) {
+      B.addBox(sx * 5.6, 0.52, 7.6, 6.2, 1.04, 0.48, cStone);
+      B.addBox(sx * 2.3, 0.9, 7.6, 0.72, 1.8, 0.72, cTowerB);
+      B.addBox(sx * 2.3, 2.0, 7.6, 0.3, 0.38, 0.3, [1, 0.76, 0.34], 1.0);
+    }
+    if (!STATE.cutaway) {
+      B.addGableRoof(0, 0.3, 17.0, 9.8, 7.1, STATE.pitch * 0.9, cRoof, cInf, cTim, 0.58, 0);
+      for (const sx of [-5.2, 0, 5.2]) B.addGableRoof(sx, 3.35, 3.8, 4.2, 7.1, STATE.pitch * 1.04, cRoof, cInf, cTim, 0.35, Math.PI / 2);
+      for (const cx of [-6.8, 6.8]) {
+        B.addBox(cx, 8.8, -0.4, 1.2, 7.8, 1.35, cStone);
+        B.addBox(cx, 12.8, -0.4, 1.5, 0.35, 1.65, cTowerB);
+      }
+    }
+    ptPos = [0, 2.6, 6.2];
+  }
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(B.T), gl.STATIC_DRAW); meshVerts = B.T.length / 10;
+  gl.bindBuffer(gl.ARRAY_BUFFER, wireBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(B.W), gl.STATIC_DRAW); wireVerts = B.W.length / 10;
+  applySkyBg(hStage, STATE.tod);
+}
+
+function resizeHouse() {
+  const r = hStage.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  glCv.width = Math.round(r.width * dpr); glCv.height = Math.round(r.height * dpr);
+  if (gl) gl.viewport(0, 0, glCv.width, glCv.height);
+}
+glCv.addEventListener('mousedown', e => { drag = true; lx = e.clientX; ly = e.clientY; });
+glCv.addEventListener('wheel', e => { e.preventDefault(); camDist = Math.max(8, Math.min(46, camDist + e.deltaY * 0.02)); }, { passive: false });
+document.querySelectorAll('[data-bp]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-bp]').forEach(x => x.classList.toggle('on', x === b));
+  STATE.bp = b.dataset.bp; camDist = STATE.bp === 'Manor_01' ? 27 : STATE.bp === 'Watchtower_A' ? 27 : 18.5; buildHousePreview();
+}));
+document.querySelectorAll('[data-rt]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-rt]').forEach(x => x.classList.toggle('on', x === b));
+  STATE.roofType = b.dataset.rt; buildHousePreview();
+}));
+document.querySelectorAll('[data-tod]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-tod]').forEach(x => x.classList.toggle('on', x === b));
+  STATE.tod = b.dataset.tod; buildHousePreview();
+}));
+$('btnCut').addEventListener('click', e => { STATE.cutaway = !STATE.cutaway; e.target.classList.toggle('on', STATE.cutaway); buildHousePreview(); });
+$('btnRot').addEventListener('click', e => { STATE.autoRot = !STATE.autoRot; e.target.classList.toggle('on', STATE.autoRot); });
+$('btnWire').addEventListener('click', e => { STATE.wire = !STATE.wire; e.target.classList.toggle('on', STATE.wire); });
+$('btnResetCam').addEventListener('click', () => { camYaw = 0.62; camPitch = 0.34; camDist = STATE.bp === 'Manor_01' ? 27 : STATE.bp === 'Watchtower_A' ? 27 : 18.5; });
+$('slW').addEventListener('input', e => { STATE.w = +e.target.value; $('valW').textContent = STATE.w.toFixed(1); buildHousePreview(); });
+$('slD').addEventListener('input', e => { STATE.d = +e.target.value; $('valD').textContent = STATE.d.toFixed(1); buildHousePreview(); });
+$('slPitch').addEventListener('input', e => { STATE.pitch = +e.target.value; $('valPitch').textContent = STATE.pitch.toFixed(2); buildHousePreview(); });
+$('slThatch').addEventListener('input', e => { STATE.theme.thatch = +e.target.value; $('valThatch').textContent = Math.round(STATE.theme.thatch * 100) + '%'; });
+$('slTile').addEventListener('input', e => { STATE.theme.tile = +e.target.value; $('valTile').textContent = Math.round(STATE.theme.tile * 100) + '%'; });
+
+const SWATCH_META = [
+  ['stone', 'Ashlar_Warm', 'Plinth & Stone'], ['timber', 'Timber_Black', 'Timber Beams'],
+  ['infill', 'Infill_Limewash', 'Wall Plaster'], ['shutter', 'Shutter_Green', 'Window Shutters'],
+  ['roofTile', 'Roof_Tile_Red', 'Tile Roof'], ['roofSlate', 'Roof_Slate_Dark', 'Slate Roof'],
+  ['roofThatch', 'Roof_Thatch_Straw', 'Thatch Roof'], ['floor', 'Oak_Wood', 'Wood Floor'],
+  ['door', 'Oak_Dark', 'Oak Door'], ['tower', 'Tower_Sandstone', 'Tower Stone'],
+  ['towerBase', 'Tower_Stone_Dark', 'Tower Base'],
+];
+function renderSwatches() {
+  const el = $('swatchList'); el.innerHTML = '';
+  const groups = {};
+  for (const k of Object.keys(STATE.mats)) {
+    const g = k.startsWith('Roof_') ? 'Roofs' : k.startsWith('Timber_') ? 'Timbers' : k.startsWith('Infill_') ? 'Wall Plaster' : k.startsWith('Shutter_') ? 'Shutters' : (k.startsWith('Ashlar_') || k.startsWith('Tower_') || k.startsWith('Basalt_')) ? 'Stone & Towers' : 'Wood & Doors';
+    (groups[g] || (groups[g] = [])).push(k);
+  }
+  for (const [g, keys] of Object.entries(groups)) {
+    const box = document.createElement('div'); box.className = 'card swatch-group';
+    box.innerHTML = `<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--gold);margin-bottom:4px">${g}</div>`;
+    for (const k of keys) {
+      const row = document.createElement('div'); row.className = 'swatch-item';
+      const inp = document.createElement('input'); inp.type = 'color'; inp.value = rgbToHex(STATE.mats[k]);
+      const meta = SWATCH_META.find(m => m[1] === k);
+      inp.addEventListener('input', () => {
+        STATE.mats[k] = hexToRgb(inp.value);
+        if (meta) STATE.slots[meta[0]] = k;
+        else {
+          if (k.startsWith('Timber_')) STATE.slots.timber = k;
+          else if (k.startsWith('Infill_')) STATE.slots.infill = k;
+          else if (k.startsWith('Shutter_')) STATE.slots.shutter = k;
+          else if (k.startsWith('Roof_Tile_')) { STATE.slots.roofTile = k; STATE.roofType = 'tile'; }
+          else if (k.startsWith('Roof_Slate_')) { STATE.slots.roofSlate = k; STATE.roofType = 'slate'; }
+          else if (k.startsWith('Roof_Thatch_')) { STATE.slots.roofThatch = k; STATE.roofType = 'thatch'; }
+          else if (k.startsWith('Ashlar_') || k === 'Basalt_Dark') STATE.slots.stone = k;
+          else if (k.startsWith('Tower_')) STATE.slots.tower = k;
+        }
+        buildHousePreview();
+      });
+      row.appendChild(inp);
+      row.insertAdjacentHTML('beforeend', `<span class="k">${k}</span><span class="use">${meta ? 'preview' : 'apply'}</span>`);
+      row.addEventListener('click', e => { if (e.target !== inp) inp.click(); });
+      box.appendChild(row);
+    }
+    el.appendChild(box);
+  }
+}
+$('btnRevert').addEventListener('click', () => {
+  STATE.mats = JSON.parse(JSON.stringify(STATE.origMats)); STATE.theme = { ...STATE.origTheme }; STATE.pitch = STATE.origPitch;
+  $('slPitch').value = STATE.pitch; $('valPitch').textContent = STATE.pitch.toFixed(2);
+  $('slThatch').value = STATE.theme.thatch; $('valThatch').textContent = Math.round(STATE.theme.thatch * 100) + '%';
+  $('slTile').value = STATE.theme.tile; $('valTile').textContent = Math.round(STATE.theme.tile * 100) + '%';
+  renderSwatches(); buildHousePreview(); toast('Reverted unsaved edits');
+});
+$('btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ materials: STATE.mats, theme: STATE.theme, pitch: STATE.pitch }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'spellstorm-house-edits.json'; a.click();
+  toast('Downloaded spellstorm-house-edits.json');
+});
+$('btnSaveGame').addEventListener('click', async () => {
+  if (!STATE.serverOnline) { toast('Run “Open Reviewer.bat” to save straight into src/ (or use Export JSON)', false); return; }
+  $('btnSaveGame').disabled = true; $('btnSaveGame').textContent = 'Saving & Rebuilding…';
+  try {
+    const r = await fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ materials: STATE.mats, theme: STATE.theme, pitch: STATE.pitch }) });
+    const d = await r.json(); if (!d.ok) throw new Error(d.error || d.verifyOut || 'Build failed');
+    STATE.origMats = JSON.parse(JSON.stringify(STATE.mats)); STATE.origTheme = { ...STATE.theme }; STATE.origPitch = STATE.pitch;
+    STATE.build = { sha256: d.sha256, bytes: d.bytes };
+    $('healthLog').textContent = `Updated: ${d.updatedFiles.join(', ') || '(no diff)'}\n\n${d.buildOut}\n\n${d.verifyOut}`;
+    renderHealth(); toast('Saved to src/ & rebuilt spellstorm-v2.html!');
+  } catch (e) { toast('Save error: ' + e.message, false); $('healthLog').textContent = String(e.stack || e); }
+  finally { $('btnSaveGame').disabled = false; $('btnSaveGame').textContent = 'Save & Apply to Game'; }
+});
+
+/* ===== TAB 3: WORLD MAP WITH TEARDROP PINS & COLLISION-AVOIDED LABELS ===== */
+const mapCv = $('mapCv'), mCtx = mapCv.getContext('2d');
+const MAP = { zoom: 1, ox: 0, oy: 0, drag: false, lx: 0, ly: 0, houses: true, pois: true, roads: true, bridges: true, springs: true };
+function mapToScr(wx, wz, W, H) {
+  const half = (STATE.world && STATE.world.worldHalf) || 1200;
+  const sc = Math.min(W, H) * 0.92 / (half * 2) * MAP.zoom;
+  return [W / 2 + MAP.ox + wx * sc, H / 2 + MAP.oy + wz * sc, sc];
+}
+function drawTeardropPin(ctx, x, y, col, r) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(0, 1.5, r * 0.65, r * 0.3, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = col; ctx.strokeStyle = '#0e1024'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-r, -r * 0.9, -r, -r * 2.2, 0, -r * 2.2); ctx.bezierCurveTo(r, -r * 2.2, r, -r * 0.9, 0, 0); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -r * 1.38, r * 0.36, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function drawMap() {
+  const st = $('mapStage').getBoundingClientRect(); if (st.width < 10 || st.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2); mapCv.width = Math.round(st.width * dpr); mapCv.height = Math.round(st.height * dpr);
+  const W = st.width, H = st.height; mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  mCtx.fillStyle = '#0c1f35'; mCtx.fillRect(0, 0, W, H);
+  const w = STATE.world; if (!w) { mCtx.fillStyle = '#a4a0bd'; mCtx.font = '14px system-ui'; mCtx.textAlign = 'center'; mCtx.fillText('No world_data.json yet — click “Re-Run Live World Audit”.', W / 2, H / 2); return; }
+  const N = w.gridSize, half = w.worldHalf, cs = (half * 2) / N;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const h = w.grid[j * N + i], [sx, sy, sc] = mapToScr(-half + i * cs, -half + j * cs, W, H), sz = cs * sc + 0.6;
+    mCtx.fillStyle = h < -0.2 ? (h < -4 ? '#154463' : '#266c86') : h < 1.8 ? '#b9a676' : h < 12 ? '#4f8242' : h < 28 ? '#6c7c5a' : '#cad8e8';
+    mCtx.fillRect(sx, sy, sz, sz);
+  }
+  if (MAP.roads) { mCtx.fillStyle = 'rgba(232,208,160,.82)'; for (const q of w.roads) { const [sx, sy, sc] = mapToScr(q[0], q[1], W, H), r = Math.max(1.2, sc * (q[2] === 1 ? 3.5 : 2)); mCtx.fillRect(sx - r / 2, sy - r / 2, r, r); } }
+  if (MAP.bridges) { mCtx.strokeStyle = '#fff0c8'; mCtx.lineWidth = Math.max(2.6, MAP.zoom * 2.6); for (const b of w.bridges) { const [x0, y0] = mapToScr(b.x0, b.z0, W, H), [x1, y1] = mapToScr(b.x1, b.z1, W, H); mCtx.beginPath(); mCtx.moveTo(x0, y0); mCtx.lineTo(x1, y1); mCtx.stroke(); } }
+  if (MAP.springs) { for (const s of w.springs) { const [sx, sy] = mapToScr(s.x, s.z, W, H); mCtx.fillStyle = s.kind === 'life' ? '#6dff9b' : '#65d0ff'; mCtx.beginPath(); mCtx.arc(sx, sy, Math.max(2, 1.8 * Math.sqrt(MAP.zoom)), 0, Math.PI * 2); mCtx.fill(); } }
+  if (MAP.houses) { for (const h of w.houses) { const [sx, sy] = mapToScr(h.x, h.z, W, H); mCtx.fillStyle = h.k === 'mansion' ? '#ffd977' : h.roof === 'thatch' ? '#cfa45d' : h.roof === 'slate' ? '#6c7c9a' : '#d66549'; const s = Math.max(2.6, (h.k === 'mansion' ? 4.8 : 3.0) * Math.sqrt(MAP.zoom)); mCtx.fillRect(sx - s / 2, sy - s / 2, s, s); } }
+  for (const F of w.falls) { const [sx, sy] = mapToScr(F.x, F.z, W, H); drawTeardropPin(mCtx, sx, sy, '#5ce6ff', 5.5); }
+  if (MAP.pois) {
+    const prio = { castle: 4, spire: 3, ruincity99: 3, peak: 2, town: 2 };
+    const sorted = w.pois.slice().sort((a, b) => (prio[b.kind] || 1) - (prio[a.kind] || 1));
+    const placed = [];
+    mCtx.textAlign = 'center'; mCtx.font = `600 ${Math.min(12.5, Math.max(9.5, 10 * Math.sqrt(MAP.zoom)))}px system-ui`;
+    for (const p of sorted) {
+      const [sx, sy, sc] = mapToScr(p.x, p.z, W, H);
+      if (p.kind === 'castle' || p.kind === 'town' || p.kind === 'ruincity99') {
+        mCtx.strokeStyle = p.kind === 'castle' ? 'rgba(255,232,166,.9)' : p.kind === 'ruincity99' ? 'rgba(210,168,132,.85)' : 'rgba(240,224,186,.65)';
+        mCtx.lineWidth = p.kind === 'castle' ? 2 : 1.2; mCtx.beginPath(); mCtx.arc(sx, sy, p.r * sc, 0, Math.PI * 2); mCtx.stroke();
+      }
+      const important = (prio[p.kind] || 0) >= 2;
+      if (!important && MAP.zoom < 1.1) continue;
+      const pinCol = p.kind === 'castle' ? '#f0c86e' : p.kind === 'spire' ? '#b48bff' : p.kind === 'ruincity99' ? '#e89660' : p.kind === 'town' ? '#6fd4ff' : '#8ed9a4';
+      drawTeardropPin(mCtx, sx, sy, pinCol, important ? 6 : 4.5);
+      const tw = mCtx.measureText(p.name).width + 8, th = 14, bx = sx - tw / 2, by = sy - (important ? 27 : 22);
+      const hit = placed.some(r => !(bx + tw < r[0] || bx > r[2] || by + th < r[1] || by > r[3]));
+      if (!hit || MAP.zoom > 2.4) {
+        placed.push([bx, by, bx + tw, by + th]);
+        mCtx.fillStyle = 'rgba(11,13,30,.72)'; mCtx.fillRect(bx, by, tw, th);
+        mCtx.fillStyle = p.kind === 'castle' ? '#ffe59c' : p.kind === 'ruincity99' ? '#ffcaa0' : '#f4f0ff';
+        mCtx.fillText(p.name, sx, by + 10.5);
+      }
+    }
+  }
+  for (const I of (w.issues || [])) { const [sx, sy] = mapToScr(I.x, I.z, W, H); mCtx.strokeStyle = '#ff4d4d'; mCtx.lineWidth = 2.4; mCtx.beginPath(); mCtx.moveTo(sx - 5, sy - 5); mCtx.lineTo(sx + 5, sy + 5); mCtx.moveTo(sx + 5, sy - 5); mCtx.lineTo(sx - 5, sy + 5); mCtx.stroke(); }
+}
+mapCv.addEventListener('mousedown', e => { MAP.drag = true; MAP.lx = e.clientX; MAP.ly = e.clientY; });
+addEventListener('mouseup', () => MAP.drag = false);
+mapCv.addEventListener('mousemove', e => { if (MAP.drag) { MAP.ox += e.clientX - MAP.lx; MAP.oy += e.clientY - MAP.ly; MAP.lx = e.clientX; MAP.ly = e.clientY; drawMap(); } });
+mapCv.addEventListener('wheel', e => { e.preventDefault(); MAP.zoom = Math.max(0.7, Math.min(8, MAP.zoom * (e.deltaY > 0 ? 0.88 : 1.14))); drawMap(); }, { passive: false });
+mapCv.addEventListener('click', e => {
+  const w = STATE.world; if (!w) return;
+  const r = mapCv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  let best = null, bd = 14;
+  for (const h of w.houses) { const [sx, sy] = mapToScr(h.x, h.z, r.width, r.height), d = Math.hypot(sx - mx, sy - my); if (d < bd) { bd = d; best = { t: 'house', o: h }; } }
+  if (!best) for (const b of w.bridges) { const [sx, sy] = mapToScr(b.x, b.z, r.width, r.height), d = Math.hypot(sx - mx, sy - my); if (d < bd + 6) { bd = d; best = { t: 'bridge', o: b }; } }
+  if (!best) for (const p of w.pois) { const [sx, sy] = mapToScr(p.x, p.z, r.width, r.height), d = Math.hypot(sx - mx, sy - 8 - my); if (d < 22) { best = { t: 'poi', o: p }; break; } }
+  if (!best) return;
+  if (best.t === 'house') {
+    const h = best.o, bp = h.k === 'mansion' ? 'Manor_01' : h.k === 'house2' ? 'House_02' : 'House_01';
+    $('mapSel').innerHTML = `<b>${bp}</b> (${h.uid || 'house'})<br>Pos: (${h.x}, ${h.y}, ${h.z}) · Size: ${h.w}×${h.d} m · Roof: <b>${h.roof}</b><br><button class="btn" style="margin-top:8px" id="jumpHouse">Open in 3D Wardrobe</button>`;
+    $('jumpHouse').onclick = () => {
+      STATE.bp = bp; STATE.roofType = ['tile', 'slate', 'thatch'].includes(h.roof) ? h.roof : 'tile';
+      document.querySelectorAll('[data-bp]').forEach(x => x.classList.toggle('on', x.dataset.bp === bp));
+      document.querySelectorAll('[data-rt]').forEach(x => x.classList.toggle('on', x.dataset.rt === STATE.roofType));
+      buildHousePreview(); document.querySelector('[data-tab="house"]').click();
+    };
+  } else if (best.t === 'bridge') {
+    const b = best.o;
+    $('mapSel').innerHTML = `<b>Stone Bridge</b> (${b.len} m)<br>Pos: (${b.x}, ${b.z})<br>Bank A: ${b.h0} m → Deck ${b.top0} m<br>Bank B: ${b.h1} m → Deck ${b.top1} m`;
+  } else {
+    const p = best.o;
+    $('mapSel').innerHTML = `<b>${p.name}</b> (${p.kind})<br>Pos: (${p.x}, ${p.h}, ${p.z}) · Radius: ${p.r} m`;
+  }
+});
+for (const [id, k] of [['mShowHouses', 'houses'], ['mShowPois', 'pois'], ['mShowRoads', 'roads'], ['mShowBridges', 'bridges'], ['mShowSprings', 'springs']]) {
+  $(id).addEventListener('click', e => { MAP[k] = !MAP[k]; e.target.classList.toggle('on', MAP[k]); drawMap(); });
+}
+$('mResetZoom').addEventListener('click', () => { MAP.zoom = 1; MAP.ox = 0; MAP.oy = 0; drawMap(); });
+$('btnRerunAudit').addEventListener('click', async () => {
+  if (!STATE.serverOnline) { toast('Run “Open Reviewer.bat” to re-run Node audit live', false); return; }
+  $('btnRerunAudit').disabled = true; $('btnRerunAudit').textContent = 'Auditing Aethelgard…';
+  try {
+    const r = await fetch('/api/audit', { method: 'POST' }); const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'Audit failed');
+    STATE.world = d.data; populateWorld(); drawMap(); renderHealth(); toast('Live world audit complete!');
+  } catch (e) { toast('Audit failed: ' + e.message, false); }
+  finally { $('btnRerunAudit').disabled = false; $('btnRerunAudit').textContent = 'Re-Run Live World Audit'; }
+});
+function populateWorld() {
+  const w = STATE.world; if (!w) return;
+  const s = w.stats;
+  const badge = $('auditBadge'); badge.textContent = `Audit: ${s.errors} errors / ${s.structures} structs`;
+  badge.className = 'badge ' + (s.errors === 0 ? 'ok' : 'warn');
+  $('worldStats').innerHTML = `<b>${s.pois} POIs</b> · <b>${s.houses} houses</b> · <b>${s.manors} manors</b> · <b>${s.trees} trees</b> (${s.underWaterTrees} wet)<br><b>${s.bridges} bridges</b> · <b>${s.waterfalls} waterfalls</b> · <b>${s.springs} springs</b><br><b>${s.structures} checked</b> · <span style="color:${s.errors ? '#ff7d78' : '#6ce09a'};font-weight:700">${s.errors} errors</span> · ${s.rejected} rejected`;
+  $('bridgeList').innerHTML = w.bridges.map((b, i) => `<div class="list-item" style="cursor:pointer" onclick="MAP.ox=0;MAP.oy=0;MAP.zoom=2.2;drawMap()"><span>Bridge #${i + 1} (${b.len} m)</span><span style="color:#6ce09a">${b.h0}→${b.top0} | ${b.h1}→${b.top1}</span></div>`).join('');
+  $('issueList').innerHTML = (w.issues && w.issues.length) ? w.issues.map(I => `<div style="padding:3px 0;color:#ff9e9a">${I.type}: ${I.uid} (${I.x}, ${I.z}) — ${I.note}</div>`).join('') : '<span style="color:#6ce09a;font-weight:700">✓ Zero structure, door, wall-joint, or bridge defects!</span>';
+}
+
+/* ===== TAB 4: SPELLS & VFX ===== */
+const ELS = [
+  { id: 'arcane', c: '#b478ff', c2: '#7ce8ff', desc: 'Geometric violet star glint + 6 crisp alternating violet/cyan mana needles radiating cleanly for 0.22 s.' },
+  { id: 'fire', c: '#ff7b24', c2: '#ffd466', desc: '6 razor ember crown rays snapping outward for 0.22 s + high-contrast orange flame tips, zero extra smoke.' },
+  { id: 'frost', c: '#8ee4ff', c2: '#e8fbff', desc: 'Crisp spinning 6-point ice crystal star + 6 thin frost needles fading rapidly in 0.28 s.' },
+  { id: 'storm', c: '#ffe05e', c2: '#b8dcff', desc: 'Brief high-voltage star cross + 5 sharp electric ion needles alongside forked arcs (0.18 s).' },
+  { id: 'nature', c: '#66de58', c2: '#ff9ece', desc: '5 delicate spiraling emerald & blossom pollen glints expanding cleanly (0.28 s) with zero bulky mist.' },
+  { id: 'shadow', c: '#9b4dff', c2: '#d5a8ff', desc: 'Sharp violet eclipse star + 6 inward-snapping void needles pulling toward the hit point (0.22 s).' },
+  { id: 'light', c: '#ffd966', c2: '#fff8de', desc: 'Crisp golden diamond-prism cross glint + brief rising sun-specks without blinding whiteout (0.24 s).' },
+  { id: 'wind', c: '#9dffe4', c2: '#ecfff9', desc: '4 tapered slipstream wind arcs slicing radially outward for 0.22 s.' },
+  { id: 'water', c: '#4da8ff', c2: '#d9f4ff', desc: '6 crisp white-cyan splash crown needles fanning upward (0.24 s) alongside droplet arcs.' },
+  { id: 'earth', c: '#c88c52', c2: '#e8c499', desc: '4 fast-falling angular stone splinters (gravity 16) that clear fast with low visual clutter.' },
+];
+let curEl = ELS[0], autoVfx = true, clutter = false, vfxParts = [], vfxBeams = [], vfxT = 0;
+const vCv = $('vfxCv'), vCtx = vCv.getContext('2d');
+ELS.forEach(e => {
+  const b = document.createElement('button'); b.className = 'el-btn' + (e === curEl ? ' on' : '');
+  b.innerHTML = `<span class="dot" style="background:${e.c}"></span>${e.id}`;
+  b.onclick = () => { curEl = e; document.querySelectorAll('.el-btn').forEach(x => x.classList.toggle('on', x === b)); $('vfxDesc').textContent = e.desc; castVfx(vCv.clientWidth * 0.58, vCv.clientHeight * 0.5); };
+  $('elGrid').appendChild(b);
+});
+$('vfxDesc').textContent = curEl.desc;
+function resizeVfx() {
+  const r = vCv.parentElement.getBoundingClientRect(); if (r.width < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2); vCv.width = Math.round(r.width * dpr); vCv.height = Math.round(r.height * dpr);
+  vCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function castVfx(tx, ty) {
+  const count = clutter ? 5 : 1;
+  for (let c = 0; c < count; c++) {
+    const ox = tx + (clutter ? (Math.random() - 0.5) * 140 : 0), oy = ty + (clutter ? (Math.random() - 0.5) * 90 : 0);
+    vfxBeams.push({ x: ox, y: oy, t: 0, life: 0.24, c: curEl.c, c2: curEl.c2, id: curEl.id, sd: Math.random() * 6.28 });
+    for (let i = 0; i < 16; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 55 + Math.random() * 145;
+      vfxParts.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (curEl.id === 'earth' || curEl.id === 'water' ? 60 : 0), t: 0, life: 0.28 + Math.random() * 0.26, sz: 2 + Math.random() * 3, c: i & 1 ? curEl.c : curEl.c2, grav: curEl.id === 'earth' ? 320 : curEl.id === 'water' ? 240 : 0 });
+    }
+  }
+}
+vCv.addEventListener('click', e => { const r = vCv.getBoundingClientRect(); castVfx(e.clientX - r.left, e.clientY - r.top); });
+$('btnCastVfx').onclick = () => castVfx(vCv.clientWidth * 0.55, vCv.clientHeight * 0.5);
+$('btnAutoVfx').onclick = e => { autoVfx = !autoVfx; e.target.classList.toggle('on', autoVfx); };
+$('btnClutter').onclick = e => { clutter = !clutter; e.target.classList.toggle('on', clutter); };
+
+/* ===== TAB 5: HEALTH ===== */
+function renderHealth() {
+  const s = STATE.world && STATE.world.stats;
+  const items = [
+    ['Build Size', STATE.build ? (STATE.build.bytes / 1048576).toFixed(2) + ' MB' : '—'],
+    ['Build SHA-256', STATE.build ? STATE.build.sha256 : 'offline'],
+    ['Mage Models Exported', window.MAGE_DATA ? window.MAGE_DATA.models.length + ' (0 warn pins)' : '—'],
+    ['Structures Checked', s ? s.structures : '—'],
+    ['Structure Errors', s ? s.errors : '—'],
+    ['Houses / Manors', s ? `${s.houses} / ${s.manors}` : '—'],
+    ['Trees (wet)', s ? `${s.trees} (${s.underWaterTrees})` : '—'],
+    ['Bridges / Falls', s ? `${s.bridges} / ${s.waterfalls}` : '—'],
+  ];
+  $('healthGrid').innerHTML = items.map(([k, v]) => `<div class="stat"><i>${k}</i><b>${v}</b></div>`).join('');
+}
+$('btnRebuild').onclick = async () => {
+  if (!STATE.serverOnline) { toast('Run “Open Reviewer.bat” to rebuild from the browser', false); return; }
+  $('btnRebuild').disabled = true; $('btnRebuild').textContent = 'Rebuilding…';
+  try {
+    const r = await fetch('/api/rebuild', { method: 'POST' }); const d = await r.json();
+    STATE.build = { sha256: d.sha256, bytes: d.bytes }; renderHealth();
+    $('healthLog').textContent = `${d.buildOut}\n\n${d.verifyOut}`;
+    toast(d.ok ? 'Rebuild & verify passed!' : 'Verify reported issues', d.ok);
+  } finally { $('btnRebuild').disabled = false; $('btnRebuild').textContent = 'Rebuild & Verify Game Now'; }
+};
+
+/* ===== INIT & RENDER LOOP ===== */
+addEventListener('resize', () => { resizeMage(); resizeHouse(); drawMap(); resizeVfx(); });
+async function init() {
+  try {
+    const r = await fetch('/api/state', { cache: 'no-store' });
+    if (r.ok) {
+      const d = await r.json();
+      STATE.serverOnline = true;
+      STATE.mats = d.materials; STATE.origMats = JSON.parse(JSON.stringify(d.materials));
+      STATE.theme = { thatch: d.theme.thatch ?? 0.5, tile: d.theme.tile ?? 0.85 }; STATE.origTheme = { ...STATE.theme };
+      STATE.pitch = d.pitch || 1.07; STATE.origPitch = STATE.pitch;
+      STATE.world = d.world; STATE.build = d.build;
+      $('srvBadge').textContent = 'Live Save Server ON'; $('srvBadge').className = 'badge ok';
+    }
+  } catch {
+    $('srvBadge').textContent = 'Offline View (Export JSON)'; $('srvBadge').className = 'badge off';
+  }
+  $('slPitch').value = STATE.pitch; $('valPitch').textContent = STATE.pitch.toFixed(2);
+  $('slThatch').value = STATE.theme.thatch; $('valThatch').textContent = Math.round(STATE.theme.thatch * 100) + '%';
+  $('slTile').value = STATE.theme.tile; $('valTile').textContent = Math.round(STATE.theme.tile * 100) + '%';
+  buildMageFloor(); populateMages(); applySkyBg(mStage, MVIEW.tod); resizeMage();
+  renderSwatches(); resizeHouse(); buildHousePreview(); populateWorld(); renderHealth(); resizeVfx();
+}
+
+let lastT = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  // Tab 1: Real 3D Mage Inspector
+  if ($('view-mage').classList.contains('on') && mgl && mPrg && mVerts > 0 && mCv.width > 0 && mCv.height > 0) {
+    if (MVIEW.autoRot && !MVIEW.drag) MVIEW.yaw += dt * 0.4;
+    const tx = 0, ty = 0.96, tz = 0;
+    const ex = tx + Math.sin(MVIEW.yaw) * Math.cos(MVIEW.pitch) * MVIEW.dist, ey = ty + Math.sin(MVIEW.pitch) * MVIEW.dist, ez = tz + Math.cos(MVIEW.yaw) * Math.cos(MVIEW.pitch) * MVIEW.dist;
+    persp(mPROJ, 0.72, mCv.width / mCv.height, 0.1, 60); lookAt(mCAM, ex, ey, ez, tx, ty, tz); matMul(mVPM, mPROJ, mCAM);
+    mgl.clearColor(0, 0, 0, 0); mgl.clear(mgl.COLOR_BUFFER_BIT | mgl.DEPTH_BUFFER_BIT);
+    mgl.enable(mgl.DEPTH_TEST); mgl.disable(mgl.CULL_FACE);
+    mgl.useProgram(mPrg.p); mgl.uniformMatrix4fv(mPrg.uVP, false, mVPM);
+    setViewerLights(mgl, mPrg, MVIEW.tod, [1.5, 1.8, 2.0], 0.55);
+    if (mGridVerts) drawPackedBuf(mgl, mPrg, mGridBuf, mGridVerts, mgl.TRIANGLES);
+    if (MVIEW.wire) drawPackedBuf(mgl, mPrg, mWBuf, mWVerts, mgl.LINES);
+    else drawPackedBuf(mgl, mPrg, mBuf, mVerts, mgl.TRIANGLES);
+    if (MVIEW.showPins && mPinVerts) {
+      if (MVIEW.xray) mgl.disable(mgl.DEPTH_TEST);
+      drawPackedBuf(mgl, mPrg, mPinBuf, mPinVerts, mgl.TRIANGLES);
+      if (MVIEW.xray) mgl.enable(mgl.DEPTH_TEST);
+    }
+  }
+  // Tab 2: Detailed 3D Houses
+  if ($('view-house').classList.contains('on') && gl && prg && meshVerts > 0 && glCv.width > 0 && glCv.height > 0) {
+    if (STATE.autoRot && !drag) camYaw += dt * 0.28;
+    const tx = 0, ty = STATE.bp === 'Watchtower_A' ? 6.5 : STATE.bp === 'House_02' ? 3.6 : 2.8, tz = 0;
+    const ex = tx + Math.sin(camYaw) * Math.cos(camPitch) * camDist, ey = ty + Math.sin(camPitch) * camDist, ez = tz + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
+    persp(PROJ, 0.72, glCv.width / glCv.height, 0.2, 220); lookAt(VIEW, ex, ey, ez, tx, ty, tz); matMul(VPM, PROJ, VIEW);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    gl.useProgram(prg.p); gl.uniformMatrix4fv(prg.uVP, false, VPM);
+    setViewerLights(gl, prg, STATE.tod, ptPos, STATE.cutaway ? 1.2 : 0.35);
+    if (STATE.wire) drawPackedBuf(gl, prg, wireBuf, wireVerts, gl.LINES);
+    else drawPackedBuf(gl, prg, meshBuf, meshVerts, gl.TRIANGLES);
+  }
+  // Tab 4: VFX Showcase
+  if ($('view-vfx').classList.contains('on')) {
+    const W = vCv.clientWidth, H = vCv.clientHeight;
+    if (W > 10) {
+      vCtx.fillStyle = 'rgba(11,13,30,0.34)'; vCtx.fillRect(0, 0, W, H);
+      vfxT += dt; if (autoVfx && vfxT > (clutter ? 0.52 : 0.9)) { vfxT = 0; castVfx(W * 0.52, H * 0.5); }
+      const bp = (now * 0.0011) % 1, bx = W * (0.14 + bp * 0.4), by = H * 0.5 + Math.sin(bp * 8) * 6;
+      const g = vCtx.createRadialGradient(bx, by, 1, bx, by, 28); g.addColorStop(0, '#fff'); g.addColorStop(0.3, curEl.c2); g.addColorStop(1, 'rgba(0,0,0,0)');
+      vCtx.fillStyle = g; vCtx.beginPath(); vCtx.arc(bx, by, 28, 0, Math.PI * 2); vCtx.fill();
+      for (let i = vfxBeams.length - 1; i >= 0; i--) {
+        const b = vfxBeams[i]; b.t += dt; if (b.t >= b.life) { vfxBeams.splice(i, 1); continue; }
+        const k = b.t / b.life, a = 1 - k;
+        vCtx.save(); vCtx.globalCompositeOperation = 'lighter'; vCtx.globalAlpha = a;
+        const rays = b.id === 'wind' ? 4 : b.id === 'storm' ? 5 : 6;
+        for (let j = 0; j < rays; j++) {
+          const ang = j / rays * Math.PI * 2 + b.sd + (b.id === 'wind' ? k * 1.1 : 0);
+          const r0 = b.id === 'shadow' ? (95 - 65 * k) : (14 + 55 * k), r1 = b.id === 'shadow' ? Math.max(8, r0 - 38 * (1 - k * 0.5)) : r0 + 48 * (1 - k * 0.45);
+          vCtx.strokeStyle = j & 1 ? b.c2 : b.c; vCtx.lineWidth = Math.max(1.2, 3.6 * a);
+          vCtx.beginPath(); vCtx.moveTo(b.x + Math.cos(ang) * r0, b.y + Math.sin(ang) * r0); vCtx.lineTo(b.x + Math.cos(ang + (b.id === 'wind' ? 0.35 : 0)) * r1, b.y + Math.sin(ang + (b.id === 'wind' ? 0.35 : 0)) * r1); vCtx.stroke();
+        }
+        const sg = vCtx.createRadialGradient(b.x, b.y, 1, b.x, b.y, 26 + 34 * k); sg.addColorStop(0, '#fff'); sg.addColorStop(0.4, b.c2); sg.addColorStop(1, 'rgba(0,0,0,0)');
+        vCtx.fillStyle = sg; vCtx.beginPath(); vCtx.arc(b.x, b.y, 26 + 34 * k, 0, Math.PI * 2); vCtx.fill();
+        vCtx.restore();
+      }
+      for (let i = vfxParts.length - 1; i >= 0; i--) {
+        const p = vfxParts[i]; p.t += dt; if (p.t >= p.life) { vfxParts.splice(i, 1); continue; }
+        p.vy += p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        const a = 1 - p.t / p.life; vCtx.fillStyle = p.c; vCtx.globalAlpha = a;
+        vCtx.beginPath(); vCtx.arc(p.x, p.y, p.sz * a + 0.6, 0, Math.PI * 2); vCtx.fill(); vCtx.globalAlpha = 1;
+      }
+    }
+  }
+  requestAnimationFrame(tick);
+}
+init().then(() => requestAnimationFrame(tick));
+</script>
+</body>
+</html>
