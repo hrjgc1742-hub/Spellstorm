@@ -10,8 +10,9 @@ DRAW66.zeus88 = (Z) => {
   if (!Z.boom) {   /* the lightning left on the ground: a white-blue heart that grows, crackling up and out */
     const k = clamp(Z.t / TS88.zStay, 0, 1), R = 0.35 + 0.65 * k, y = Z.y + 0.6 + 0.3 * k;
     sprite(Z.x, y, Z.z, 1.6 + 2.6 * k, 0.75, 0.85, 1, 0.22 + 0.25 * k); sprite(Z.x, y, Z.z, R, 1, 1, 1, 0.95); sprite(Z.x, y, Z.z, R * 1.6, 0.7, 0.85, 1, 0.6);
-    beam(Z.x, Z.y, Z.z, Z.x, Z.cy, Z.z, 0.4 * (1 - 0.7 * k), 1, 0.97, 0.75, 0.32 * (1 - k), 0, 1);   /* (the bolt's column of light, fading) */
     const jag = (x0, y0, z0, x1, y1, z1, w) => { const P = [x0, y0, z0]; for (let i = 1; i < 4; i++) { const u = i / 4; P.push(x0 + (x1 - x0) * u + fxr83(-0.35, 0.35), y0 + (y1 - y0) * u + fxr83(-0.3, 0.3), z0 + (z1 - z0) * u + fxr83(-0.35, 0.35)); } P.push(x1, y1, z1); boltFx88({ pts: P, t: 0, life: 0.06, seed: Math.floor(FXR18() * 1e5), w }); };
+    if (FXR18() < 0.72 * (1 - k * 0.5)) jag(Z.x, Z.y + 0.4, Z.z, Z.x + fxr83(-0.6, 0.6), Math.min(Z.cy, Z.y + 24), Z.z + fxr83(-0.6, 0.6), 0.42 * (1 - 0.55 * k));   /* decaying jagged residual bolt instead of rigid sky pole */
+    if (FXR18() < 0.45) sprite0(Z.x + fxr83(-0.5, 0.5), Z.y + 1.1 + k * 1.4, Z.z + fxr83(-0.5, 0.5), fxr83(0.55, 1.05), 0.58, 0.64, 0.74, 0.24 * (1 - k), true, sh18(7, k));
     for (let i = 0; i < 1 + Math.floor(2 * k); i++) { const a = fxr83(0, TAU), r = fxr83(0.8, 1.6) * (1 + 0.9 * k), x = Z.x + Math.cos(a) * r, zz = Z.z + Math.sin(a) * r; jag(Z.x, y, Z.z, x, groundAt(x, zz, Z.y + 2) + 0.05, zz, 0.3 + 0.25 * k); }   /* (arcs to the ground round it) */
     if (FXR18() < 0.6) { const a = fxr83(0, TAU); jag(Z.x, y, Z.z, Z.x + Math.cos(a) * 0.5, y + fxr83(1, 2.2) * (0.6 + k), Z.z + Math.sin(a) * 0.5, 0.25 + 0.2 * k); }   /* (and up) */
     if (FXR18() < 0.5) part(Z.x + fxr83(-0.4, 0.4), y, Z.z + fxr83(-0.4, 0.4), fxr83(-3, 3), fxr83(1, 5), fxr83(-3, 3), 0.3, 0.07, 0.02, 0.85, 0.92, 1, 1, 0, 1);

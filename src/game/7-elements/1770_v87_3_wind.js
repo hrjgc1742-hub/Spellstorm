@@ -200,10 +200,10 @@ DRAW66.gfx78 = () => {
   for (const q of G.mages) if (q !== P && q.g78 && q.g78.has(P)) one(P, q);
   if (P.g78) for (const s of G.mages) if (s !== P && s.state === 'alive' && P.g78.has(s)) one(s, P);
 };
-DRAW66.blow88 = (E) => {   /* streaks of air thrown past the foe the way it flies */
+DRAW66.blow88 = (E) => {   /* fanned wispy air ribbons sweeping past the foe */
   const f = clamp(1 - E.t / E.life, 0, 1);
-  for (let i = 0; i < 5; i++) { const o = (i - 2) * 0.32, h = fxr83(-0.6, 0.7), x = E.x - E.uz * o, z = E.z + E.ux * o, L = 1.6 + 1.2 * (1 - f);
-    beam(x - E.ux * L, E.y + h, z - E.uz * L, x + E.ux * 0.4, E.y + h, z + E.uz * 0.4, 0.05, 0.9, 1, 0.97, 0.7 * f, 0, 1); }
+  for (let i = 0; i < 4; i++) { const s = i - 1.5, o = s * 0.38, h = -0.35 + (i % 2) * 0.55 + 0.14 * Math.sin(E.t * 9 + i * 2.1), x = E.x - E.uz * o, z = E.z + E.ux * o, L = 1.65 + 1.15 * (1 - f);
+    ori18(x - E.ux * L, E.y + h - 0.08, z - E.uz * L, x + E.ux * 0.55 - E.uz * s * 0.16, E.y + h + 0.12, z + E.uz * 0.55 + E.ux * s * 0.16, 0.14, 0.9, 1, 0.97, 0.48 * f, false, 18.08 + i * 0.21); }
 };
 DRAW66.dash88 = (E) => {   /* Tailwind: two arcs of wind wrapped round you as you go, curling back (v2.19: they were three straight lines) */
   const m = E.m, f = clamp(1 - Math.max(0, E.t - WND78.dash) / 0.45, 0, 1); if (!(f > 0)) return;

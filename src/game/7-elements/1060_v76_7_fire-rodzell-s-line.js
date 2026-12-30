@@ -1,6 +1,6 @@
 /* ===== 1060_v76_7_fire-rodzell-s-line.js · 7 Elements ===== */ 'use strict';
 /* ===== Fire — reworked: Ignition passive, Fireskin (R), Sky Meteor (Q) ===== */
-const FB76 = { rate: 2, dur: 2, max: 10, hellCap: 5 };
+const FB76 = { rate: 3, dur: 2, max: 10, hellCap: 5 };
 function fireLine76(s) { return !!(s && !s.isMon && s.t67 && s.load && s.load.basic === 'fireBolt' && line67(s, 'l')); }
 
 /* ---------- the passive burn: 2 damage/s (1 per 0.5 s) for 2 s (4 total, skipping bubbles) ---------- */
@@ -18,7 +18,7 @@ function fireHit76(s, t) {
 }
 
 /* ---------- the right click: Fireskin — wraps the player in flame, -15% damage received, 4% rebound ---------- */
-Object.assign(SP, { p6orbit: { el: 'fire', name: 'Fireskin', cost: 0, cd: 6, range: 0, spd: 0, desc: 'Wraps you in flame for 6 s: take 15% less damage and rebound 4% to attackers' } });
+Object.assign(SP, { p6orbit: { el: 'fire', name: 'Fireskin', cost: 0, cd: 6, range: 999, spd: 0, desc: 'Wraps you in flame for 6 s: take 15% less damage and rebound 4% to attackers' } });
 SELF16.p6orbit = 1;
 const ORB76 = { n: 5, R: 1.3, h: 1.2, spin: 2.6, ring: 6, wait: 0.4, gap: 0.7, reach: 9, spd: 24, turn: 8, fly: 1.3, dmg: 6, hitR: 0.8, guardR: 1.9, seek: 4 };
 const FSKIN76 = { dur: 6, dr: 0.15, rebound: 0.04 };
@@ -70,7 +70,7 @@ BOTR66.p6orbit = (b, t, d) => d < 14 || b.hurtT < 0.8;
 
 /* ---------- the ultimate: Sky Meteor — red sky, fast mini meteors fall first, massive slow giant meteor follows ---------- */
 const FULT76 = {
-  warn: 2.6, R1: 10.5, hit1: 110, W1: 18, wHit1: 18, kb1: 11, wave: 0.45,
+  warn: 2.0, R1: 10.5, hit1: 110, W1: 18, wHit1: 18, kb1: 11, wave: 0.45,
   n: 7, sR: 3.2, sHit: 16, r0: 2.5, spread: 11, apart: 3.0, t0: 0.15, gap: 0.16, jit: 0.06, fall: 0.72,
   rock: 4.2, sRock: 0.95, h: 120, skyFade: 1.8
 };

@@ -2,7 +2,7 @@
 /* ===== the Mana Beam (Arcane's held left click; the Arcane laser until v2.8) ===== */
 /* a lance of fixed reach: k — a hit, × the shots' damage a ½ s at their pace (1.6: 120% of what tapping deals then, its missiles counted —
    a third more); it climbs to 170% (LZC27) */
-const LZ85 = { tick: 0.5, mana: 12, range: 40, k: 1.1, w: 0.3, full: 5, fall: 0.6, most: 3, key: 'arcaneBolt', el: 'arcane', scar: 'mana', chip: 1, climb: 1, hsfx: 'ray',
+const LZ85 = { tick: 0.5, mana: 12, range: 40, k: 0.88, w: 0.3, full: 5, fall: 0.6, most: 3, key: 'arcaneBolt', el: 'arcane', scar: 'mana', chip: 1, climb: 1, hsfx: 'ray',
   name: 'Arcane Beam',
   card: 'Hold your left click for 0.5 s to channel a 40 m Arcane Beam while you hold, hitting up to three foes every ½ s (each one behind 40% less). Enhanced by Mana Energy (R): +15% stronger. A mana shield stops it.',
   cost: '12 mana every ½ s, and none comes back while it streams. It stops when you let go or run out of mana.' };
@@ -17,9 +17,10 @@ function lzK85(m) { return (m && m.load && STREAM87[m.load.basic]) || LZ85; }
 function tapShot85(m) {   /* one orb's damage right now, as castSlotRun and castSlotCore deal it (a tap: no hold) */
   const c0 = m._chg; m._chg = 0;
   try {
+    const id = m && m.load ? m.load.basic : '', base0 = id === 'waterJet' ? 6.5 : 9;
     const wand = weaponOf(m) === 'wand', kt = tap51(m, 'basic'), kb = tune23(m, 'basic'), K = wand ? lcK78(m) : 0;
     let bal = m._bal23; if (kt) bal = (bal || 1) * kt; if (kb) bal = (bal || 1) * kb; if (K) bal = (bal || 1) * K;
-    return 9 * LV_DMG[((m.lv && m.lv.basic) || 1) - 1] * (wand ? 0.65 : 1) * (bal || 1);
+    return base0 * LV_DMG[((m.lv && m.lv.basic) || 1) - 1] * (wand ? 0.65 : 1) * (bal || 1);
   } finally { m._chg = c0; }
 }
 function lzDmg85(m) { BEAM89.m = m; BEAM89.t = G.time; const K = lzK85(m), enh = K.el === 'arcane' && m.echo27 > G.time ? 1 + (ARC27.beamBoost || 0.2) : 1; return K.k * tapShot85(m) / (realCd77(m, 'basic') || 0.5) * K.tick * enh; }   /* (Arcane R Mana Energy: +20% stronger beam) */
@@ -175,24 +176,22 @@ function fxLaser85() {
     sprite(x0, y0, z0, 0.26 * (en ? 1.2 : 1), 1, 1, 1, 1);
     if (on && !L.open) { sprite(x1, y1, z1, (0.95 + 0.18 * Math.sin(T * 26)) * (en ? 1.2 : 1), cOuter[0], cOuter[1], cOuter[2], 0.95); sprite(x1, y1, z1, 0.38, 1, 0.98, 1, 1, false, 5); }
     else { sprite(x1, y1, z1, 0.68, cEdge[0], cEdge[1], cEdge[2], 1); sprite(x1, y1, z1, 0.28, 1, 1, 1, 1); }
-    if (ln > 0.5) {   /* rotating muzzle sigil, traveling energy pulse rings & twin helical ribbons */
+    if (ln > 0.5) {   /* soft luminous muzzle aura & organic twin helical energy wisps (no rigid sliding hoops) */
       const ux = (x1 - x0) / ln, uy = (y1 - y0) / ln, uz = (z1 - z0) / ln, Fb = fr79(ux, uy, uz);
-      ring79(x0 + ux * 0.18, y0 + uy * 0.18, z0 + uz * 0.18, Fb, (0.52 + 0.12 * rk) * (en ? 1.28 : 1), cEdge, 0.86, false, 12);
-      const nr = Math.min(7, Math.max(2, Math.floor(ln / 5.5)));
-      for (let i = 0; i < nr; i++) { const u = (T * 1.45 + i / nr) % 1, s = u * ln * fe; ring79(x0 + ux * s, y0 + uy * s, z0 + uz * s, Fb, (0.28 + 0.12 * rk) * (en ? 1.25 : 1), i & 1 ? cEdge : cOuter, 0.65 * Math.sin(u * Math.PI), false, 2); }
-      const segs = Math.min(28, Math.ceil(ln / 1.4));
+      sprite(x0 + ux * 0.2, y0 + uy * 0.2, z0 + uz * 0.2, (0.64 + 0.14 * rk) * (en ? 1.25 : 1), cEdge[0], cEdge[1], cEdge[2], 0.46);
+      const segs = Math.min(26, Math.ceil(ln / 1.5));
       for (let strand = 0; strand < (en ? 2 : 1); strand++) {
-        let px = 0, py = 0, pz = 0; const ph = strand * Math.PI + T * (en ? 14 : 9), cr = strand ? cEdge : [0.9, 0.8, 1];
+        let px = 0, py = 0, pz = 0; const ph = strand * Math.PI + T * (en ? 13 : 8.5), cr = strand ? cEdge : [0.9, 0.8, 1];
         for (let i = 0; i <= segs; i++) {
-          const u = i / segs, s = u * ln * fe, a = u * ln * 0.72 - ph, r = (0.24 + 0.08 * rk) * (en ? 1.22 : 1) * (0.4 + 0.6 * Math.sin(Math.min(1, u * 5) * Math.PI * 0.5));
+          const u = i / segs, s = u * ln * fe, a = u * ln * 0.68 - ph, r = (0.22 + 0.08 * rk) * (en ? 1.22 : 1) * (0.35 + 0.65 * Math.sin(Math.min(1, u * 4.5) * Math.PI * 0.5));
           const qx = x0 + ux * s + (Fb[3] * Math.cos(a) + Fb[6] * Math.sin(a)) * r;
           const qy = y0 + uy * s + (Fb[4] * Math.cos(a) + Fb[7] * Math.sin(a)) * r;
           const qz = z0 + uz * s + (Fb[5] * Math.cos(a) + Fb[8] * Math.sin(a)) * r;
-          if (i) beam(px, py, pz, qx, qy, qz, en ? 0.075 : 0.055, cr[0], cr[1], cr[2], 0.72 * (1 - 0.35 * u), 0, 0);
+          if (i) ori18(px, py, pz, qx, qy, qz, en ? 0.12 : 0.09, cr[0], cr[1], cr[2], 0.58 * (1 - 0.35 * u), false, 18.04 + ((strand * 0.43 + i * 0.09) % 0.9));
           px = qx; py = qy; pz = qz;
         }
       }
-      if (en && on) sprite(x0, y0, z0, 0.9, 1, 0.86, 0.48, 0.36, false, 5);
+      if (en && on) sprite(x0, y0, z0, 0.95, 1, 0.86, 0.48, 0.36, false, 5);
     }
     if (on && L.bar) { const B = L.bar, bx = B.pos.x - L.dx * 0.9, bz = B.pos.z - L.dz * 0.9; sprite(bx, y1, bz, 1.4 + 0.2 * Math.sin(T * 30), 0.7, 0.85, 1, 0.75); for (let i = 0; i < 3; i++) { const a = fxr83(0, TAU); part0(bx, y1, bz, Math.cos(a) * 3 - L.dx, fxr83(-2, 3), Math.sin(a) * 3 - L.dz, fxr83(0.2, 0.4), 0.09, 0.02, 0.75, 0.88, 1, 1, 0, 1.5, true); } }   /* (a mana shield soaks it: a splash over the shield) */
     else if (on && !L.open) { if (L.pulse > 0.5) sprite(x1, y1, z1, 0.88, 1, 0.9, 1, 0.72, false, 5); for (let i = 0; i < 3; i++) part(x1, y1, z1, fxr83(-3, 3), fxr83(1, 5), fxr83(-3, 3), fxr83(0.3, 0.6), 0.1, 0.02, i ? 0.42 : c[0], i ? 0.33 : c[1], i ? 0.26 : c[2], 1, 9, 1.2); }   /* sparks and grit off what it lands on */

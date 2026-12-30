@@ -28,10 +28,10 @@ PK.smite95 = {
   world(p, x, y, z) { if (see66(x, z, 150)) { sprite(x, y, z, 0.72, 1, 0.9, 0.6, 0.85, false, 5); burst(x, y, z, SMITE95.gold, 6, 3, 0.25, 0.12, -2, 'light'); } },   /* (a miss costs nothing — Fracture stays on the foe) */
   expire(p) {},
   trail(p) { if (Math.random() < 0.5) part(p.x, p.y, p.z, rnd(-0.3, 0.3), rnd(-0.3, 0.3), rnd(-0.3, 0.3), 0.18, 0.1, 0.02, 1, 0.92, 0.65, 0.9, 0, 0); },
-  draw(p, x, y, z, a) {   /* a short streak of gold with a white core (no Focus to whiten it) */
-    const f = p.f95 || 0, L = 0.016, G1 = SMITE95.gold, W = SMITE95.white;
-    beam(x, y, z, x - p.vx * L, y - p.vy * L, z - p.vz * L, 0.3 * (1 - 0.3 * f), G1[0], G1[1], G1[2] + 0.3 * f, 0.55 * a, 0, 0);
-    beam(x, y, z, x - p.vx * L * 0.8, y - p.vy * L * 0.8, z - p.vz * L * 0.8, 0.09, W[0], W[1], W[2], a, 0, 0);
+  draw(p, x, y, z, a) {   /* a short tapered streak of gold with a white core */
+    const f = p.f95 || 0, L = 0.017, G1 = SMITE95.gold, W = SMITE95.white;
+    beam(x, y, z, x - p.vx * L, y - p.vy * L, z - p.vz * L, 0.28 * (1 - 0.3 * f), G1[0], G1[1], G1[2] + 0.3 * f, 0.55 * a, 0, 1);
+    beam(x, y, z, x - p.vx * L * 0.8, y - p.vy * L * 0.8, z - p.vz * L * 0.8, 0.085, W[0], W[1], W[2], 0.95 * a, 0, 1);
     sprite(x, y, z, 0.58 + 0.22 * f, 1, 0.88, 0.5, 0.88 * a); sprite(x, y, z, 0.26, 1, 1, 0.95, a, false, 5);
   },
   solid(p) { instDir15('shard', p.x, p.y, p.z, 0.24, p.vx, p.vy, p.vz, G.time * 10, SMITE95.white, 0.9, 0.55, 0.55, 2.2); }
@@ -102,19 +102,13 @@ function haloSoak95(t, amt) {
   }
   return amt;
 }
-/* its look: a soft gold glow round you (fuller, brighter) and a thin halo over your head; it flares as it soaks */
+/* its look: a soft gold glow round you + gentle luminous crown shimmer overhead (no 18-box octagonal hoop) */
 hook83('draw.fx', far => {
   for (const m of G.mages) {
     const H = m.halo95; if (!H || m.state !== 'alive' || G.time > H.until || m.dist > Math.min(far, 90)) continue;
     const k = wardFull9411(H), fl = wardFlare9411(H), e = Math.min(1, (H.until - G.time) * 2), y = m.pos.y;
     sprite(m.pos.x, y + 1.15, m.pos.z, 1.9 + 0.4 * fl, 1, 0.86, 0.5, (0.12 + 0.18 * k + 0.35 * fl) * e);
-  }
-});
-SOLID15.push(far => {
-  for (const m of G.mages) {
-    const H = m.halo95; if (!H || m.state !== 'alive' || G.time > H.until || m.dist > Math.min(far, 70)) continue;
-    const k = wardFull9411(H), fl = wardFlare9411(H);
-    instYaw15('ring', m.pos.x, m.pos.y + 2.32 + 0.04 * Math.sin(G.time * 3), m.pos.z, 0.26 + 0.04 * fl, G.time * 1.2, 0, 0, HALO95.glow, 0.6 + 0.4 * k + fl, 1, 1, 1);
+    flatQuad0(m.pos.x, y + 2.34 + 0.04 * Math.sin(G.time * 3), m.pos.z, 0.34 + 0.06 * fl, 1, 0.9, 0.56, (0.38 + 0.32 * k + 0.25 * fl) * e, 15.17);
   }
 });
 

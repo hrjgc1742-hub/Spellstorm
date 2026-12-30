@@ -408,12 +408,12 @@ const VFX18 = {
       if (!near18(r.x, r.z, far)) return;
       const e = r.shock99 ? 0.14 + 0.86 * Math.pow(k, 0.68) : 0.3 + k, R = r.R * e, c = r.col || [1, 1, 1];
       if (r.shock99 && typeof RINGQ15 !== 'undefined' && RINGQ15.length < 400 && (typeof inFrust99 !== 'function' || inFrust99(r.x, r.y + 0.25, r.z, R + 1))) {
-        const a = Math.min(0.95, 1.05 * (1 - k) * (1 - 0.35 * k));
+        const a = Math.min(0.85, 0.78 * (1 - k) * (1 - 0.38 * k));
         const ry = r.y + (r.hy99 || 0.12);
         if (a > 0.015) RINGQ15.push(r.x, ry, r.z, Math.max(0.35, R), c[0], c[1], c[2], a);
-        if (r.dbl99 && k < 0.85 && RINGQ15.length < 392) {
-          const k2 = k / 0.85, a2 = Math.min(0.95, 0.85 * (1 - k2));
-          if (a2 > 0.02) RINGQ15.push(r.x, ry + 0.05, r.z, Math.max(0.3, R * 0.72), Math.min(1, c[0] * 1.15 + 0.12), Math.min(1, c[1] * 1.15 + 0.1), Math.min(1, c[2] * 1.15 + 0.08), a2);
+        if (r.dbl99 && k < 0.78 && RINGQ15.length < 392) {
+          const k2 = k / 0.78, a2 = Math.min(0.75, 0.56 * (1 - k2));
+          if (a2 > 0.02) RINGQ15.push(r.x, ry + 0.05, r.z, Math.max(0.3, R * 0.72), Math.min(1, c[0] * 1.12 + 0.1), Math.min(1, c[1] * 1.12 + 0.08), Math.min(1, c[2] * 1.1 + 0.06), a2);
         }
       }
       if (!tick18(r) || FXR18() < (r.shock99 ? 0.3 : 0.5)) return;
@@ -437,7 +437,7 @@ function wave18(x, y, z, R, el) {   /* the wave: it swells and fades in a third 
         let px = x0, py = y0, pz = z0;
         for (let k = 1; k <= n; k++) {
       const t = k / n, jj = k === n ? 0 : j, qx = lerp(x0, x1, t) + (R() - 0.5) * 2 * jj, qy = lerp(y0, y1, t) + (R() - 0.5) * 2 * jj, qz = lerp(z0, z1, t) + (R() - 0.5) * 2 * jj;
-      beam(px, py, pz, qx, qy, qz, 0.8 * w, C[0], C[1], C[2], 0.14 * a, 0, 0); beam(px, py, pz, qx, qy, qz, 0.3 * w, C[0], C[1], C[2], 0.45 * a, 0, 0); beam(px, py, pz, qx, qy, qz, 0.11 * w, 1, 1, 0.95, a, 0, 0);
+      beam(px, py, pz, qx, qy, qz, (0.58 - 0.18 * t) * w, C[0], C[1], C[2], 0.38 * a, 0, 0); beam(px, py, pz, qx, qy, qz, (0.14 - 0.04 * t) * w, 1, 1, 0.95, a, 0, 0);
       if (k < n && R() < 0.35) { const fx = qx + (R() - 0.5) * L * 0.3, fy = qy - R() * L * 0.15, fz = qz + (R() - 0.5) * L * 0.3; beam(qx, qy, qz, fx, fy, fz, 0.22 * w, C[0], C[1], C[2], 0.3 * a, 0, 0); beam(qx, qy, qz, fx, fy, fz, 0.06 * w, 1, 1, 0.95, 0.75 * a, 0, 0); }
       px = qx; py = qy; pz = qz;
         }

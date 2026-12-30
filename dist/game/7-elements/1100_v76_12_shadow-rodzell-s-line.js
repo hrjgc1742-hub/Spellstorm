@@ -155,15 +155,21 @@ function witherTree76(T) {
   if (!T || T.st !== 0 || !regrow15(T)) return false;
   scorchF15(RG15.f, RG15.n, 3); upload15(T.ci, T.start, RG15.f.subarray(0, RG15.n)); T.st = 3; return true;
 }
-DRAW66.dorb76 = (O) => {   /* the orbs' glow (their black bodies: below) */
+DRAW66.dorb76 = (O) => {   /* the orbs' glow + dark trailing shadow smoke wisps (no rigid 18-box cage ring) */
   const a = Math.min(1, O.t * 5, (O.life - O.t) * 3), c = O.blood ? BLOOD76 : SHD_COL;
-  for (const f of O.F) if (f.st === 0) { sprite(f.x, f.y, f.z, 0.5, c[0], c[1], c[2], 0.45 * a); sprite(f.x, f.y, f.z, 0.36, 0.03, 0.01, 0.05, 0.8 * a, true, 3); }
+  for (let idx = 0; idx < O.F.length; idx++) {
+    const f = O.F[idx]; if (f.st !== 0) continue;
+    sprite(f.x, f.y, f.z, 0.52, c[0], c[1], c[2], 0.45 * a);
+    sprite(f.x, f.y, f.z, 0.38, 0.03, 0.01, 0.05, 0.82 * a, true, sh18(7, (O.t * 0.2 + idx * 0.31) % 0.92));
+    const wa = f.a + O.t * 2.4 - 0.38, r = SHD76.orb.R + 0.08 * Math.sin(O.t * 3 + idx * 2);
+    sprite0(O.m.pos.x + Math.cos(wa) * r, f.y - 0.04, O.m.pos.z + Math.sin(wa) * r, 0.28, c[0] * 0.65, c[1] * 0.45, c[2] * 0.8, 0.38 * a, true, sh18(7, (idx * 0.41 + 0.17) % 0.92));
+  }
 };
 SOLID15.push(far => {
   if (!G.p66) return;
   for (const O of G.p66) {
     if (O.k !== 'dorb76' || O.done || hyp(O.x - cam.x, O.z - cam.z) > 80) continue;
-    for (const f of O.F) if (f.st === 0) { instYaw15('ball', f.x, f.y, f.z, 0.17, O.t * 3, 0, 0, O.blood ? [0.28, 0.02, 0.07] : VOID76, 0.1); instYaw15('ring', f.x, f.y, f.z, 0.24, O.t * 4 + f.a, 0.9, 0, O.blood ? BLOOD76 : SHD_COL, 0.9, 1, 1, 1); }
+    for (const f of O.F) if (f.st === 0) instYaw15('ball', f.x, f.y, f.z, 0.17, O.t * 3, 0, 0, O.blood ? [0.28, 0.02, 0.07] : VOID76, 0.1);
   }
 });
 BOTR66.p6dorb = (b, t, d) => !(b.dorb76 && !b.dorb76.done) && (lineNum76(b, 'r', 'sac') > 0 ? d < 20 && b.hp > 0.45 * b.maxHp : d < 32);   /* (paying health, a bot waits until the foe is close enough to hit) */

@@ -498,6 +498,10 @@ vm.runInContext(`
     }
     separate60();
     updateStorm(dt); updateProj(dt); updateZones(dt); updateTraps(dt); updateNature(dt); updateLater(dt); updateMinis(dt); updateMonsters(dt); updateUlts(dt);
+    tickLaser85(dt);
+    updateR17(dt); updateChests16(dt); tickItems25(dt);
+    updateBurn15(dt); updateDebris15(dt); zoneFire15(dt);
+    tickPortals62(dt);
     updateLoot(dt);
     tickOmen47(dt);
     tickPaths66(dt); tickPicks67(dt);
@@ -510,7 +514,7 @@ vm.runInContext(`
     if (G.rings.length) { for (const r of G.rings) r.t += dt; keep97(G.rings, r => r.t < r.life); }
     if (G.ripples.length) { for (const r of G.ripples) r.t += dt; keep97(G.ripples, r => r.t < r.life); }
     if (G.dnums.length > 20) G.dnums.length = 0;
-    if (G.p66 && G.p66.length > 500) G.p66.length = 500;
+    if (G.p66 && G.p66.length > 1200) G.p66.length = 1200;
   };
 `, ctx);
 sandbox.__classifyKey = classifyKey;

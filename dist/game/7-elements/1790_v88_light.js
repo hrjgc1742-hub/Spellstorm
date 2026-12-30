@@ -144,12 +144,15 @@ function sunQuad88(E, x, y, z, R, rot, r, g, b, a, shp, key) {   /* a flat shape
   }
   fxAn = o;
 }
-function sun88(E, x, y, z, R, k, a) {   /* a gold sun on the ground: two 4-point stars, one turned 45°, and a bright heart */
-  sunQuad88(E, x, y, z, R, G.time * 0.6, 1, 0.8, 0.32, 0.9 * a, 5.5, 'q0'); sunQuad88(E, x, y, z, R * 0.82, G.time * 0.6 + Math.PI / 4, 1, 0.88, 0.5, 0.78 * a, 5.5, 'q1');
-  sunQuad88(E, x, y, z, R * 0.52, 0, 1, 0.94, 0.68, 0.65 * a, 3.5, 'q2'); sprite(x, y + 0.3, z, R * 0.95 * k, 1, 0.88, 0.5, 0.32 * a);
+function sun88(E, x, y, z, R, k, a) {   /* soft sunlit caustic pool on the ground with gentle shimmer (no rigid spinning cross-star cutouts) */
+  sunQuad88(E, x, y, z, R * 1.12, G.time * 0.22, 1, 0.82, 0.38, 0.55 * a, 15.17, 'q0');
+  sunQuad88(E, x, y, z, R * 0.78, -G.time * 0.16, 1, 0.92, 0.6, 0.46 * a, 3.41, 'q2');
+  sprite(x, y + 0.35, z, R * 0.92 * k, 1, 0.88, 0.5, 0.28 * a);
 }
-function pillar88(x, y0, z, y1, w, a) {   /* a pillar of light: a wide warm glow, a bright golden-white core, motes going up */
-  beam(x, y0, z, x, y1, z, w, 1, 0.84, 0.4, 0.28 * a, 0, 1); beam(x, y0, z, x, y1, z, w * 0.42, 1, 0.93, 0.72, 0.62 * a, 0, 1); beam(x, y0, z, x, y1, z, w * 0.13, 1, 0.99, 0.92, 0.86 * a, 0, 1);
+function pillar88(x, y0, z, y1, w, a) {   /* soft volumetric shaft of light + rising golden dust motes */
+  ori18(x, y1, z, x, y0 - 0.3, z, w * 1.18, 1, 0.84, 0.42, 0.36 * a, false, 18.14);
+  ori18(x, y1, z, x, y0 - 0.2, z, w * 0.52, 1, 0.94, 0.74, 0.56 * a, false, 18.57);
+  ori18(x, y1, z, x, y0, z, w * 0.18, 1, 0.99, 0.92, 0.78 * a, false, 18.81);
   if (FXR18() < 0.8 * a) { const an = fxr83(0, TAU), r = fxr83(0, w * 0.4); part(x + Math.cos(an) * r, y0 + fxr83(0, 2), z + Math.sin(an) * r, 0, fxr83(3, 8), 0, 0.9, 0.12, 0.03, 1, 0.92, 0.6, 1, 0, 1); }
 }
 DRAW66.sunbeam88 = (E) => {

@@ -147,9 +147,8 @@ const LOOK79 = {
     sprite0(fx, fy, fz, Rb * 1.55, cEdge[0], cEdge[1], cEdge[2], 0.8 * A, false, 5);
     sprite0(fx, fy, fz, Rb * 1.02, 1, 0.98, 1, A, false, 5);
     sprite0(fx, fy, fz, 0.15 * k, 1, 1, 1, A);
-    /* sleek spinning rune ring perpendicular to travel + trailing shock ring */
-    ring79(x, y, z, F, 0.62 * k, cMain, 0.8 * A, false, 12);
-    ring79(x - F[0] * 0.34 * k, y - F[1] * 0.34 * k, z - F[2] * 0.34 * k, F, 0.46 * k, cEdge, 0.6 * A, false, 2);
+    /* soft swirling mana wake instead of rigid stencil rings */
+    sprite0(x - F[0] * 0.25 * k, y - F[1] * 0.25 * k, z - F[2] * 0.25 * k, 0.55 * k, cMain[0], cMain[1], cMain[2], 0.42 * A, true, sh18(7, sd));
     /* multi-layer core streak & dual helical energy wisps */
     tail79(x, y, z, F, 5.4 * k, 0.18 * k, cMain, 0.7 * A);
     tail79(x, y, z, F, 3.6 * k, 0.09 * k, cEdge, 0.64 * A);
@@ -173,6 +172,7 @@ const LOOK79 = {
       sprite0(P[0], P[1], P[2], 0.14 * k, 1, 0.42, 0.08, 0.8 * A, true); sprite0(P[0], P[1], P[2], 0.06 * k, 1, 0.9, 0.6, A);
     }
     for (let n = n79(hell ? 26 : 16); n > 0; n--) { const P = at79(p); age79(pa79(P[0] + r79(-0.06, 0.06), P[1] + r79(-0.06, 0.06), P[2] + r79(-0.06, 0.06), r79(-0.5, 0.5), r79(0.2, 1.1), r79(-0.5, 0.5), hell ? r79(0.45, 0.75) : r79(0.3, 0.55), 0.06, 0.02, C.ember, C.emberEnd, 1, 1.5, 1, 0, false, 0.05), P[3]); }   /* sparks of ember left behind it, rising */
+    for (let n = n79(hell ? 12 : 8); n > 0; n--) { const P = at79(p); age79(pa79(P[0] + r79(-0.1, 0.1), P[1] + r79(-0.04, 0.12), P[2] + r79(-0.1, 0.1), r79(-0.35, 0.35), r79(0.4, 1.1), r79(-0.35, 0.35), r79(0.45, 0.75), 0.18 * k, 0.48 * k, hell ? C.hsmoke : C.smoke, C.smoke2, 0.34, -0.4, 1.2, sh79(7), true, 0), P[3]); }
   },
   frost(p, st, F, S, A, T, sd) {
     const x = p.x, y = p.y, z = p.z, C = C79;
@@ -224,8 +224,8 @@ const LOOK79 = {
   nature(p, st, F, S, A, T, sd) {
     const x = p.x, y = p.y, z = p.z, C = C79;
     if (st === 1) {   /* a blade of grass spinning as it flies (leafblade79), leaves torn off behind it */
-      sprite0(x, y, z, 0.9 * S, 0.72, 1, 0.3, 0.45 * A); ring79(x, y, z, F, 0.48 * S, [0.92, 1, 0.62], 0.6 * A, false, sh18(14, sd)); tail79(x, y, z, F, 2.4 * S, 0.14 * S, [0.8, 1, 0.48], 0.6 * A); tail79(x, y, z, F, 1.6 * S, 0.04 * S, C.white, 0.6 * A);
-      for (let k = n79(8); k > 0; k--) { const P = at79(p), q = age79(pa79(P[0], P[1], P[2], r79(-0.8, 0.8), r79(-0.1, 0.6), r79(-0.8, 0.8), r79(1, 1.6), 0.14 * S, 0.1, C.leaf, C.leafD, 0.95, 2.2, 1.6, sh79(10), true, 0), P[3]); if (q) q.fl = 1.2; }
+      sprite0(x, y, z, 0.9 * S, 0.72, 1, 0.3, 0.42 * A); wisp79(x, y, z, F, 2.1 * S, 0.24 * S, T * 9 + sd * 6, 0.09 * S, [0.78, 1, 0.48], 0.52 * A, false);
+      for (let k = n79(10); k > 0; k--) { const P = at79(p), q = age79(pa79(P[0], P[1], P[2], r79(-0.8, 0.8), r79(-0.1, 0.6), r79(-0.8, 0.8), r79(1, 1.6), 0.14 * S, 0.1, C.leaf, C.leafD, 0.95, 2.2, 1.6, sh79(10), true, 0), P[3]); if (q) q.fl = 1.2; }
     } else if (st === 2) {   /* Bud: a seed pod (pod79) trailing curling tendrils, spores drifting off it */
       sprite0(x, y, z, 1.0 * S, 0.8, 1, 0.38, 0.45 * A);
       for (let i = 0; i < 3; i++) { const ph = T * 5 + i * 2.1 + sd * 6, bx = x - F[0] * 0.25 * S, by = y - F[1] * 0.25 * S, bz = z - F[2] * 0.25 * S; wisp79(bx, by, bz, F, 2.1 * S, 0.26 * S, ph, 0.075 * S, C.vine, 0.9 * A, true); wisp79(bx, by, bz, F, 2.1 * S, 0.26 * S, ph, 0.05 * S, [0.7, 1, 0.35], 0.95 * A, false); }
@@ -248,8 +248,7 @@ const LOOK79 = {
       sprite0(x, y, z, 0.36 * K * pu, C.heart[0], C.heart[1], C.heart[2], 0.95 * A); sprite0(x, y, z, 0.11 * K, 1, 0.92, 1, A);
       for (let i = 0; i < 2; i++) wisp79(x, y, z, F, 1.7 * K, 0.22 * K, T * 6 + i * 3.1 + sd * 6, 0.05 * K, C.heart, 0.6 * A, false);
       if (st === 2) {
-        for (let i = 0; i < 6; i++) { const P = rim79(x, y, z, F, 0.66 * K, T * 3 + i * TAU / 6 + sd * 6, 0, _a79); sprite0(P[0], P[1], P[2], 0.22 * K, C.rune[0], C.rune[1], C.rune[2], 0.95 * A, false, sh18(12, sd + i * 0.13)); }
-        ring79(x, y, z, F, 0.8 * K, [0.6, 0.28, 0.95], 0.5 * A, false, 2);
+        for (let i = 0; i < 4; i++) { const P = rim79(x, y, z, F, 0.56 * K, T * 3.4 + i * TAU / 4 + sd * 6, 0.08 * K * i, _a79); sprite0(P[0], P[1], P[2], 0.36 * K, C.rune[0], C.rune[1], C.rune[2], 0.52 * A, true, sh18(7, sd + i * 0.21)); }
       }
       for (let k = n79(18); k > 0; k--) { const P = at79(p); age79(pa79(P[0], P[1], P[2], r79(-0.3, 0.3), r79(-0.4, 0), r79(-0.3, 0.3), r79(0.6, 0.9), 0.28 * K, 0.75 * K, C.dark, C.darkEnd, 0.6, 0.3, 1.2, sh79(7), true, 0), P[3]); }
     } else {   /* Decay: a wraith — a dark hooded wisp with sickly eyes, a tattered tail, rot sinking off it */
@@ -277,10 +276,9 @@ const LOOK79 = {
       sprite0(x, y, z, 0.8 * S, 0.9, 1, 0.95, 0.5 * A, false, 5);
     }
     for (let i = -1; i <= 1; i += 2) tail79(x + e0 * R * 0.85 * i, y + e1 * R * 0.85 * i, z + e2 * R * 0.85 * i, F, 2.4 * S, 0.03 * S, C.gustW, 0.35 * A);
-    if (st === 2) {   /* Gust: a little whirlwind wrapped round the blade */
-      ring79(x, y, z, F, 1.15 * S, C.gust, 0.55 * A, false, sh18(14, sd)); ring79(x - F[0] * 0.8 * S, y - F[1] * 0.8 * S, z - F[2] * 0.8 * S, F, 0.85 * S, C.gustW, 0.4 * A, false, sh18(14, sd + 0.5));
+    if (st === 2) {   /* Gust: a little whirlwind ribbon wrapped round the blade */
       let px = 0, py = 0, pz = 0;
-      for (let j = 0; j <= (CL79 ? 10 : 5); j++) { const P = rim79(x, y, z, F, 0.5 * S, T * 18 + j * 0.75 + sd * 6, (j * 0.19 - 0.3) * S, _a79); if (j) beam(px, py, pz, P[0], P[1], P[2], 0.04 * S, C.gustW[0], C.gustW[1], C.gustW[2], 0.6 * A * (1 - j / 12), 0, 0); px = P[0]; py = P[1]; pz = P[2]; }
+      for (let j = 0; j <= (CL79 ? 10 : 5); j++) { const P = rim79(x, y, z, F, 0.54 * S, T * 18 + j * 0.75 + sd * 6, (j * 0.19 - 0.3) * S, _a79); if (j) ori18(px, py, pz, P[0], P[1], P[2], 0.085 * S, C.gustW[0], C.gustW[1], C.gustW[2], 0.52 * A * (1 - j / 12), false, 18.1 + j * 0.08); px = P[0]; py = P[1]; pz = P[2]; }
     }
     for (let k = n79(12); k > 0; k--) { const P = at79(p), an = r79(0, TAU), Q = rim79(P[0], P[1], P[2], F, 0.5 * S, an, 0, _a79), vx = (Q[1] - P[1]) * F[2] - (Q[2] - P[2]) * F[1], vy = (Q[2] - P[2]) * F[0] - (Q[0] - P[0]) * F[2], vz = (Q[0] - P[0]) * F[1] - (Q[1] - P[1]) * F[0]; age79(pa79(Q[0], Q[1], Q[2], vx * 16, vy * 16, vz * 16, r79(0.15, 0.25), 0.03, 0.015, C.gustW, null, 0.9, 0, 1.5, 0, false, 0.06), P[3]); }
   },
@@ -300,7 +298,7 @@ const LOOK79 = {
       const L = 7 * S;
       tail79(x, y, z, F, L * 1.1, 0.3 * S, C.sea, 0.22 * A); tail79(x, y, z, F, L, 0.15 * S, C.drop, 0.6 * A); tail79(x, y, z, F, L * 0.9, 0.05 * S, C.white, A);
       sprite0(x, y, z, 0.55 * S, 0.5, 0.8, 1, 0.5 * A); sprite0(x, y, z, 0.26 * S, 1, 1, 1, A);
-      if (DT79 > 0 && D79 > 1) { const seg = hyp3(p.x - p.lx79, p.y - p.ly79, p.z - p.lz79), n = Math.min(8, Math.floor(seg / 1.3 + R79())); for (let k = 0; k < n; k++) { const P = at79(p), q = age79(pa79(P[0], P[1], P[2], 0, 0.2, 0, 0.42, 0.14 * S, 0.8 * S, C.foam, C.mist, 0.6, 0, 1, 2, false, 0), P[3]); if (q) q.n = F.slice(); } }
+      if (DT79 > 0 && D79 > 1) { const seg = hyp3(p.x - p.lx79, p.y - p.ly79, p.z - p.lz79), n = Math.min(6, Math.floor(seg / 1.5 + R79())); for (let k = 0; k < n; k++) { const P = at79(p); age79(pa79(P[0], P[1], P[2], r79(-0.6, 0.6), r79(0.1, 0.6), r79(-0.6, 0.6), 0.45, 0.18 * S, 0.72 * S, C.foam, C.mist, 0.36, 0, 1.3, sh79(7), true, 0), P[3]); } }
       for (let k = n79(10); k > 0; k--) { const P = at79(p); age79(pa79(P[0], P[1], P[2], r79(-1, 1), r79(0, 1.2), r79(-1, 1), r79(0.4, 0.7), 0.06, 0.03, C.foam, C.drop, 0.9, 9, 0.3, sh79(11), true, 0), P[3]); }
     } else if (p.drop78) {   /* Splash: each one a real droplet (drop79), a glint on it, a thread of spray behind */
       sprite0(x + CU[0] * 0.07 * S - CR[0] * 0.05 * S, y + CU[1] * 0.07 * S - CR[1] * 0.05 * S, z + CU[2] * 0.07 * S - CR[2] * 0.05 * S, 0.08 * S, 1, 1, 1, 0.9 * A);

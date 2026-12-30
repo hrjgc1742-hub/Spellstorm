@@ -43,13 +43,32 @@ function buildFX(far) {   /* the frame's effects: v79's bits and Light's rays fi
   finally { if (own) G.streaks = S; }
 }
 
-/* ---------- big ground rings (zone edges, warnings) are thin solid rings: same information, a fraction of the cost ---------- */
+/* ---------- big ground waves (zone edges, warnings): organic feathered terrain-hugging sh=15 strips (no rigid box hoops) ---------- */
 const RINGQ15 = [];
-/* big rings use a thin ring (its thickness would otherwise grow with the radius: a 20 m ring became a 1.6 m band) */
 mkInst15('ring16t', b => { const n = 48; for (let i = 0; i < n; i++) { const a = i / n * TAU; b.push().ry(-a).t(0, -0.008, 1).box(0.135, 0.016, 0.012, W15, { e: 1 }).pop(); } }, 256);
-SOLID15.push(function () {
-  const Q = RINGQ15;
-  for (let i = 0; i + 8 <= Q.length; i += 8) { const a = Q[i + 7]; if (a <= 0.01) continue; const k = Math.min(1, a * 1.6); instYaw15(Q[i + 3] > 4 ? 'ring16t' : 'ring', Q[i], Q[i + 1] + 0.05, Q[i + 2], Q[i + 3], 0, 0, 0, [Q[i + 4] * (0.5 + 0.5 * k), Q[i + 5] * (0.5 + 0.5 * k), Q[i + 6] * (0.5 + 0.5 * k)], 0.25 + 0.7 * k, 1, 0.35, 1); }
+function drainRingFX99() {
+  const Q = RINGQ15; if (!Q.length) return;
+  const f = FXA;
+  for (let i = 0; i + 8 <= Q.length; i += 8) {
+    const x = Q[i], y = Q[i + 1], z = Q[i + 2], R = Q[i + 3], r = Q[i + 4], g = Q[i + 5], b = Q[i + 6], a = Q[i + 7];
+    if (a <= 0.015 || R < 0.15) continue;
+    const N = R > 8 ? 20 : 14;
+    if (fxAn + N * 60 > f.length) break;
+    const q = Math.max(0.56, 1 - Math.min(0.38, 1.45 / Math.max(R, 1.2))), sd = 15.04 + 0.9 * (((Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1 + 1) % 1);
+    const aa = a * 0.56;
+    let m = fxAn;
+    for (let k = 0; k < N; k++) {
+      const a0 = k / N * TAU, a1 = (k + 1) / N * TAU, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      const x0i = x + c0 * R * q, z0i = z + s0 * R * q, x0o = x + c0 * R, z0o = z + s0 * R;
+      const x1o = x + c1 * R, z1o = z + s1 * R, x1i = x + c1 * R * q, z1i = z + s1 * R * q;
+      const y0i = Math.max(terrainH(x0i, z0i), -0.25) + 0.12, y0o = Math.max(terrainH(x0o, z0o), -0.25) + 0.12;
+      const y1o = Math.max(terrainH(x1o, z1o), -0.25) + 0.12, y1i = Math.max(terrainH(x1i, z1i), -0.25) + 0.12;
+      fxV(f, m, x0i, y0i, z0i, r, g, b, aa, c0 * q, s0 * q, sd); fxV(f, m + 10, x0o, y0o, z0o, r, g, b, aa, c0, s0, sd); fxV(f, m + 20, x1o, y1o, z1o, r, g, b, aa, c1, s1, sd);
+      fxV(f, m + 30, x0i, y0i, z0i, r, g, b, aa, c0 * q, s0 * q, sd); fxV(f, m + 40, x1o, y1o, z1o, r, g, b, aa, c1, s1, sd); fxV(f, m + 50, x1i, y1i, z1i, r, g, b, aa, c1 * q, s1 * q, sd);
+      m += 60;
+    }
+    fxAn = m;
+  }
   Q.length = 0;
-});
+}
 //# sourceURL=game/3-graphics/0360_v15_effect-budgets-and-see-through.js

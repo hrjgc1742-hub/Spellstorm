@@ -132,8 +132,9 @@ function beam(x0, y0, z0, x1, y1, z1, w, r, g, b, a, v0, v1, ab) {
   if (n + 60 > f.length) return;
   const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, mx = cam.x - (x0 + x1) * 0.5, my = cam.y - (y0 + y1) * 0.5, mz = cam.z - (z0 + z1) * 0.5;
   let sx = dy * mz - dz * my, sy = dz * mx - dx * mz, sz = dx * my - dy * mx; const l = hyp3(sx, sy, sz) || 1; sx *= w / l; sy *= w / l; sz *= w / l;
-  fxV(f, n, x0 - sx, y0 - sy, z0 - sz, r, g, b, a, -1, v0, 1); fxV(f, n + 10, x0 + sx, y0 + sy, z0 + sz, r, g, b, a, 1, v0, 1); fxV(f, n + 20, x1 + sx, y1 + sy, z1 + sz, r, g, b, a, 1, v1, 1);
-  fxV(f, n + 30, x0 - sx, y0 - sy, z0 - sz, r, g, b, a, -1, v0, 1); fxV(f, n + 40, x1 + sx, y1 + sy, z1 + sz, r, g, b, a, 1, v1, 1); fxV(f, n + 50, x1 - sx, y1 - sy, z1 - sz, r, g, b, a, -1, v1, 1);
+  const sd = 1.04 + 0.88 * (((Math.sin(x0 * 12.9898 + z0 * 78.233 + x1 * 37.719 + z1 * 19.31) * 43758.5453) % 1 + 1) % 1);
+  fxV(f, n, x0 - sx, y0 - sy, z0 - sz, r, g, b, a, -1, v0, sd); fxV(f, n + 10, x0 + sx, y0 + sy, z0 + sz, r, g, b, a, 1, v0, sd); fxV(f, n + 20, x1 + sx, y1 + sy, z1 + sz, r, g, b, a, 1, v1, sd);
+  fxV(f, n + 30, x0 - sx, y0 - sy, z0 - sz, r, g, b, a, -1, v0, sd); fxV(f, n + 40, x1 + sx, y1 + sy, z1 + sz, r, g, b, a, 1, v1, sd); fxV(f, n + 50, x1 - sx, y1 - sy, z1 - sz, r, g, b, a, -1, v1, sd);
   if (ab) fxBn = n + 60; else fxAn = n + 60;
 }
 function flatQuad(x, y, z, R, r, g, b, a, shape) {   /* ground shapes: rings (2), magic circles */
@@ -141,20 +142,21 @@ function flatQuad(x, y, z, R, r, g, b, a, shape) {   /* ground shapes: rings (2)
   if (s === 2 || s === 4 || s === 5 || s === 12 || s === 14 || s >= 15 || ((s === 0 || s === 3) && R > 2.5)) return;
   flatQuad0(x, y, z, R, r, g, b, a * (s === 0 ? 0.55 : 0.8), s);
 }
-function flatQuad0(x, y, z, R, r, g, b, a, shape) {   /* (map markers draw rings through this: fqKeep20) */
-  if (fxAn + 60 > FXA.length) return; a *= FXG;
-  const f = FXA, n = fxAn, s = shape === undefined ? 2 : shape;
-  if (s === 2 && R > 1.8 && typeof RINGQ15 !== 'undefined' && RINGQ15.length < 400) { RINGQ15.push(x, y, z, R, r, g, b, a); return; } /* big rings become thin solid rings (next frame) */
-  if ((s === 2 || s >= 15) && R > 1.5 && fxAn + 960 <= FXA.length) { /* a ring is drawn as a ring, not a full square (most of the square was invisible but still painted) */
-    let m = n; const N = 16;
-    for (let i = 0; i < N; i++) { const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), q = 0.52, Q = 1.0;
-      fxV(f, m, x + c0 * R * q, y, z + s0 * R * q, r, g, b, a, c0 * q, s0 * q, s); fxV(f, m + 10, x + c0 * R * Q, y, z + s0 * R * Q, r, g, b, a, c0 * Q, s0 * Q, s); fxV(f, m + 20, x + c1 * R * Q, y, z + s1 * R * Q, r, g, b, a, c1 * Q, s1 * Q, s);
-      fxV(f, m + 30, x + c0 * R * q, y, z + s0 * R * q, r, g, b, a, c0 * q, s0 * q, s); fxV(f, m + 40, x + c1 * R * Q, y, z + s1 * R * Q, r, g, b, a, c1 * Q, s1 * Q, s); fxV(f, m + 50, x + c1 * R * q, y, z + s1 * R * q, r, g, b, a, c1 * q, s1 * q, s); m += 60; }
+function flatQuad0(x, y, z, R, r, g, b, a, shape, ab) {   /* (map markers draw rings through this: fqKeep20; ab=true writes to alpha-blended FXB) */
+  const f = ab ? FXB : FXA; let n = ab ? fxBn : fxAn;
+  if (n + 60 > f.length) return; a *= FXG;
+  const s = shape === undefined ? 2 : shape;
+  if (!ab && s === 2 && R > 1.8 && typeof RINGQ15 !== 'undefined' && RINGQ15.length < 400) { RINGQ15.push(x, y, z, R, r, g, b, a); return; } /* big rings become organic feathered terrain waves */
+  if (!ab && (s === 2 || s >= 15) && R > 1.5 && n + 960 <= f.length) { /* organic feathered wave strip (no opaque box hoops) */
+    let m = n; const N = 16, ss = (s === 2 ? 15 : s) + 0.04 + 0.9 * (((Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1 + 1) % 1);
+    for (let i = 0; i < N; i++) { const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), q = 0.64, Q = 1.0;
+      fxV(f, m, x + c0 * R * q, y, z + s0 * R * q, r, g, b, a, c0 * q, s0 * q, ss); fxV(f, m + 10, x + c0 * R * Q, y, z + s0 * R * Q, r, g, b, a, c0 * Q, s0 * Q, ss); fxV(f, m + 20, x + c1 * R * Q, y, z + s1 * R * Q, r, g, b, a, c1 * Q, s1 * Q, ss);
+      fxV(f, m + 30, x + c0 * R * q, y, z + s0 * R * q, r, g, b, a, c0 * q, s0 * q, ss); fxV(f, m + 40, x + c1 * R * Q, y, z + s1 * R * Q, r, g, b, a, c1 * Q, s1 * Q, ss); fxV(f, m + 50, x + c1 * R * q, y, z + s1 * R * q, r, g, b, a, c1 * q, s1 * q, ss); m += 60; }
     fxAn = m; return;
   }
   fxV(f, n, x - R, y, z - R, r, g, b, a, -1, -1, s); fxV(f, n + 10, x + R, y, z - R, r, g, b, a, 1, -1, s); fxV(f, n + 20, x + R, y, z + R, r, g, b, a, 1, 1, s);
   fxV(f, n + 30, x - R, y, z - R, r, g, b, a, -1, -1, s); fxV(f, n + 40, x + R, y, z + R, r, g, b, a, 1, 1, s); fxV(f, n + 50, x - R, y, z + R, r, g, b, a, -1, 1, s);
-  fxAn = n + 60;
+  if (ab) fxBn = n + 60; else fxAn = n + 60;
 }
 function groundQuad(x, z, R, y, a) {
   if (fxBn + 60 > FXB.length) return;

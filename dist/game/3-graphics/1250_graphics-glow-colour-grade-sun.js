@@ -331,16 +331,16 @@ function buildFXBase(far) {
     const n = clamp(Math.ceil(shield94 / 20), 1, 10);
     for (let j = 0; j < n; j++) { const a = G.time * 2.3 + j / n * TAU + m.id, yy = m.pos.y + 0.55 + (j % 3) * 0.42 + Math.sin(G.time * 3 + j) * 0.1; sprite(m.pos.x + Math.cos(a) * 0.8, yy, m.pos.z + Math.sin(a) * 0.8, 0.1, 0.62, 0.92, 1, 0.9); }
   }
-  for (const r of G.ripples) { const k = r.t / r.life; sprite(r.x, r.y, r.z, r.s * (0.35 + k * 0.95), 0.55, 0.9, 1, (1 - k) * 0.95, false, 4); }
+  for (const r of G.ripples) { const k = r.t / r.life; flatQuad0(r.x, r.y + 0.06, r.z, r.s * (0.35 + k * 0.95), 0.58, 0.9, 1, (1 - k) * 0.65, 4.04 + ((r.x * 0.37 + r.z * 0.61) % 1 + 1) % 1 * 0.9); }
   for (const b of G.bolts) bolt18(b);   /* forked */
-  for (const s of G.streaks) { const a = 1 - s.t / s.life, w = (s.w || 0.55) * 0.6;   /* thinner rays */ beam(s.x0, s.y0, s.z0, s.x1, s.y1, s.z1, w * a + 0.05, s.col[0], s.col[1], s.col[2], 0.75 * a, 0, 0); beam(s.x0, s.y0, s.z0, s.x1, s.y1, s.z1, 0.08 * a, 1, 1, 1, a, 0, 0); }
+  for (const s of G.streaks) { const a = 1 - s.t / s.life, w = (s.w || 0.55) * 0.5;   /* feathered tapered flashes */ beam(s.x0, s.y0, s.z0, s.x1, s.y1, s.z1, w * a + 0.03, s.col[0], s.col[1], s.col[2], 0.58 * a, -1, 1); beam(s.x0, s.y0, s.z0, s.x1, s.y1, s.z1, 0.05 * a, 1, 0.98, 0.95, 0.65 * a, -1, 1); }
   for (const r of G.rings) ringWave18(r);   /* waves */
   buildFX2(far); buildFX4(far); buildFX5(far); buildFX62(far); fx97(far); buildFX8(far); buildFX9(far);
-  for (const g of G.geysers) { const k = g.t / g.life, h = 7.5 * (g.big ? 2.2 : 1) * Math.min(1, g.t * 9) * (1 - 0.35 * k), w = 1.3 * (g.big ? 2.2 : 1) * (1 - 0.7 * k), a = 1 - k * k; beam(g.x, g.y, g.z, g.x, g.y + h, g.z, w, 1, 0.36, 0.04, 0.75 * a, 0, 0); beam(g.x, g.y, g.z, g.x, g.y + h * 0.92, g.z, w * 0.42, 1, 0.68, 0.25, 0.65 * a, 0, 0); sprite(g.x, g.y + h, g.z, 2.4 * (1 - 0.4 * k), 1, 0.5, 0.12, 0.8 * a); sprite(g.x, g.y + 0.3, g.z, 3.2, 1, 0.45, 0.1, 0.6 * a); }
-  for (const e of G.erupts) { const k = clamp(e.t / 0.6, 0, 1); flatQuad(e.x, e.y + 0.08, e.z, 4.2 * k, 1, 0.35, 0.05, 0.22, 0); }
+  for (const g of G.geysers) { const k = g.t / g.life, h = 7.5 * (g.big ? 2.2 : 1) * Math.min(1, g.t * 9) * (1 - 0.35 * k), w = 1.3 * (g.big ? 2.2 : 1) * (1 - 0.7 * k), a = 1 - k * k; beam(g.x, g.y, g.z, g.x, g.y + h, g.z, w, 1, 0.36, 0.04, 0.72 * a, 0, 1); beam(g.x, g.y, g.z, g.x, g.y + h * 0.92, g.z, w * 0.42, 1, 0.68, 0.25, 0.62 * a, 0, 1); sprite0(g.x, g.y + h * 0.75, g.z, 2.2 * (1 - 0.3 * k), 1, 0.5, 0.12, 0.72 * a, false, 6.13); sprite(g.x, g.y + 0.3, g.z, 3.0, 1, 0.45, 0.1, 0.52 * a); }
+  for (const e of G.erupts) { const k = clamp(e.t / 0.6, 0, 1); flatQuad0(e.x, e.y + 0.08, e.z, 4.2 * k, 1, 0.35, 0.05, 0.28 * (1 - 0.35 * k), 3.04 + ((e.x * 0.29 + e.z * 0.53) % 1 + 1) % 1 * 0.9); }
   for (const Z of G.zones) {
     if (hyp(Z.x - cam.x, Z.z - cam.z) > far || !inFrust99(Z.x, Z.y + 0.5, Z.z, Z.R + 1)) continue; const f = 1 - Z.t / Z.life;
-    if (Z.k === 'lava') { flatQuad(Z.x, Z.y + 0.08, Z.z, Z.R, 1, 0.38, 0.06, 0.55 * Math.min(1, f * 3), 0); flatQuad(Z.x, Z.y + 0.09, Z.z, Z.R * 0.6, 1, 0.75, 0.25, 0.35 * Math.min(1, f * 3), 0); }
+    if (Z.k === 'lava') { const fa = Math.min(1, f * 3); flatQuad0(Z.x, Z.y + 0.08, Z.z, Z.R * 1.05, 1, 0.34, 0.05, 0.52 * fa, 3.17); flatQuad0(Z.x, Z.y + 0.09, Z.z, Z.R * 0.58, 1, 0.7, 0.18, 0.32 * fa, 3.63); if (FXR18() < 0.25) sprite0(Z.x + fxr83(-Z.R * 0.5, Z.R * 0.5), Z.y + 0.45, Z.z + fxr83(-Z.R * 0.5, Z.R * 0.5), fxr83(0.45, 0.95), 1, 0.48, 0.08, 0.48 * fa, true, 6.04 + FXR18() * 0.9); }
   }
   for (const L of G.loot) {   /* no beams of light over items — a thin rim on the item itself (drawLoot56) and a soft shadow under it */
     if (!L.alive || L.fall || L.kind === 'book' || L.kind === 'tome') continue;
@@ -349,23 +349,22 @@ function buildFXBase(far) {
   for (const u of WORLD.ups) {
     if (hyp(u.x - cam.x, u.z - cam.z) > far || !inFrustCol99(u.x, u.z, 4.5, u.y - 1, u.top + 1)) continue;
     const H = u.top - u.y;
-    fqKeep20(u.x, u.y + 0.2, u.z, 2.8, 0.45, 0.95, 1, 0.85, 2); fqKeep20(u.x, u.y + 0.2, u.z, 2.4, 0.45, 0.95, 1, 0.25, 0);
-    for (let i = 0; i < 6; i++) { const a = G.time * 1.5 + i / 6 * TAU; sprite(u.x + Math.cos(a) * 2.3, u.y + 0.5, u.z + Math.sin(a) * 2.3, 0.25, 0.6, 1, 1, 0.9); }
-    beam(u.x, u.y, u.z, u.x, u.top, u.z, 1.6, 0.45, 0.9, 1, 0.14, 0, 0.85); beam(u.x, u.y, u.z, u.x, u.top, u.z, 0.5, 0.7, 1, 1, 0.16, 0, 0.9);
-    for (let i = 0; i < 10; i++) { const f = (G.time * 0.35 + i / 10) % 1, a = f * 14 + i; sprite(u.x + Math.cos(a) * 1.6, u.y + f * H, u.z + Math.sin(a) * 1.6, 0.2, 0.7, 1, 1, 0.8 * (1 - f)); }
+    flatQuad0(u.x, u.y + 0.16, u.z, 2.6, 0.65, 0.95, 1, 0.22, 14.17);
+    for (let i = 0; i < 4; i++) { const f = (G.time * 0.38 + i / 4) % 1, a = f * 9.5 + i * 1.57, x0 = u.x + Math.cos(a) * 1.9, z0 = u.z + Math.sin(a) * 1.9, a1 = a + 1.1, x1 = u.x + Math.cos(a1) * 1.4, z1 = u.z + Math.sin(a1) * 1.4; ori18(x0, u.y + f * H, z0, x1, u.y + (f + 0.2) * H, z1, 0.42, 0.68, 0.94, 1, 0.26 * Math.sin(f * Math.PI), false, 18.04 + i * 0.23); }
+    for (let i = 0; i < 8; i++) { const f = (G.time * 0.35 + i / 8) % 1, a = f * 12 + i; sprite(u.x + Math.cos(a) * 1.5, u.y + f * H, u.z + Math.sin(a) * 1.5, 0.18, 0.72, 1, 1, 0.68 * (1 - f)); }
   }
   for (const F of WORLD.falls) {
     if (hyp(F.x - cam.x, F.z - cam.z) > far) continue;
     const w = F.w || 2.6, H = F.y - F.y1;
     if (!inFrustCol99(F.x, F.z, w * 2 + 2, F.y1 - 2, F.y + 2)) continue;
-    beam(F.x, F.y, F.z, F.x, F.y1, F.z, w, 0.72, 0.89, 1.0, 0.52, 0, 0.5, true);
-    beam(F.x, F.y, F.z, F.x, F.y1, F.z, w * 0.48, 0.92, 0.97, 1.0, 0.62, 0, 0.6);
+    ori18(F.x, F.y + 0.3, F.z, F.x, F.y1 - 0.2, F.z, w * 1.05, 0.74, 0.9, 1.0, 0.46, true, 18.17);
+    ori18(F.x, F.y + 0.2, F.z, F.x, F.y1, F.z, w * 0.56, 0.93, 0.98, 1.0, 0.52, false, 18.63);
     for (let s = 0; s < 4; s++) {
-      const f = (G.time * 0.9 + s * 0.25) % 1;
-      sprite(F.x + Math.sin(s * 2.1 + G.time) * w * 0.25, F.y - f * H, F.z + Math.cos(s * 1.9) * w * 0.2, 0.9 + f * 1.4, 0.9, 0.96, 1.0, 0.36 * (1 - f * 0.5), true, 3);
+      const f = (G.time * 0.85 + s * 0.25) % 1;
+      sprite(F.x + Math.sin(s * 2.1 + G.time) * w * 0.28, F.y - f * H, F.z + Math.cos(s * 1.9) * w * 0.22, 0.95 + f * 1.35, 0.9, 0.96, 1.0, 0.34 * (1 - f * 0.45), true, 7.04 + s * 0.23);
     }
-    sprite(F.x, F.y1 + 1.4, F.z, w * 1.65, 0.92, 0.96, 1.0, 0.36, true, 3);
-    sprite(F.x, F.y + 0.5, F.z, w * 0.95, 0.88, 0.95, 1.0, 0.3, true, 3);
+    sprite(F.x, F.y1 + 1.2, F.z, w * 1.8, 0.92, 0.96, 1.0, 0.38, true, 7.41);
+    sprite(F.x, F.y + 0.4, F.z, w * 1.0, 0.88, 0.95, 1.0, 0.32, true, 7.81);
   }
   /* biome ambient motes (blossom petals, autumn leaves, frost dust, ember sparks, twilight fireflies) */
   if (WORLD.hm && G.state !== 'boot' && !G.opts.rm) {
@@ -499,8 +498,48 @@ function roadGrid99() {
   }
   return mp;
 }
-function fxSoftBind99(u, on) {   /* bind non-attached resolved scene depth on unit 5 for soft particles (zero feedback loop) */
-  if (!u || !u.uSoftP) return;
+function initNoiseFX99() {
+  if (PP.noiseTex99 || typeof gl === 'undefined' || !gl) return PP.noiseTex99;
+  const N = 128, data = new Uint8Array(N * N * 4);
+  const ht = (ix, iy, p) => {
+    const x = ((ix % p) + p) % p, y = ((iy % p) + p) % p;
+    return ((Math.sin(x * 127.1 + y * 311.7 + p * 74.7) * 43758.5453) % 1 + 1) % 1;
+  };
+  const vt = (u, v, p) => {
+    const x = u * p, y = v * p, ix = Math.floor(x), iy = Math.floor(y);
+    let fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    const a = ht(ix, iy, p), b = ht(ix + 1, iy, p), c = ht(ix, iy + 1, p), d = ht(ix + 1, iy + 1, p);
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+  };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const u = x / N, v = y / N, o = (y * N + x) * 4;
+    const r = vt(u, v, 8) * 0.72 + vt(u, v, 16) * 0.28;
+    const g = vt(u, v, 16) * 0.58 + vt(u, v, 32) * 0.28 + vt(u, v, 64) * 0.14;
+    const w0 = Math.abs(vt(u + 0.17, v + 0.31, 16) * 2 - 1), w1 = Math.abs(vt(u + 0.43, v + 0.11, 32) * 2 - 1);
+    const b = clamp(1 - (w0 * 0.6 + w1 * 0.4) * 1.15, 0, 1);
+    const a = ht(x, y, N);
+    data[o] = Math.round(r * 255); data[o + 1] = Math.round(g * 255); data[o + 2] = Math.round(b * 255); data[o + 3] = Math.round(a * 255);
+  }
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  gl.bindTexture(gl.TEXTURE_2D, null);
+  return (PP.noiseTex99 = tex);
+}
+function fxSoftBind99(u, on) {   /* bind tileable FX noise on unit 6 + resolved scene depth on unit 5 for soft particles (zero feedback loop) */
+  if (!u) return;
+  if (u.uNoiseFX) {
+    const ntex = PP.noiseTex99 || initNoiseFX99();
+    gl.activeTexture(gl.TEXTURE6);
+    gl.bindTexture(gl.TEXTURE_2D, ntex || SHD.dummy);
+    gl.uniform1i(u.uNoiseFX, 6);
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  if (!u.uSoftP) return;
   const ok = !!(on && PP.softReady99 && PP.softTex99 && PP.w > 0 && PP.h > 0);
   if (u.uDepthFX) {
     gl.activeTexture(gl.TEXTURE5);
@@ -794,6 +833,7 @@ function renderBase() {
   }
   fxAn = 0; fxBn = 0; if (typeof SP99 !== 'undefined') { SP99.nA = 0; SP99.nB = 0; }
   buildFX(far); run83('draw.fx', far);
+  if (typeof drainRingFX99 === 'function') drainRingFX99();
   u = useProg(PR.fx); gl.uniformMatrix4fv(u.uVP, false, VPM); gl.uniform3f(u.uCam, cam.x, cam.y, cam.z); gl.uniform2f(u.uFog, near, far); gl.uniform1f(u.uTime, G.time % 1000); fxSoftBind99(u, true);
   if (!fxBufA) { fxBufA = gl.createBuffer(); fxBufB = gl.createBuffer(); }
   const x855 = !!G.dbg855; if (x855) gl.disable(gl.DEPTH_TEST);   /* (the character view, F7, draws through the bodies) */
@@ -1020,7 +1060,7 @@ function boot() {
   };
   gl.onContextRestored = () => {
     const e = document.getElementById('err'); if (e) e.classList.add('hidden');
-    PP.w = 0; PP.h = 0; SHD.size = 0; SHD.valid = false; PP.fails = 0; SHD.fails = 0; PP.softFbo99 = null; PP.softTex99 = null; PP.softOk99 = GL2; PP.softReady99 = false; PP.fxaaFbo99 = null; PP.fxaaTex99 = null; PP.fxaaDep99 = null; PP.fxaaOk99 = GL2; PP.fxaaW = 0; PP.fxaaH = 0;
+    PP.w = 0; PP.h = 0; SHD.size = 0; SHD.valid = false; PP.fails = 0; SHD.fails = 0; PP.softFbo99 = null; PP.softTex99 = null; PP.softOk99 = GL2; PP.softReady99 = false; PP.noiseTex99 = null; PP.fxaaFbo99 = null; PP.fxaaTex99 = null; PP.fxaaDep99 = null; PP.fxaaOk99 = GL2; PP.fxaaW = 0; PP.fxaaH = 0;
     if (gl.resetCache99) gl.resetCache99();
     if (typeof SP99 !== 'undefined') { SP99.prog = null; SP99.qbuf = null; SP99.bufA = null; SP99.bufB = null; SP99.vaoA = null; SP99.vaoB = null; }
     if (typeof IMP86 !== 'undefined') { IMP86.prog = null; IMP86.qbuf = null; IMP86.ibuf = null; IMP86.vao = null; IMP86.dirty = true; }

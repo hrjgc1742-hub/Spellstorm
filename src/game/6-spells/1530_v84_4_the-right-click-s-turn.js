@@ -1,7 +1,7 @@
 /* ===== 1530_v84_4_the-right-click-s-turn.js · 6 Spell Engine ===== */ 'use strict';
 /* ===== the right click: no mana, and its cooldown starts when it ends ===== */
 const RCD844 = { p6echo: 9, p6orbit: 6, p6frost: 30, overcharge: 9, regrowth: 10, p6dorb: 7, holyShield: 9 /* Radiance (was Holy Shield's 13) */, tailwind: 9, healingRain: 9 /* the rain lasts 12 s — up 57% of the time, under the 60% the right clicks keep to (was 8) */, stoneWall: 10 };
-const LK844 = { arcane: 1.16, fire: 1.25, frost: 1.18, storm: 1.20, nature: 1.32, shadow: 1.16, light: 1.11, wind: 1.11, water: 1.20, earth: 1.16 };   /* balanced tap mana scaling */
+const LK844 = { arcane: 1.16, fire: 1.25, frost: 1.18, storm: 1.20, nature: 1.16, shadow: 1.16, light: 1.11, wind: 1.11, water: 1.20, earth: 1.16 };   /* balanced tap mana scaling */
 for (const el in BOOK38) {
   const r = SP[BOOK38[el].r], l = SP[BOOK38[el].l];
   if (r && RCD844[BOOK38[el].r] > 0) { r.cost = 0; r.cd = RCD844[BOOK38[el].r] / (isP66(BOOK38[el].r) ? 1 : 0.8); }   /* (a classic right click recharges 20% faster — the Wand rule, castSlotRun: this is the real one) */

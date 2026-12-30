@@ -57,26 +57,24 @@ WJ88.draw = function (m, L) {
   beam(x0, y0, z0, ex, ey, ez, 0.08, 0.88, 0.98, 1, 0.9, 0, 1);
   if (ln > 0.5) {
     const Fb = fr79(ux, uy, uz);
-    ring79(x0 + ux * 0.2, y0 + uy * 0.2, z0 + uz * 0.2, Fb, 0.44, [0.72, 0.94, 1], 0.72, false, 14);
-    const segs = Math.min(20, Math.ceil(ln / 1.4));
+    const segs = Math.min(18, Math.ceil(ln / 1.5));
     for (let st = 0; st < 2; st++) {
       let px = 0, py = 0, pz = 0; const ph = st * Math.PI + T * 13;
       for (let i = 0; i <= segs; i++) {
-        const u = i / segs, s = u * ln, a = u * ln * 0.85 - ph, r = 0.18 + 0.14 * Math.sin(u * Math.PI);
+        const u = i / segs, s = u * ln, a = u * ln * 0.85 - ph, r = 0.16 + 0.18 * Math.sin(u * Math.PI);
         const qx = x0 + ux * s + (Fb[3] * Math.cos(a) + Fb[6] * Math.sin(a)) * r, qy = y0 + uy * s + (Fb[4] * Math.cos(a) + Fb[7] * Math.sin(a)) * r, qz = z0 + uz * s + (Fb[5] * Math.cos(a) + Fb[8] * Math.sin(a)) * r;
-        if (i) beam(px, py, pz, qx, qy, qz, 0.055, st ? 0.88 : 0.42, st ? 0.98 : 0.78, 1, 0.58 * (1 - 0.3 * u), 0, 1);
+        if (i) ori18(px, py, pz, qx, qy, qz, 0.095, st ? 0.88 : 0.42, st ? 0.98 : 0.78, 1, 0.48 * (1 - 0.25 * u), false, 18.08 + ((st * 0.41 + i * 0.11) % 0.88));
         px = qx; py = qy; pz = qz;
       }
     }
   }
-  const n = 10, ph = ((m.id | 0) * 0.137) % 1;
-  for (let i = 0; i < n; i++) { const u = (T * 2.6 + i / n + ph) % 1, s = u * ln; sprite0(x0 + ux * s, y0 + uy * s, z0 + uz * s, 0.44 + 0.12 * Math.sin(i * 2.1), 0.5, 0.8, 1, 0.5 * Math.min(1, u * 8) * (1 - u * u), true, 3); }
-  sprite(x0, y0, z0, 0.42, 0.55, 0.85, 1, 0.7); sprite(x0, y0, z0, 0.16, 0.95, 1, 1, 1);
+  const n = 9, ph = ((m.id | 0) * 0.137) % 1;
+  for (let i = 0; i < n; i++) { const u = (T * 2.6 + i / n + ph) % 1, s = u * ln, jx = Math.sin(T * 11 + i * 3.1) * 0.14 * u, jy = Math.cos(T * 9 + i * 2.3) * 0.14 * u; sprite0(x0 + ux * s + jx, y0 + uy * s + jy, z0 + uz * s - jx * 0.6, 0.42 + 0.36 * u, 0.72 + 0.2 * u, 0.9 + 0.06 * u, 1, 0.46 * Math.min(1, u * 7) * (1 - u * u), true, sh18(7, ph + i * 0.19)); }
+  sprite(x0, y0, z0, 0.42, 0.55, 0.85, 1, 0.68); sprite(x0, y0, z0, 0.16, 0.95, 1, 1, 0.95);
   for (let k = 0; k < 2; k++) if (g >= 1 && FXR18() < 0.85) { const s = fxr83(0.15, 1) * ln; part(x0 + ux * s, y0 + uy * s, z0 + uz * s, ux * 2 + fxr83(-0.8, 0.8), fxr83(-0.2, 0.8), uz * 2 + fxr83(-0.8, 0.8), fxr83(0.35, 0.6), 0.07, 0.03, 0.55, 0.8, 1, 0.9, 9, 0.2); }
-  if (g >= 1 && (L.hit || L.end)) {   /* splash crown rays & mist */
-    sprite0(ex, ey, ez, 1.65 + 0.2 * Math.sin(T * 13), 0.75, 0.9, 1, 0.52, true, 3);
-    for (let i = 0; i < 4; i++) { const a = T * 9 + i * (TAU / 4); ori18(ex, ey, ez, ex + Math.cos(a) * 1.1 - ux * 0.6, ey + 0.75 + Math.sin(a * 2) * 0.25, ez + Math.sin(a) * 1.1 - uz * 0.6, 0.14, 0.85, 0.97, 1, 0.72, false, 1); }
-    for (let k = 0; k < 3; k++) if (FXR18() < 0.8) part(ex, ey, ez, -ux * 2.5 + fxr83(-2.5, 2.5), fxr83(1, 3.5), -uz * 2.5 + fxr83(-2.5, 2.5), fxr83(0.3, 0.55), 0.09, 0.03, 0.8, 0.92, 1, 1, 9, 0.3);
+  if (g >= 1 && (L.hit || L.end)) {   /* frothy splash mist & droplets */
+    sprite0(ex, ey, ez, 1.55 + 0.2 * Math.sin(T * 11), 0.82, 0.94, 1, 0.48, true, sh18(7, (T * 0.4) % 0.9));
+    for (let k = 0; k < 4; k++) if (FXR18() < 0.85) part(ex, ey, ez, -ux * 2.5 + fxr83(-2.8, 2.8), fxr83(1.1, 3.6), -uz * 2.5 + fxr83(-2.8, 2.8), fxr83(0.3, 0.55), 0.11, 0.04, 0.82, 0.94, 1, 0.95, 9, 0.3);
   }
 };
 
@@ -282,7 +280,7 @@ FX66.wdrgE88 = (E) => {   /* it drips as it flies; its breath pours */
 };
 DRAW66.wdrgE88 = (E) => {   /* the light of the water in it; a stream from its jaws as it breathes */
   const D = E.D; sprite(E.x, E.y + 0.4, E.z, 3.2, 0.35, 0.7, 1, 0.22);
-  if (D.phase === 'breath' && D.bd88) { const M = wdrgMouth88(D), b = D.bd88, T = G.time; beam(M.x, M.y, M.z, M.x + b[0] * 9, M.y + b[1] * 9, M.z + b[2] * 9, 0.9, 0.4, 0.7, 1, 0.3, 0, 1, true); for (let i = 0; i < 3; i++) { const a = T * 7 + i * (TAU / 3), ox = Math.cos(a) * 0.45, oz = Math.sin(a) * 0.45; ori18(M.x, M.y, M.z, M.x + b[0] * 7.5 + ox, M.y + b[1] * 7.5 + ox * 0.4, M.z + b[2] * 7.5 + oz, 0.16, 0.85, 0.97, 1, 0.55, false, 1); } for (let i = 0; i < 9; i++) { const u = (T * 2.4 + i / 9) % 1, s = u * 10, w = 0.3 + s * Math.tan(WTR88.drg.breath.cone) * 0.8; sprite0(M.x + b[0] * s, M.y + b[1] * s, M.z + b[2] * s, w * 1.6, 0.55, 0.82, 1, 0.45 * (1 - u), true, 3); } sprite(M.x, M.y, M.z, 0.8, 0.6, 0.9, 1, 0.8); }
+  if (D.phase === 'breath' && D.bd88) { const M = wdrgMouth88(D), b = D.bd88, T = G.time; ori18(M.x, M.y, M.z, M.x + b[0] * 9, M.y + b[1] * 9, M.z + b[2] * 9, 1.25, 0.45, 0.76, 1, 0.36, true, 18.21); for (let i = 0; i < 9; i++) { const u = (T * 2.4 + i / 9) % 1, s = u * 10, w = 0.32 + s * Math.tan(WTR88.drg.breath.cone) * 0.82, j = Math.sin(T * 8 + i * 2.3) * 0.25 * u; sprite0(M.x + b[0] * s + j, M.y + b[1] * s + Math.cos(T * 7 + i) * 0.15 * u, M.z + b[2] * s - j * 0.6, w * 1.65, 0.68 + 0.2 * u, 0.88 + 0.08 * u, 1, 0.46 * (1 - u * 0.85), true, sh18(7, i * 0.17)); } sprite(M.x, M.y, M.z, 0.8, 0.6, 0.9, 1, 0.72); }
   else if (D.phase === 'inhale') { const M = wdrgMouth88(D); sprite(M.x, M.y, M.z, 0.5 + 0.6 * (1 - D.phT / WTR88.drg.breath.inhale), 0.55, 0.85, 1, 0.7); }
 };
 function drawWdrg88(m, u) {   /* (drawMonster): the Elder Dragon's body (drawDragon62), made of water */

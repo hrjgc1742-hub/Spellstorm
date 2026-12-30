@@ -98,7 +98,9 @@ function botUlt66(b) {
   const U = pathUlt66(b); if (!U) return false;
   if ((b.ult || 0) < ULT_MAX || b.ai.chg || Math.random() > 0.1) return true;
   const el = bookOf38(b);
-  if (U.cast === judge89) {   /* Light's Judgement: 3 s channel with 150 Aegis shield — keep only close threats clear */
+  if (U.cast === judge89) {   /* Light's Judgement: 3 s channel with 150 Aegis shield — wait for a living target within 110 m and keep close threats clear */
+    const jt = b.ai.target;
+    if (!jt || jt.state !== 'alive' || hyp(jt.pos.x - b.pos.x, jt.pos.z - b.pos.z) > 110) return true;
     if (eff(b) < 0.45 * (b.maxHp + b.shieldMax) || b.jd88 > G.time) return true;
     for (const q of G.mages) { if (q === b || q.state !== 'alive' || ally(q, b) || q.isMon) continue; if (hyp(q.pos.x - b.pos.x, q.pos.z - b.pos.z) < 9 && hasLOS(b.pos.x, b.pos.y + 1.6, b.pos.z, q.pos.x, q.pos.y + 1.3, q.pos.z)) return true; }
     castUlt(b, b.pos.x + Math.sin(b.yaw) * 5, b.pos.y + 1, b.pos.z + Math.cos(b.yaw) * 5); return true;

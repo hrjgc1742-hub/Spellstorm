@@ -1,7 +1,7 @@
 /* ===== 1800_v88_nature.js · 7 Elements ===== */ 'use strict';
 /* ===== Nature — the ultimate: the Fairy Ring ===== */
 /* (Druid Spirits: 10 s — 3 orbiting spirits: Regen +6% max HP/s, Attack spirit bolts, Defense -15% DR & projectile reflect) */
-const NAT88 = { fae: { life: 10, long: 10, regen: 0.06, refl: 1.5, R: 1.45, catchR: 1.7, atkCd: 1.35, atkDmg: 9, atkR: 28, enh: 1.25, dr: 0.15 } };
+const NAT88 = { fae: { life: 10, long: 10, regen: 0.06, refl: 1.5, R: 1.45, catchR: 1.7, atkCd: 1.35, atkDmg: 12, atkR: 28, enh: 1.25, dr: 0.15 } };
 const FAE88 = { atk: [1, 0.45, 0.45], heal: [0.55, 1, 0.5], guard: [1, 0.85, 0.35] };   /* red: Attack spirit; green: Regen spirit; gold: Defense spirit */
 Object.assign(WULT_EL, { fae88: ['nature'] });
 Object.assign(WULT_NAME, { fae88: 'Druid Spirit' });

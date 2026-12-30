@@ -5,10 +5,10 @@ const FR76 = { chill: 2 };
 const FKEY76 = { iceShard: 1, iceSpike87: 1, u66icefield: 1, snow949: 1, slip87: 1 };   /* hits that chill */
 const FRC76 = [0.66, 0.88, 1], FRW76 = [0.9, 0.96, 1];
 const ICE87 = {
-  ice: { R: 2.4, life: 5, max: 6, renew: 1.2, grip: 0.4 /* Rodzell's pick: was 0.15 */, tick: 0.5, dmg: 2, up: 0.6, down: 1.0 },
-  spk: { at: 0.35, R: 1.3, dmg: 8, toss: 6.5, flyP: 1 / 3, flyAt: 0.3, far: 12, spd: 34, fdmg: 9 },
-  cr: { n: [5, 5, 5], regen: [8, 8, 8], dr: 0.05, cd: 30, R: 1.4, h: 1.05, spin: 1.3 },   /* 5 snowflakes, 1 every 8 s, -5% DR, tap R instant restore (30 s CD) */
-  ult: { R: 12, hit: 30, life: 10, follow: 6, wave: 0.7, gather: 2.2, tick: 0.5, dmg: 2, tapCd: 5, tapDmg: 28, tapToss: 8, tapR: 2.4 }
+  ice: { R: 2.4, life: 4, max: 4, renew: 1.2, grip: 0.4 /* Rodzell's pick: was 0.15 */, tick: 0.5, dmg: 1.5, up: 0.6, down: 1.0 },
+  spk: { at: 0.35, R: 1.3, dmg: 5, toss: 6.5, flyP: 1 / 3, flyAt: 0.3, far: 12, spd: 34, fdmg: 6 },
+  cr: { n: [5, 5, 5], regen: [11, 11, 11], dr: 0.03, cd: 30, R: 1.4, h: 1.05, spin: 1.3 },   /* 5 snowflakes, 1 every 11 s, -3% DR, tap R instant restore (30 s CD) */
+  ult: { R: 12, hit: 30, life: 10, follow: 6, wave: 0.7, gather: 2.2, tick: 0.5, dmg: 2, tapCd: 5, tapDmg: 20, tapToss: 8, tapR: 2.4 }
 };
 Object.assign(WULT_EL, { slip87: ['frost'], iceSpike87: ['frost'] }); Object.assign(WULT_NAME, { slip87: 'Black Ice', iceSpike87: 'Ice Spike' });
 Object.assign(SP.iceShard, { name: 'Icicle', desc: 'Tap: hurl ice that slows foes by 20% for 2 s. Hold 0.5 s: giant block of ice that creates a slowing area' });
@@ -154,7 +154,7 @@ PK.spike87 = {   /* an ice spike flying (its look) */
 };
 
 /* ---------- the right click: the Snowflake Shield, a passive (v87-Frost Crystals) ---------- */
-Object.assign(SP, { p6frost: { el: 'frost', name: 'Snowflake Shield', cost: 0, cd: 30, range: 0, spd: 0, desc: 'Passive: 5 snowflakes (-5% damage taken), 1 regenerates every 8 s. Tap: instantly regenerate all 5 (30 s CD)' } });
+Object.assign(SP, { p6frost: { el: 'frost', name: 'Snowflake Shield', cost: 0, cd: 30, range: 999, spd: 0, desc: 'Passive: 5 snowflakes (-3% damage taken), 1 regenerates every 11 s. Tap: instantly regenerate all 5 (30 s CD)' } });
 SELF16.p6frost = 1;
 const PAS87 = {};   /* Snowflake Shield is now passive + active instant-regen tap! */
 function iceR87(m) { return m && m.load && m.load.combo === 'p6frost' ? (m.t67 && line67(m, 'r') ? slotT67(m, 'r')[1] : 1) : 0; }   /* (strictly Frost: Ice's Snowflake Shield) */

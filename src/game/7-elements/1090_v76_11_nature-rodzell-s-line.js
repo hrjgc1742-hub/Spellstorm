@@ -2,8 +2,8 @@
 /* ===== Nature (Grass) — reworked: Blossom, Leaf Blade, Tree Summon, instant-regen Seed, Druid Spirits ===== */
 const NAT76 = {
   stacks: 3, blossomDmg: 0.2, blossomHeal: 0.1, budDur: 8, fuse: 8,
-  treeHp: 50, treeMax: 3, treeCostFrac: 0.2, treeCapFrac: 0.2, treeRange: 26, treeAtkCd: 1.15, treeDmg: 7,
-  now: 0.35, per: 0, dur: 6, bloomT: 1, guard: 2.5
+  treeHp: 60, treeMax: 3, treeCostFrac: 0.2, treeCapFrac: 0.1, treeRange: 26, treeAtkCd: 1.15, treeDmg: 9,
+  now: 0.5, per: 0, dur: 6, bloomT: 1, guard: 2.5
 };
 const BUDC76 = [0.4, 0.78, 0.3], BUDT76 = [1, 0.62, 0.82];
 Object.assign(WULT_EL, { bud76: ['nature'], tree99: ['nature'] });
@@ -57,7 +57,7 @@ function treeCast99(m, ax, ay, az) {
 }
 function aiTree99(T, dt) {
   const o = T.owner;
-  if (!o || o.state !== 'alive') { T.state = 'dead'; if (o) treeSyncMana99(o); return; }
+  if (!o || o.state !== 'alive' || hyp(T.pos.x - o.pos.x, T.pos.z - o.pos.z) > 65) { T.state = 'dead'; if (o) treeSyncMana99(o); return; }
   const enh = faeOn88(o);
   if (enh && T.hp < T.maxHp) T.hp = Math.min(T.maxHp, T.hp + 2 * dt);
   if (T.t < 0.45) return;

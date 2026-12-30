@@ -3,11 +3,11 @@
 
 /* ---------- Fire Bolt's hold: distance-adaptive AOE flamethrower (near = wide cone & less mana; far = thin jet & more mana) ---------- */
 const FT87 = {
-  tick: 0.5, mana: 6, manaMin: 6, manaMax: 14, range: 30, nearD: 4, farD: 30, coneNear: 0.56, coneFar: 0.09, cone: 0.36,
+  tick: 0.5, mana: 6, manaMin: 6, manaMax: 12, range: 30, nearD: 4, farD: 30, coneNear: 0.56, coneFar: 0.09, cone: 0.36,
   k: 0.8, w: 0.3, most: 1, stop: 0, key: 'fireBolt', el: 'fire', scar: 'burn', hsfx: 'fireball', sfx: 'fireball',
   name: 'Flamethrower',
-  card: 'Hold 0.5 s: pours a continuous AOE flamethrower up to 30 m. Nearer targets get a wide sweeping cone for less mana (6 every ½ s); farther targets narrow it into a focused jet for more mana (up to 14 every ½ s).',
-  cost: '6 to 14 mana every ½ s depending on distance (less near, more far). Stops when you let go or run out of mana.'
+  card: 'Hold 0.5 s: pours a continuous AOE flamethrower up to 30 m. Nearer targets get a wide sweeping cone for less mana (6 every ½ s); farther targets narrow it into a focused jet for more mana (up to 12 every ½ s).',
+  cost: '6 to 12 mana every ½ s depending on distance (less near, more far). Stops when you let go or run out of mana.'
 };
 FT87.coneOf = (d) => lerp(FT87.coneNear, FT87.coneFar, clamp((d - FT87.nearD) / (FT87.farD - FT87.nearD), 0, 1));
 FT87.manaOf = (m, L) => +(lerp(FT87.manaMin, FT87.manaMax, L && L.ftU !== undefined ? L.ftU : 0.5)).toFixed(2);
@@ -73,18 +73,18 @@ FT87.draw = function (m, L) {
   let ax = -uz, az = ux; const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
   const cone = L.ftCone !== undefined ? L.ftCone : FT87.cone, uFar = L.ftU !== undefined ? L.ftU : 0.35;
   const tc = Math.tan(cone), n = Math.round(lerp(24, 34, uFar)), ph = ((m.id | 0) * 0.137) % 1;
-  const coreLen = ln * lerp(0.45, 0.92, uFar), coreW = lerp(0.18, 0.11, uFar);
-  beam(x0, y0, z0, x0 + ux * coreLen, y0 + uy * coreLen + 0.03, z0 + uz * coreLen, coreW, 1, 0.5, 0.1, lerp(0.36, 0.55, uFar), 0, 1);
-  beam(x0, y0, z0, x0 + ux * coreLen * 0.72, y0 + uy * coreLen * 0.72 + 0.02, z0 + uz * coreLen * 0.72, coreW * 0.42, 1, 0.88, 0.55, lerp(0.6, 0.88, uFar), 0, 1);
+  const coreLen = ln * lerp(0.32, 0.62, uFar), coreW = lerp(0.15, 0.09, uFar);
+  ori18(x0, y0, z0, x0 + ux * coreLen, y0 + uy * coreLen + 0.03, z0 + uz * coreLen, coreW * 1.15, 1, 0.56, 0.14, lerp(0.28, 0.42, uFar), false, 18.23 + ph);
   for (let i = 0; i < n; i++) {
     const u = (T * lerp(1.9, 2.8, uFar) + i / n + ph) % 1, s = u * ln;
     const w = lerp(0.18, 0.12, uFar) + s * tc * 0.88, fade = Math.min(1, u / 0.07) * (1 - u * u);
-    const curl = lerp(0.34, 0.16, uFar), lift = lerp(0.55, 0.18, uFar);
+    const curl = lerp(0.36, 0.18, uFar), lift = lerp(0.62, 0.2, uFar);
     const cx = Math.sin(T * 7 + i * 2.39) * w * curl, cy = Math.cos(T * 6 + i * 1.7) * w * curl * 0.7 + lift * u * u;
     const px = x0 + ux * s + ax * cx, py = y0 + uy * s + cy, pz = z0 + uz * s + az * cx;
     const c = u < 0.2 ? FT87C.hot : u < 0.55 ? FT87C.fl : FT87C.red;
-    sprite0(px, py, pz, w * lerp(1.75, 1.45, uFar), c[0], c[1], c[2], 0.42 * (1 - 0.3 * u) * fade, true);
-    if (i % 2 === 0) sprite(px, py + 0.04 * w, pz, w * 1.2, c[0], c[1] * 0.86, c[2], 0.32 * fade, false, sh18(6, i * 0.37 + ph));
+    if (i % 4 === 3) sprite0(px, py + 0.12 * w, pz, w * lerp(1.5, 1.25, uFar), 0.18, 0.12, 0.1, 0.24 * fade, true, sh18(7, i * 0.29 + ph));
+    else sprite0(px, py + 0.04 * w, pz, w * lerp(1.55, 1.32, uFar), c[0], c[1], c[2], 0.46 * (1 - 0.26 * u) * fade, true, sh18(6, i * 0.37 + ph));
+    if (i % 2 === 0) sprite(px, py + 0.05 * w, pz, w * 1.18, c[0], c[1] * 0.86, c[2], 0.3 * fade, false, sh18(6, i * 0.53 + ph));
   }
   sprite(x0, y0, z0, 0.45, 1, 0.52, 0.12, 0.65); sprite(x0, y0, z0, 0.16, 1, 0.9, 0.62, 0.95);
   if (g >= 1 && FXR18() < 0.6) { const s = fxr83(0.3, 1) * ln; part(x0 + ux * s, y0 + uy * s, z0 + uz * s, ux * lerp(4, 7, uFar) + fxr83(-1.5, 1.5), fxr83(0.4, 2.2), uz * lerp(4, 7, uFar) + fxr83(-1.5, 1.5), fxr83(0.3, 0.55), 0.06, 0.02, 1, 0.75, 0.3, 1, -2, 0.8); }

@@ -65,22 +65,20 @@ FX66.qsand88 = (E, dt) => {
     else part(x, gy + 0.05, z, fxr83(-0.4, 0.4), fxr83(0.6, 1.6), fxr83(-0.4, 0.4), fxr83(0.5, 0.9), 0.12, 0.05, c[0], c[1], c[2], 0.9, 5, 0.4);
   }
 };
-function sandQuad88(x, z, R, y, col, a) {   /* (groundQuad — coloured) a soft patch lying on the ground */
+function sandQuad88(x, z, R, y, col, a, shp) {   /* (groundQuad — coloured, noise-eroded) a soft swirling patch lying on the ground */
   if (fxBn + 60 > FXB.length) return;
-  const h = (px, pz) => Math.max(groundAt(px, pz, y + 2), WATER_FLOOR) + 0.07, f = FXB, n = fxBn, y00 = h(x - R, z - R), y10 = h(x + R, z - R), y11 = h(x + R, z + R), y01 = h(x - R, z + R), r = col[0], g = col[1], b = col[2];
-  fxV(f, n, x - R, y00, z - R, r, g, b, a, -1, -1, 3); fxV(f, n + 10, x + R, y10, z - R, r, g, b, a, 1, -1, 3); fxV(f, n + 20, x + R, y11, z + R, r, g, b, a, 1, 1, 3);
-  fxV(f, n + 30, x - R, y00, z - R, r, g, b, a, -1, -1, 3); fxV(f, n + 40, x + R, y11, z + R, r, g, b, a, 1, 1, 3); fxV(f, n + 50, x - R, y01, z + R, r, g, b, a, -1, 1, 3);
+  const h = (px, pz) => Math.max(groundAt(px, pz, y + 2), WATER_FLOOR) + 0.07, f = FXB, n = fxBn, y00 = h(x - R, z - R), y10 = h(x + R, z - R), y11 = h(x + R, z + R), y01 = h(x - R, z + R), r = col[0], g = col[1], b = col[2], s = shp || 3.17;
+  fxV(f, n, x - R, y00, z - R, r, g, b, a, -1, -1, s); fxV(f, n + 10, x + R, y10, z - R, r, g, b, a, 1, -1, s); fxV(f, n + 20, x + R, y11, z + R, r, g, b, a, 1, 1, s);
+  fxV(f, n + 30, x - R, y00, z - R, r, g, b, a, -1, -1, s); fxV(f, n + 40, x + R, y11, z + R, r, g, b, a, 1, 1, s); fxV(f, n + 50, x - R, y01, z + R, r, g, b, a, -1, 1, s);
   fxBn = n + 60;
 }
-DRAW66.qsand88 = (E) => {   /* soft patches of sand and terrain pillars bursting up from the target area */
+DRAW66.qsand88 = (E) => {   /* continuous swirling sandbed (noise-eroded layers, zero polka-dot circles) + terrain pillars */
   earthRiseDraw94(E); const f = clamp(Math.min(E.t * 2.5, (E.life - E.t) * 1.5), 0, 1); if (f <= 0) return;
-  const N = Math.round(E.R * 2.4);
-  for (let j = 0; j < N; j++) {
-    const h1 = rainHash88(j, 3, E.sd), h2 = rainHash88(j, 5, E.sd), r = E.R * 0.82 * Math.sqrt(h2), w = (E.caved ? 0.35 * (1 - r / E.R) : 0.08) + 0.06, a = h1 * TAU + E.t * w;
-    const x = E.x + Math.cos(a) * r, z = E.z + Math.sin(a) * r, c = h1 < 0.5 ? SAND88 : mixc(SAND88, SANDD88, 0.6);
-    sandQuad88(x, z, (1.6 + 1.6 * rainHash88(j, 9, E.sd)) * Math.min(1, 0.5 + E.R / 18), E.y, c, 0.64 * f);
-  }
-  if (E.caved) { const k = clamp((E.t - ERT88.sink.at) / 0.4, 0, 1); sandQuad88(E.x, E.z, 3.4 * k, E.y, SANDD88, 0.7 * f); sandQuad88(E.x, E.z, 2.3 * k, E.y, HOLE88, 0.92 * f); }
+  const sd0 = (E.sd % 0.85) + 0.04;
+  sandQuad88(E.x, E.z, E.R * 1.08, E.y, mixc(SAND88, SANDD88, 0.45), 0.72 * f, 3 + sd0);
+  sandQuad88(E.x + Math.cos(E.t * 0.45) * E.R * 0.14, E.z + Math.sin(E.t * 0.45) * E.R * 0.14, E.R * 0.88, E.y, SAND88, 0.56 * f, 14 + ((sd0 + 0.37) % 0.9));
+  sandQuad88(E.x, E.z, E.R * 0.72, E.y, SANDD88, 0.42 * f, 14 + ((sd0 + 0.61) % 0.9));
+  if (E.caved) { const k = clamp((E.t - ERT88.sink.at) / 0.4, 0, 1); sandQuad88(E.x, E.z, 3.8 * k, E.y, SANDD88, 0.76 * f, 3 + ((sd0 + 0.19) % 0.9)); sandQuad88(E.x, E.z, 2.5 * k, E.y, HOLE88, 0.92 * f, 3 + ((sd0 + 0.53) % 0.9)); }
 };
 
 /* ---------- held fast ---------- */

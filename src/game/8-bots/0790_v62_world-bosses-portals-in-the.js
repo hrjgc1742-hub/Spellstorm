@@ -986,33 +986,37 @@ function buildFX62(far) {
     const openK = P.down ? closeK : clamp((u - 0.8) / 0.2, 0, 1);
     const sealR = (3.2 + 5.6 * formK + 3.8 * gatherK + 1.8 * openK) * (P.down ? 0.45 + 0.55 * closeK : 1);
     const pulse = 0.5 + 0.5 * Math.sin(T * (2.2 + 4.5 * gatherK + 4 * openK) + P.sd);
-    /* 1) grounded dark scorch/rift pool + glowing rune rings */
-    fill62(P.x, P.gy, P.z, sealR * 0.92, [0.05, 0.02, 0.09], (0.14 + 0.24 * formK + 0.16 * gatherK + 0.16 * openK) * closeK);
-    ring62(P.x, P.gy, P.z, sealR, cg, (0.28 + 0.35 * formK + 0.25 * openK) * (0.75 + 0.25 * pulse) * closeK);
-    if (formK > 0.25) ring62(P.x, P.gy, P.z, sealR * 0.58, c, (0.2 + 0.45 * gatherK + 0.25 * openK) * closeK);
-    /* rotating arcane arc segments etched across the ritual area */
+    /* 1) grounded organic dark rift pool + feathered swirling energy waves */
+    flatQuad0(P.x, P.gy + 0.08, P.z, sealR * 1.05, 0.05, 0.02, 0.09, (0.42 + 0.28 * formK + 0.14 * gatherK + 0.14 * openK) * closeK, 3.17 + (P.sd % 0.8), true);
+    flatQuad0(P.x, P.gy + 0.1, P.z, sealR * 1.06, cg[0], cg[1], cg[2], (0.24 + 0.28 * formK + 0.2 * openK) * (0.75 + 0.25 * pulse) * closeK, 15.13 + (P.sd % 0.8));
+    if (formK > 0.25) flatQuad0(P.x, P.gy + 0.12, P.z, sealR * 0.64, c[0], c[1], c[2], (0.22 + 0.34 * gatherK + 0.2 * openK) * closeK, 14.37 + (P.sd % 0.5));
+    /* drifting wispy ground arcs etched around the ritual area */
     const nSeg = gatherK > 0 ? 4 : 3;
     for (let i = 0; i < nSeg; i++) {
-      const a0 = T * (0.35 + 0.9 * gatherK + 0.8 * openK) + i * (TAU / nSeg) + P.sd;
-      const a1 = a0 + 0.65 + 0.45 * formK, rA = sealR * 0.78;
-      beam(P.x + Math.cos(a0) * rA, P.gy + 0.14, P.z + Math.sin(a0) * rA, P.x + Math.cos(a1) * rA, P.gy + 0.14, P.z + Math.sin(a1) * rA, 0.14 + 0.14 * gatherK, c[0], c[1], c[2], (0.24 + 0.45 * formK + 0.2 * openK) * closeK, 0, 1);
+      const a0 = T * (0.35 + 0.85 * gatherK + 0.75 * openK) + i * (TAU / nSeg) + P.sd;
+      const a1 = a0 + 0.55 + 0.3 * formK, a2 = a1 + 0.55 + 0.3 * formK, rA = sealR * 0.78;
+      ori18(P.x + Math.cos(a0) * rA, P.gy + 0.22, P.z + Math.sin(a0) * rA, P.x + Math.cos(a1) * rA * 0.9, P.gy + 0.34, P.z + Math.sin(a1) * rA * 0.9, 0.36 + 0.22 * gatherK, c[0], c[1], c[2], (0.2 + 0.35 * formK + 0.16 * openK) * closeK, false, 18.1 + i * 0.23);
+      if (gatherK > 0.15) ori18(P.x + Math.cos(a1) * rA * 0.9, P.gy + 0.34, P.z + Math.sin(a1) * rA * 0.9, P.x + Math.cos(a2) * rA * 0.76, P.gy + 0.52, P.z + Math.sin(a2) * rA * 0.76, 0.28 + 0.16 * openK, cg[0], cg[1], cg[2], (0.18 + 0.28 * gatherK) * closeK, false, 18.4 + i * 0.19);
     }
     /* periodic ground tremor shockwave rings as the rift charges */
     if (!P.down && near18(P.x, P.z, 220) && T >= (P.ringT || 0) && G.rings.length < 20) {
       P.ringT = T + (openK > 0.1 ? 1.1 : gatherK > 0.1 ? 1.85 : 3.1);
       G.rings.push({ x: P.x, y: P.gy + 0.1, z: P.z, R: sealR * 1.45, t: 0, life: openK > 0.1 ? 0.75 : 1.05, col: openK > 0.1 ? c : cg, shock99: true, dbl99: openK > 0.25, hy99: 0.14, far99: 220 });
     }
-    /* 2) Stage 2+: spiraling ground-to-seam converging tendrils + ambient rising embers/sparks */
+    /* 2) Stage 2+: curling smoky ground-to-seam tendrils + ambient rising embers/sparks */
     const seamK = Math.max(openK, clamp((gatherK - 0.22) / 0.78, 0, 1) * 0.22);
     const riftH = (4.2 * gatherK + 12.6 * openK) * (P.down ? closeK : 1);
     if ((gatherK > 0 || openK > 0) && closeK > 0.08) {
-      const nT = openK > 0.2 ? 5 : 3, wT = (0.1 + 0.18 * gatherK + 0.16 * openK) * closeK;
+      const nT = openK > 0.2 ? 5 : 3, wT = (0.28 + 0.26 * gatherK + 0.24 * openK) * closeK;
       for (let i = 0; i < nT; i++) {
-        const ba = i / nT * TAU + T * (0.9 + 1.4 * gatherK) + P.sd;
-        const r0 = sealR * 0.85, r1 = sealR * 0.36, mY = P.gy + Math.max(1.2, riftH * 0.32), tY = P.gy + Math.max(2.2, riftH * 0.56);
-        const a1 = ba + 0.75, a2 = ba + 1.45;
-        beam(P.x + Math.cos(ba) * r0, P.gy + 0.18, P.z + Math.sin(ba) * r0, P.x + Math.cos(a1) * r1, mY, P.z + Math.sin(a1) * r1, wT, cg[0], cg[1], cg[2], (0.28 + 0.36 * gatherK) * closeK, 0, 1);
-        beam(P.x + Math.cos(a1) * r1, mY, P.z + Math.sin(a1) * r1, P.x + Math.cos(a2) * 0.45, tY, P.z + Math.sin(a2) * 0.45, wT * 0.78, c[0], c[1], c[2], (0.34 + 0.42 * openK) * closeK, 0, 1);
+        const ba = i / nT * TAU + T * (0.85 + 1.3 * gatherK) + P.sd;
+        let px = P.x + Math.cos(ba) * sealR * 0.85, py = P.gy + 0.2, pz = P.z + Math.sin(ba) * sealR * 0.85;
+        for (let st = 1; st <= 4; st++) {
+          const fu = st / 4, rr = sealR * (0.85 - 0.78 * fu * fu), an = ba + fu * 1.9 + 0.2 * Math.sin(T * 3 + i + st);
+          const qx = P.x + Math.cos(an) * rr, qy = P.gy + 0.2 + fu * Math.max(2.2, riftH * 0.56), qz = P.z + Math.sin(an) * rr;
+          ori18(px, py, pz, qx, qy, qz, wT * (1 - 0.35 * fu), st & 1 ? cg[0] : c[0], st & 1 ? cg[1] : c[1], st & 1 ? cg[2] : c[2], (0.24 + 0.32 * gatherK) * (1 - 0.25 * fu) * closeK, false, 18.04 + ((i * 0.17 + st * 0.23) % 0.9));
+          px = qx; py = qy; pz = qz;
+        }
       }
     }
     if (near18(P.x, P.z, 190) && closeK > 0.1 && FXR18() < 0.24 + 0.34 * gatherK + 0.32 * openK) {

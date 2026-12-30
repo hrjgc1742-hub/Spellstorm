@@ -1,15 +1,14 @@
 /* ===== 1750_v87_ice.js · 7 Elements ===== */ 'use strict';
 /* ===== Ice, its looks ===== */
 const ICE87C = { cry: [0.7, 0.88, 1], chg: [0.55, 0.78, 1], fl: [0.6, 0.84, 1], white: [0.92, 0.97, 1] };
-/* a giant block of ice: chunky faceted translucent-look glacial cube with bright frost core */
+/* a giant glacial crystal cluster: jagged asymmetric faceted ice prisms with bright frost heart (no boxy cube) */
 mk79('cryst949', b => {
-  const cTop = [0.9, 0.97, 1.0], cSide = [0.62, 0.84, 0.99], cDeep = [0.38, 0.66, 0.94], cCore = [0.95, 0.99, 1.0];
-  b.box(0.68, 0.68, 0.72, cSide, { e: 0.32 });
-  b.push().ry(0.18).rx(0.12).box(0.56, 0.56, 0.58, cCore, { e: 0.55 }).pop();
-  b.push().t(0, 0.36, 0).box(0.54, 0.12, 0.56, cTop, { e: 0.45 }).pop();
-  b.push().t(0, -0.36, 0).box(0.54, 0.12, 0.56, cDeep, { e: 0.22 }).pop();
-  b.push().t(0.36, 0.04, 0.02).box(0.1, 0.5, 0.52, cTop, { e: 0.36 }).pop();
-  b.push().t(-0.36, -0.04, -0.02).box(0.1, 0.5, 0.52, cDeep, { e: 0.24 }).pop();
+  const cTop = [0.92, 0.98, 1.0], cSide = [0.58, 0.82, 0.99], cDeep = [0.34, 0.64, 0.94], cCore = [0.96, 0.99, 1.0];
+  b.push().rx(0.06).ry(0.25).crystal(6, 0.34, 0.96, cCore, { e: 0.48 }).pop();
+  b.push().t(0.18, -0.08, 0.14).rz(-0.34).rx(0.18).crystal(5, 0.2, 0.64, cTop, { e: 0.42 }).pop();
+  b.push().t(-0.2, -0.1, -0.08).rz(0.38).rx(-0.22).crystal(5, 0.22, 0.68, cSide, { e: 0.34 }).pop();
+  b.push().t(0.04, -0.14, -0.22).rx(-0.42).ry(0.5).crystal(5, 0.18, 0.56, cDeep, { e: 0.28 }).pop();
+  b.push().t(-0.08, -0.22, 0.2).rx(0.46).ry(-0.3).crystal(5, 0.16, 0.48, cTop, { e: 0.36 }).pop();
 });
 /* a snowflake of ice: six arms with two pairs of twigs each round a six-sided heart — flat, in the x-y plane, facing +z */
 mk79('flake949', b => {
@@ -56,10 +55,12 @@ SOLID15.push(far => {
     }
   }
 });
-PK.icicle.draw = function (p, x, y, z, a) {   /* round the flying crystal: a cold glow and a short breath of frost, a glint now and then */
+PK.icicle.draw = function (p, x, y, z, a) {   /* round the flying crystal: a cold glow, misty frost wake & glint */
   const l = hyp3(p.vx, p.vy, p.vz) || 1, ux = p.vx / l, uy = p.vy / l, uz = p.vz / l, k = cryS949(p.c87) / 2.2;
-  beam(x, y, z, x - ux * 1.6 * k, y - uy * 1.6 * k, z - uz * 1.6 * k, 0.22 * k, 0.6, 0.84, 1, 0.3 * a, 0, 1); sprite(x, y, z, 1.1 * k, 0.45, 0.74, 1, 0.26 * a);
-  if (FXR18() < 0.5) sprite(x + fxr83(-0.25, 0.25) * k, y + fxr83(-0.25, 0.25) * k, z + fxr83(-0.25, 0.25) * k, 0.26, 1, 1, 1, 0.8 * a, false, 5);
+  ori18(x, y, z, x - ux * 1.9 * k, y - uy * 1.9 * k, z - uz * 1.9 * k, 0.32 * k, 0.64, 0.88, 1, 0.34 * a, false, 18.2);
+  sprite0(x - ux * 0.5 * k, y - uy * 0.5 * k, z - uz * 0.5 * k, 0.68 * k, 0.78, 0.92, 1, 0.28 * a, true, sh18(7, p.t * 0.5));
+  sprite(x, y, z, 1.05 * k, 0.45, 0.74, 1, 0.24 * a);
+  if (FXR18() < 0.5) sprite(x + fxr83(-0.25, 0.25) * k, y + fxr83(-0.25, 0.25) * k, z + fxr83(-0.25, 0.25) * k, 0.26, 1, 1, 1, 0.75 * a, false, 5);
 };
 PK.icicle.solid = function (p) { instDir15('cryst949', p.x, p.y, p.z, cryS949(p.c87), p.vx, p.vy, p.vz, G.time * 2 + p.t * 3, ICE87C.cry, 0.45); };   /* the charged Icicle: the giant crystal, point first */
 PK.spike87.solid = function (p) { instDir15('icicle79', p.x, p.y, p.z, 0.75, p.vx, p.vy, p.vz, p.t * 8, ICE87C.cry, 0.4); };   /* a flying spike: an icicle (a long diamond) */
@@ -112,7 +113,7 @@ DRAW66.ice87 = (E) => {
   if (!(f > 0)) return;
   iceQuad87(E, E.x, E.y, E.z, R * 1.05, 0.3, 0.5, 0.78, 0.58 * f, sh18(16, E.sd), false, 'h0');   /* (dark glassy ice, uneven) */
   const ox = Math.cos(E.sd * 13) * R * 0.28, oz = Math.sin(E.sd * 13) * R * 0.28;
-  iceQuad87(E, E.x + ox, E.y, E.z + oz, R * 0.55, 0.55, 0.75, 0.95, 0.3 * f, 0, true, 'h1');   /* (its sheen) */
+  iceQuad87(E, E.x + ox, E.y, E.z + oz, R * 0.62, 0.58, 0.78, 0.96, 0.24 * f, sh18(16, (E.sd + 0.41) % 0.95), true, 'h1');   /* (uneven crystalline sheen, no round circle) */
   for (let i = 0; i < 2; i++) {   /* a glint or two, now and then */
     const tw = Math.sin(G.time * 1.9 + E.sd * 40 + i * 2.6); if (tw < 0.75) continue;
     const a = E.sd * 20 + i * 2.4, r = R * (0.3 + 0.35 * i), x = E.x + Math.cos(a) * r, z = E.z + Math.sin(a) * r;

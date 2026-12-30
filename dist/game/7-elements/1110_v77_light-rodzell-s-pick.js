@@ -28,13 +28,14 @@ SOLID15.push(far => {
     const y = q.pos.y + 1.05, R = BUB76.R + 0.12, full = n >= FRAC98.max, fade = Math.min(1, fracLeft98(q) / 0.6);
     for (let i = 0; i < n; i++) { const a = G.time * 2.2 + i / FRAC98.max * TAU; instYaw15('shard', q.pos.x + Math.cos(a) * R, y + 0.25 * Math.sin(G.time * 1.7 + i * 1.3), q.pos.z + Math.sin(a) * R, 0.3 * (0.6 + 0.4 * fade), a, 0, 0, full ? HOLY77 : GOLD77, 1); }
   }
-  /* Spotlight: a shaft of light from the sky (and a soft pool of light at their feet, drawn with the glows) */
+  /* Spotlight: soft volumetric feathered sunbeams from above (drawn via draw.fx below instead of rigid 12-sided cylinders) */
+});
+hook83('draw.fx', far => {
   for (const q of G.mages) {
     if (!lit77(q) || hyp(q.pos.x - cam.x, q.pos.z - cam.z) > far) continue;
-    const k = Math.max(0.05, Math.min(1, (G.time - (q.spotT077 || 0)) * 4, (q.spot77 - G.time) * 2)), gy = q.isMon ? q.pos.y : groundAt(q.pos.x, q.pos.z, q.pos.y + 1), top = q.pos.y + (q.isMon ? q.hitY * 2 + 0.5 : 2.35);
-    qYPR15(G.time * 0.4, 0, 0, Q15); transInst15('pillar', q.pos.x, top, q.pos.z, 1, Q15, 0.85, 0.7, 0.32, 0.7, 0.7 * k, 45, 0.7 * k, true);   /* (from over the head up: the foe stays in plain sight) */
-    transInst15('pillar', q.pos.x, top, q.pos.z, 1, Q15, 0.9, 0.86, 0.6, 0.9, 0.28 * k, 45, 0.28 * k, false);
-    /* (no ring at the feet — Rodzell's rule, no ground rings: a soft pool of light there, spotPool9414 in) */
+    const k = Math.max(0.05, Math.min(1, (G.time - (q.spotT077 || 0)) * 4, (q.spot77 - G.time) * 2)), top = q.pos.y + (q.isMon ? q.hitY * 2 + 0.5 : 2.35);
+    ori18(q.pos.x, top + 40, q.pos.z, q.pos.x, top - 0.5, q.pos.z, 2.2, 1, 0.9, 0.52, 0.32 * k, false, 18.17);
+    ori18(q.pos.x, top + 34, q.pos.z, q.pos.x, top - 0.2, q.pos.z, 0.95, 1, 0.96, 0.78, 0.38 * k, false, 18.59);
   }
 });
 /* seen through walls: a gold mark over a lit foe's head (the name plates' pass, which ignores walls) ... */

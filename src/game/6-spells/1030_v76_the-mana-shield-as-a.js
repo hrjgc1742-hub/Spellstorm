@@ -4,11 +4,11 @@ const BUB76 = { back: 15, form: 0.5, gone: 0.45, R: 1.12, far: 75, cap: 64 };   
 const VS_BUB76 = `
 attribute vec3 aPos;attribute vec4 iPos;attribute vec4 iPar;attribute vec4 iHit;attribute vec4 iCol;
 uniform mat4 uVP;
-varying vec3 vN;varying vec3 vW;varying vec4 vPar;varying vec4 vHit;varying vec4 vCol;
-void main(){vN=aPos;vec3 p=iPos.xyz+aPos*iPos.w;vW=p;vPar=iPar;vHit=iHit;vCol=iCol;gl_Position=uVP*vec4(p,1.0);}`;
+varying vec3 vN;varying vec3 vW;varying vec4 vPar;varying vec4 vHit;varying vec4 vCol;varying float vRad;
+void main(){vN=aPos;vec3 p=iPos.xyz+aPos*iPos.w;vW=p;vPar=iPar;vHit=iHit;vCol=iCol;vRad=iPos.w;gl_Position=uVP*vec4(p,1.0);}`;
 const FS_BUB76 = FSP + `
 uniform vec3 uCam;
-varying vec3 vN;varying vec3 vW;varying vec4 vPar;varying vec4 vHit;varying vec4 vCol;
+varying vec3 vN;varying vec3 vW;varying vec4 vPar;varying vec4 vHit;varying vec4 vCol;varying float vRad;
 vec3 h3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5453);}
 float h1(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
 vec2 cells(vec3 p){vec3 i=floor(p);vec3 f=fract(p);float d1=8.0;float d2=8.0;vec3 c1=i;
@@ -26,9 +26,12 @@ float rip=age<1.0?exp(-(dr1*dr1))*exp(-age*4.0)+exp(-ang*ang*24.0)*exp(-age*9.0)
 float ab=vCol.a;float lit=age<1.2?ab*exp(-ang*ang*14.0)*exp(-age*5.5):0.0;float wav=age<1.6?ab*exp(-(dr2*dr2))*exp(-age*2.4):0.0;float soak=age<1.2?ab*0.22*exp(-age*3.5):0.0;
 rip*=1.0-0.75*ab;
 float rim=vis<0.999?(1.0-smoothstep(0.0,0.08,vis-c.y))*0.8:0.0;
-float own=step(1.5,seed);float base=(0.012+0.15*fr)*(1.0-0.55*own)+0.1*fl;
+float own=step(1.5,seed);
+float wisp=0.72+0.28*sin(N.x*7.3+N.z*6.1+sd*19.0)*cos(N.y*5.7-N.x*4.3+sd*11.0)+0.16*sin(N.z*13.0+N.y*11.0-sd*7.0);
+float gFade=vRad>2.5?smoothstep(-0.72,-0.12,N.y):1.0;
+float base=(0.01+0.15*fr*wisp)*(1.0-0.55*own)+0.1*fl;
 float ex=lit*0.9+wav*0.55+soak;
-float a=clamp(base+cr*0.5+rip*0.45+rim+ex,0.0,0.9)*(1.0-smoothstep(55.0,75.0,length(uCam-vW)));
+float a=clamp(base+cr*0.5+rip*0.45+rim+ex,0.0,0.9)*gFade*(1.0-smoothstep(55.0,75.0,length(uCam-vW)));
 vec3 hc=vCol.rgb;
 vec3 col=vec3(0.62,0.86,1.0)*base+vec3(0.88,0.96,1.0)*(cr*0.5+rim)+vec3(0.75,0.9,1.0)*rip*0.45+mix(hc,vec3(1.0),0.55)*lit*0.9+hc*(wav*0.55+soak);
 gl_FragColor=vec4(col*(a/max(0.001,base+cr*0.5+rip*0.45+rim+ex)),a);}`;
