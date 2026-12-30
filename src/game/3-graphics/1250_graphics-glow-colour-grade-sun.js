@@ -393,17 +393,19 @@ function buildFXBase(far) {
         ori18(bx + s[0] * 30 + sway, gy + 1.5 + s[1] * 32, bz + s[2] * 30, bx + sway, gy - 0.5, bz, 3.6 + h1 * 1.8, sc[0], sc[1], sc[2], rayBase * df * pulse, false, 18 + h1 * 0.8);
       }
     }
-    /* wind-stream gust ribbons skimming low across meadows & ridges (slot synchronized with phase: zero mid-flight teleports) */
-    if (typeof ori18 === 'function' && G.wind) {
+    /* wind-stream gust ribbons skimming low across clear meadows (hidden during rainstorms/previews so drops read cleanly) */
+    const nearStorm99 = (typeof SKY882 !== 'undefined' && SKY882.near > 0.05) || (G.p66 && G.p66.some(e => (e.k === 'tstorm88' || e.k === 'wrain88') && hyp(e.x - cam.x, e.z - cam.z) < (e.R || 20) + 55)) || (G.zones && G.zones.some(z => z.k === 'wrain88' && hyp(z.x - cam.x, z.z - cam.z) < (z.R || 20) + 55));
+    if (typeof ori18 === 'function' && G.wind && !(typeof wxOver48 === 'function' && wxOver48() > 0.35) && !nearStorm99) {
       const wx = G.wind.x || 1, wz = G.wind.z || 0, wl = hyp(wx, wz) || 1, ux = wx / wl, uz = wz / wl;
-      for (let i = 0; i < 7; i++) {
-        const raw = G.time * (0.45 + (i % 3) * 0.12) + i * 0.37, slot = Math.floor(raw), ph = raw - slot;
-        const fade = Math.sin(ph * Math.PI); if (fade < 0.08) continue;
-        const ox = cam.x + Math.sin(i * 5.3 + slot * 1.9) * 26 + ux * (ph - 0.5) * 26;
-        const oz = cam.z + Math.cos(i * 4.1 + slot * 2.3) * 26 + uz * (ph - 0.5) * 26;
-        const oy = Math.max(terrainH(ox, oz), 0.2) + 1.1 + (i % 3) * 0.85 + Math.sin(G.time * 2.4 + i) * 0.35;
-        if (!inFrust99(ox, oy, oz, 6)) continue;
-        ori18(ox - ux * 3.6, oy - 0.15, oz - uz * 3.6, ox + ux * 3.6, oy + 0.15, oz + uz * 3.6, 0.24, 0.92, 0.97, 1.0, 0.18 * fade, true, 18 + (i * 0.13));
+      for (let i = 0; i < 4; i++) {
+        const raw = G.time * (0.45 + (i % 2) * 0.14) + i * 0.41, slot = Math.floor(raw), ph = raw - slot;
+        const fade = Math.sin(ph * Math.PI); if (fade < 0.1) continue;
+        const ox = cam.x + Math.sin(i * 5.3 + slot * 1.9) * 26 + ux * (ph - 0.5) * 22;
+        const oz = cam.z + Math.cos(i * 4.1 + slot * 2.3) * 26 + uz * (ph - 0.5) * 22;
+        if (hyp(ox - cam.x, oz - cam.z) < 10) continue;
+        const oy = Math.max(terrainH(ox, oz), 0.2) + 1.2 + (i % 3) * 0.85 + Math.sin(G.time * 2.4 + i) * 0.35;
+        if (!inFrust99(ox, oy, oz, 4)) continue;
+        ori18(ox - ux * 1.8, oy - 0.08, oz - uz * 1.8, ox + ux * 1.8, oy + 0.08, oz + uz * 1.8, 0.16, 0.9, 0.96, 1.0, 0.085 * fade, true, 18.04 + (i * 0.19));
       }
     }
     /* NEW: elemental charge/ultimate helix aura around casting mages */
@@ -834,12 +836,15 @@ function renderBase() {
   fxAn = 0; fxBn = 0; if (typeof SP99 !== 'undefined') { SP99.nA = 0; SP99.nB = 0; }
   buildFX(far); run83('draw.fx', far);
   if (typeof drainRingFX99 === 'function') drainRingFX99();
-  u = useProg(PR.fx); gl.uniformMatrix4fv(u.uVP, false, VPM); gl.uniform3f(u.uCam, cam.x, cam.y, cam.z); gl.uniform2f(u.uFog, near, far); gl.uniform1f(u.uTime, G.time % 1000); fxSoftBind99(u, true);
+  u = useProg(PR.fx); gl.uniformMatrix4fv(u.uVP, false, VPM); gl.uniform3f(u.uCam, cam.x, cam.y, cam.z); gl.uniform2f(u.uFog, near, far); gl.uniform1f(u.uTime, G.time % 1000); if (u.uFxA) gl.uniform1f(u.uFxA, 1); fxSoftBind99(u, true);
   if (!fxBufA) { fxBufA = gl.createBuffer(); fxBufB = gl.createBuffer(); }
   const x855 = !!G.dbg855; if (x855) gl.disable(gl.DEPTH_TEST);   /* (the character view, F7, draws through the bodies) */
   if (fxBn) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindBuffer(gl.ARRAY_BUFFER, fxBufB); gl.bufferData(gl.ARRAY_BUFFER, FXB.subarray(0, fxBn), gl.DYNAMIC_DRAW); fxPtr(); gl.drawArrays(gl.TRIANGLES, 0, fxBn / 10); }
   if (typeof drawSp99 === 'function') drawSp99(near, far, true);
-  if (fxAn) { gl.blendFunc(gl.ONE, gl.ONE); gl.bindBuffer(gl.ARRAY_BUFFER, fxBufA); gl.bufferData(gl.ARRAY_BUFFER, FXA.subarray(0, fxAn), gl.DYNAMIC_DRAW); fxPtr(); gl.drawArrays(gl.TRIANGLES, 0, fxAn / 10); }
+  if (fxAn) {
+    if (curProg !== PR.fx) { u = useProg(PR.fx); gl.uniformMatrix4fv(u.uVP, false, VPM); gl.uniform3f(u.uCam, cam.x, cam.y, cam.z); gl.uniform2f(u.uFog, near, far); gl.uniform1f(u.uTime, G.time % 1000); if (u.uFxA) gl.uniform1f(u.uFxA, 1); fxSoftBind99(u, true); }
+    gl.blendFunc(gl.ONE, gl.ONE); gl.bindBuffer(gl.ARRAY_BUFFER, fxBufA); gl.bufferData(gl.ARRAY_BUFFER, FXA.subarray(0, fxAn), gl.DYNAMIC_DRAW); fxPtr(); gl.drawArrays(gl.TRIANGLES, 0, fxAn / 10);
+  }
   if (typeof drawSp99 === 'function') drawSp99(near, far, false);
   if (x855) gl.enable(gl.DEPTH_TEST);
   gl.depthMask(true); gl.disable(gl.BLEND);

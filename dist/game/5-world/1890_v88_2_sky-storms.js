@@ -66,7 +66,12 @@ function rainFall882(Z, f, o) {
     if (hyp(x - cx, z - cz) > (q ? RR * (q === 1 ? 0.7 : 0.45) : RR) || hyp(x - Z.x, z - Z.z) > Z.R) continue;
     const key = i * 100003 + j * 3 + q; let gy = Z.gy.get(key); if (gy === undefined) { if (Z.gy.size > 4000) Z.gy.clear(); gy = Math.max(groundAt(x, z, top), -0.05); Z.gy.set(key, gy); }
     const ph = (T / fall + h1 * 7.3) % 1, y = top - ph * (top - gy) * 1.08;
-    if (y > gy + 0.05) { const L = 1.15 + 0.55 * h1; beam(x + (top - y) * wx, y, z + (top - y) * wz, x + (top - y) * wx - wx * L, y + L, z + (top - y) * wz - wz * L, o.w || 0.03, c[0], c[1], c[2], o.a || 0.6, 0, 1, true); }
+    if (y > gy + 0.05) {
+      const rx = x + (top - y) * wx, rz = z + (top - y) * wz;
+      const cdx = rx - cam.x, cdy = y - cam.y, cdz = rz - cam.z;
+      if (cdx * cdx + cdy * cdy + cdz * cdz < 16) continue;   /* (no giant drops slicing right across the lens) */
+      const L = 1.15 + 0.55 * h1; beam(rx, y, rz, rx - wx * L, y + L, rz - wz * L, o.w || 0.03, c[0], c[1], c[2], o.a || 0.6, 0, 1, true);
+    }
     else { const s = (gy + 0.05 - y) / ((top - gy) * 0.08), sx = x + (top - gy) * wx, sz = z + (top - gy) * wz; sprite0(sx, gy + 0.06 + 0.12 * s, sz, 0.2 + 0.4 * s, 0.85, 0.92, 1, 0.7 * (1 - s), true, 3); }   /* (a splash where it lands) */
   }
 }

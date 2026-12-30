@@ -6,7 +6,7 @@ const TS88 = { R: 12, R2: 18, dur: 10, aim: 0.75, rnd: 0.5, hit: 4, hit2: 5, hit
   zFirst: 1.2, zEvery: 3, zEvery3: 2.0, zRetry: 0.5, zStrike: 3.5, zStay: 1, zR: 4, zHit: 10.5 };
 const SPR88 = { n: 3, nC: 3, gap: 0.09, spd: 75, life: 0.95, dmg: 8, r: 0.35, fan: 0.016 };   /* (75 m/s: you see them fly — 71 m) */
 const SKY76 = [0.86, 0.9, 1];   /* (a strike's light) */
-const ZEUS88 = [1, 0.96, 0.62], RAIN882T = { wx: 0.22, wz: 0.1, c: [0.7, 0.76, 0.88] };   /* (its rain: wind-driven, greyer than Water's) */
+const ZEUS88 = [1, 0.96, 0.62], RAIN882T = { wx: 0.04, wz: 0.02, c: [0.74, 0.8, 0.92], w: 0.026, a: 0.42 };   /* (its rain: near-vertical gentle fall, soft blue-grey) */
 const NOCHG88 = { overcharge: 1 };   /* a right click that doesn't charge (holdCastCore, botWantsCharge) */
 Object.assign(WULT_EL, { tspear88: ['storm'], zeus88: ['storm'] }); Object.assign(WULT_NAME, { tspear88: 'Thunder Spear', zeus88: 'Zeus Bolt' });
 SP.overcharge.name = 'Energize'; SP.overcharge.desc = 'For 6 s: +50% mana regen and +10% movement speed (15 s CD)';
@@ -109,7 +109,7 @@ function boltHit76(E, S) {   /* a bolt lands: everyone in 2.4 m */
   if (see66(S.x, S.z, 200)) {
     skyBolt882(S.x, S.y, S.z, E.y + SKY882.altT, 0.95, 0.24, E);   /* (out of the cloud up top) */
     G.rings.push({ x: S.x, y: S.y, z: S.z, t: 0, life: 0.34, R: TS88.hitR * 1.4, col: SKY76, shock99: true, far99: 200 });
-    for (let i = 0; i < 2; i++) { const a = S.sd * TAU + i * Math.PI + fxr83(-0.5, 0.5), rr = fxr83(1.5, 2.8); G.bolts.push({ pts: [S.x, S.y + 0.2, S.z, S.x + Math.cos(a) * rr, S.y + 0.08, S.z + Math.sin(a) * rr], t: 0, life: 0.14, seed: Math.floor(FXR18() * 1e5), w: 0.4 }); }
+    for (let i = 0; i < 2; i++) { const a = S.sd * TAU + i * Math.PI + fxr83(-0.5, 0.5), rr = fxr83(0.9, 1.6), ex = S.x + Math.cos(a) * rr, ez = S.z + Math.sin(a) * rr, mx = S.x + Math.cos(a) * rr * 0.5 + fxr83(-0.2, 0.2), mz = S.z + Math.sin(a) * rr * 0.5 + fxr83(-0.2, 0.2); G.bolts.push({ pts: [S.x, S.y + 0.16, S.z, mx, groundAt(mx, mz, S.y + 2) + 0.22, mz, ex, groundAt(ex, ez, S.y + 2) + 0.06, ez], t: 0, life: 0.12, seed: Math.floor(FXR18() * 1e5), w: 0.52 }); }
     flash(S.x, S.y + 2, S.z, 10, SKY76, 1.8); burst(S.x, S.y + 0.3, S.z, SKY76, 12, 6, 0.35, 0.18, -6);
     if (FXR18() < 0.45) sfx(FXR18() < 0.5 ? 'lightning' : 'spark', S);
   }
@@ -142,7 +142,7 @@ function zeus88(E) {
   if (see66(x, z, 240)) {
     for (let i = 0; i < 3; i++) skyBolt882(x, y + 0.05, z, E.y + SKY882.altT, i ? 1.1 : 2.4, 0.32, E);   /* (three out of the cloud at once) */
     G.rings.push({ x, y, z, t: 0, life: 0.52, R: 6.2, col: ZEUS88, shock99: true, dbl99: true, far99: 240 });
-    for (let i = 0; i < 4; i++) { const a = FXR18() * TAU, rr = fxr83(2.4, 4.4); G.bolts.push({ pts: [x, y + 0.35, z, x + Math.cos(a) * rr, y + 0.1, z + Math.sin(a) * rr], t: 0, life: 0.22, seed: Math.floor(FXR18() * 1e5), w: 0.72 }); }
+    for (let i = 0; i < 4; i++) { const a = FXR18() * TAU, rr = fxr83(1.4, 2.6), ex = x + Math.cos(a) * rr, ez = z + Math.sin(a) * rr, mx = x + Math.cos(a) * rr * 0.5 + fxr83(-0.25, 0.25), mz = z + Math.sin(a) * rr * 0.5 + fxr83(-0.25, 0.25); G.bolts.push({ pts: [x, y + 0.24, z, mx, groundAt(mx, mz, y + 2) + 0.26, mz, ex, groundAt(ex, ez, y + 2) + 0.08, ez], t: 0, life: 0.18, seed: Math.floor(FXR18() * 1e5), w: 0.68 }); }
     flash(x, y + 3, z, 22, ZEUS88, 3); burst(x, y + 0.4, z, ZEUS88, 26, 9, 0.45, 0.22, -6, 'storm');
     G.shake = Math.max(G.shake, clamp(1 - hyp(x - cam.x, z - cam.z) / 70, 0, 1) * 0.35); sfx('lightning', { x, y, z }); 
   }
@@ -155,7 +155,7 @@ FX66.zeus88 = (Z) => {
     if (see66(Z.x, Z.z, 240)) {
       flash(Z.x, Z.y + 2, Z.z, 26, ZEUS88, 3.4);
       G.rings.push({ x: Z.x, y: Z.y, z: Z.z, t: 0, life: 0.62, R: TS88.zR * 2.15, col: ZEUS88, shock99: true, dbl99: true, far99: 240 });
-      for (let i = 0; i < 8; i++) { const a = Z.sd * 19 + i / 8 * TAU, r1 = fxr83(3.8, 7.2); G.streaks.push({ x0: Z.x, y0: Z.y + 0.5, z0: Z.z, x1: Z.x + Math.cos(a) * r1, y1: Z.y + fxr83(1.5, 5.2), z1: Z.z + Math.sin(a) * r1, t: 0, life: 0.28, col: ZEUS88, w: 0.34 }); }
+      for (let i = 0; i < 8; i++) { const a = Z.sd * 19 + i / 8 * TAU, r1 = fxr83(1.8, 3.6); G.streaks.push({ x0: Z.x, y0: Z.y + 0.5, z0: Z.z, x1: Z.x + Math.cos(a) * r1, y1: Z.y + fxr83(1.2, 3.4), z1: Z.z + Math.sin(a) * r1, t: 0, life: 0.24, col: ZEUS88, w: 0.3 }); }
       if (onIsle89() && Z.y > -0.3) scar48(Z.x, Z.z, TS88.zR * 0.9, 'shock', 18);
       burst(Z.x, Z.y + 0.5, Z.z, ZEUS88, 40, 12, 0.55, 0.3, -6, 'storm'); burst(Z.x, Z.y + 0.3, Z.z, STORM_COL, 24, 7, 0.4, 0.2, -4);
       chunks18(Z.x, Z.y + 0.2, Z.z, 1.2, 8, 'rock', C18.dust, C18.dustEnd, 0, 0.3);
@@ -169,16 +169,14 @@ FX66.zeus88 = (Z) => {
 DRAW66.tstorm88 = (E) => {
   if (!see66(E.x, E.z, 220)) return;
   const f = Math.min(1, E.t * 2, Math.max(0, E.dur - E.t) * 1.5);
-  for (const S of E.sk) {   /* where a bolt will land: a crackle on the ground (no ring) */
+  for (const S of E.sk) {   /* where a bolt will land: a soft ground shimmer and rising sparks (no stray floating sticks) */
     const w = clamp(1 - (S.at - E.t) / TS88.warn, 0, 1);
-    sprite(S.x, S.y + 0.25, S.z, 0.8 + 1.1 * w, 1, 0.95, 0.65, 0.3 + 0.45 * w);
-    if (FXR18() < 0.5) { const a = fxr83(0, TAU), r = fxr83(0.4, 1.3); G.bolts.push({ pts: [S.x, S.y + 0.15, S.z, S.x + Math.cos(a) * r, S.y + fxr83(0.05, 0.5), S.z + Math.sin(a) * r], t: 0, life: 0.07, seed: Math.floor(FXR18() * 1e5), w: 0.3 }); }
+    sprite(S.x, S.y + 0.22, S.z, 0.7 + 1.0 * w, 1, 0.95, 0.65, 0.32 + 0.42 * w);
+    if (!G.paused && FXR18() < 0.35) part(S.x + fxr83(-0.35, 0.35), S.y + 0.12, S.z + fxr83(-0.35, 0.35), fxr83(-0.6, 0.6), fxr83(0.8, 2.2), fxr83(-0.6, 0.6), 0.18, 0.06, 0.02, 0.85, 0.93, 1, 0.9, 0, 1);
   }
-  if (!G.paused && f > 0.1 && FXR18() < 0.65) {   /* subtle storm perimeter ozone arcs/mist so 12/18 m boundary reads horizontally */
+  if (!G.paused && f > 0.1 && FXR18() < 0.38) {   /* soft storm perimeter mist & occasional faint ozone flicker */
     const a = fxr83(0, TAU), px = E.x + Math.cos(a) * E.R * 0.96, pz = E.z + Math.sin(a) * E.R * 0.96, py = groundAt(px, pz, E.y + 3);
-    const b = a + 0.22, qx = E.x + Math.cos(b) * E.R * 0.96, qz = E.z + Math.sin(b) * E.R * 0.96;
-    G.bolts.push({ pts: [px, py + 0.25, pz, (px + qx) * 0.5, py + fxr83(0.35, 1.1), (pz + qz) * 0.5, qx, groundAt(qx, qz, E.y + 3) + 0.2, qz], t: 0, life: 0.12, seed: Math.floor(FXR18() * 1e5), w: 0.24 });
-    vp18(px, py + 0.25, pz, -Math.sin(a) * 1.6, fxr83(0.4, 1.0), Math.cos(a) * 1.6, 0.65, 0.35, 0.85, C18.mist, C18.mistEnd, 0.22 * f, -0.3, 1.0, 7, true, 0, PF_CURL);
+    vp18(px, py + 0.25, pz, -Math.sin(a) * 1.4, fxr83(0.35, 0.9), Math.cos(a) * 1.4, 0.7, 0.42, 0.95, C18.mist, C18.mistEnd, 0.22 * f, -0.25, 1.0, 7, true, 0, PF_CURL);
   }
   rainFall882(E, f, RAIN882T); rainShafts882(E, f, E.y + SKY882.altT, [0.3, 0.32, 0.38]);   /* (the rain out of its cloud) */
 };

@@ -134,11 +134,12 @@ const VFX18 = {
       if (FXR18() < 0.08 * q) { const g = terrainH(x, z); if (y - g < 3.5 && y > g) G.bolts.push({ pts: [x, y, z, x + fr18(-1, 1), g, z + fr18(-1, 1)], t: 0, life: 0.1, seed: FXR18() * 99, w: 0.35 }); }   /* (flying low, it arcs to the ground) */
         },
         hit(x, y, z, R, n) {
-      for (let i = 0; i < 4; i++) { const [dx, dy, dz] = out18(fr18(1.4, 2.8) * R); G.bolts.push({ pts: [x, y, z, x + dx * 0.5 + fr18(-0.3, 0.3), y + dy * 0.3, z + dz * 0.5, x + dx, y + dy * 0.6, z + dz], t: 0, life: 0.18, seed: FXR18() * 99, w: 0.5 }); }
+      const rA = Math.min(1.6, R);
+      for (let i = 0; i < 4; i++) { const [dx, dy, dz] = out18(fr18(0.8, 1.5) * rA), ex = x + dx, ez = z + dz; G.bolts.push({ pts: [x, y, z, x + dx * 0.5 + fr18(-0.2, 0.2), Math.max(groundAt(x + dx * 0.5, z + dz * 0.5, y + 2) + 0.12, y + dy * 0.25), z + dz * 0.5, ex, Math.max(groundAt(ex, ez, y + 2) + 0.08, y + dy * 0.45), ez], t: 0, life: 0.15, seed: FXR18() * 99, w: 0.58 }); }
       for (let i = 0; i < n; i++) { const [vx, vy, vz] = out18(fr18(4, 10) * R); vp18(x, y, z, vx, vy + 2, vz, fr18(0.5, 0.9), 0.05, 0.02, C18.spark, C18.sparkEnd, 1, 12, 0.4, null, false, 0.03, PF_GND); }
       for (let i = 0; i < 3; i++) vp18(x + fr18(-0.6, 0.6) * R, y + fr18(-0.3, 0.6) * R, z + fr18(-0.6, 0.6) * R, 0, 0, 0, fr18(0.12, 0.25), 0.7 * R, 0.1, C18.spark, null, 1, 0, 0, 5, false);
       vp18(x, y, z, 0, 0.4, 0, 0.7, 0.45 * R, 1.45 * R, [0.7, 0.76, 1], [0.55, 0.62, 0.88], 0.22, -0.3, 1, 7, true);   /* (an ozone haze) */
-      { const sd9 = FXR18(); fxs15(0.18, (e, k) => { sprite0(x, y, z, (0.75 + 0.65 * k) * R, 1, 0.98, 0.72, 0.88 * (1 - k), false, sh18(5, sd9)); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + sd9 * 6, r0 = 0.2 * R, r1 = (0.7 + 1.15 * k) * R; ori18(x + Math.cos(a) * r0, y, z + Math.sin(a) * r0, x + Math.cos(a) * r1, y + Math.sin(a * 3) * 0.25 * R, z + Math.sin(a) * r1, 0.032 * R, 0.78, 0.92, 1, 0.9 * (1 - k), false, 1); } }, { x, z }); }   /* sharp brief ion flash needles */
+      { const sd9 = FXR18(); fxs15(0.16, (e, k) => { sprite0(x, y, z, (0.7 + 0.55 * k) * rA, 1, 0.98, 0.72, 0.85 * (1 - k), false, sh18(5, sd9)); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + sd9 * 6, r0 = 0.18 * rA, r1 = (0.55 + 0.85 * k) * rA; ori18(x + Math.cos(a) * r0, y, z + Math.sin(a) * r0, x + Math.cos(a) * r1, y + Math.sin(a * 3) * 0.2 * rA, z + Math.sin(a) * r1, 0.034 * rA, 0.78, 0.92, 1, 0.85 * (1 - k), false, 1); } }, { x, z }); }   /* sharp brief ion flash needles */
       scorch18(x, y, z, 0.6 * R);
         },
         kick(x, y, z, ux, uz, a) { vp18(x, y, z, ux * 3 + fr18(-2, 2), fr18(2, 5), uz * 3 + fr18(-2, 2), 0.4, 0.05, 0.02, C18.spark, C18.sparkEnd, a, 12, 0.5, null, false, 0.03, PF_GND); },

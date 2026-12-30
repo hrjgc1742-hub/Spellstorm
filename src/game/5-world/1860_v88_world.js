@@ -252,7 +252,10 @@ hook83('draw.world', () => {
       const u = useProg(PR.fx); gl.uniformMatrix4fv(u.uVP, false, VPM); gl.uniform3f(u.uCam, cam.x, cam.y, cam.z); gl.uniform2f(u.uFog, near, far); gl.uniform1f(u.uTime, G.time % 1000); if (typeof fxSoftBind99 === 'function') fxSoftBind99(u, false);
       if (fxBn) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindBuffer(gl.ARRAY_BUFFER, RIFT97.fxBufB); gl.bufferData(gl.ARRAY_BUFFER, FXB.subarray(0, fxBn), gl.DYNAMIC_DRAW); fxPtr(); gl.drawArrays(gl.TRIANGLES, 0, fxBn / 10); }
       if (hasSp && SP99.nB && typeof drawSp99 === 'function') { if (!RIFT97.spB && typeof spMakePair99 === 'function') RIFT97.spB = spMakePair99(); if (RIFT97.spB) drawSp99(near, far, true, RIFT97.spB.buf, RIFT97.spB.vao); }
-      if (fxAn) { gl.blendFunc(gl.ONE, gl.ONE); gl.bindBuffer(gl.ARRAY_BUFFER, RIFT97.fxBufA); gl.bufferData(gl.ARRAY_BUFFER, FXA.subarray(0, fxAn), gl.DYNAMIC_DRAW); fxPtr(); gl.drawArrays(gl.TRIANGLES, 0, fxAn / 10); }
+      if (fxAn) {
+        if (curProg !== PR.fx) { const uf = useProg(PR.fx); gl.uniformMatrix4fv(uf.uVP, false, VPM); gl.uniform3f(uf.uCam, cam.x, cam.y, cam.z); gl.uniform2f(uf.uFog, near, far); gl.uniform1f(uf.uTime, G.time % 1000); if (uf.uFxA) gl.uniform1f(uf.uFxA, 1); if (typeof fxSoftBind99 === 'function') fxSoftBind99(uf, false); }
+        gl.blendFunc(gl.ONE, gl.ONE); gl.bindBuffer(gl.ARRAY_BUFFER, RIFT97.fxBufA); gl.bufferData(gl.ARRAY_BUFFER, FXA.subarray(0, fxAn), gl.DYNAMIC_DRAW); fxPtr(); gl.drawArrays(gl.TRIANGLES, 0, fxAn / 10);
+      }
       if (hasSp && SP99.nA && typeof drawSp99 === 'function') { if (!RIFT97.spA && typeof spMakePair99 === 'function') RIFT97.spA = spMakePair99(); if (RIFT97.spA) drawSp99(near, far, false, RIFT97.spA.buf, RIFT97.spA.vao); }
     }
     fxAn = 0; fxBn = 0; if (typeof SP99 !== 'undefined') { SP99.nA = 0; SP99.nB = 0; }
